@@ -1,0 +1,113 @@
+<section class="frag" id="apps-network-startup">
+  <h2>Carbon Network e Carbon Startup</h2>
+  <p>
+    Estes dois apps cuidam de coisas que costumam deixar o PC lento: a
+    <b>internet</b> e os <b>programas que abrem sozinhos</b> quando o Windows
+    liga. Cada um trabalha só na sua parte e não inventa número: o que o
+    Windows não informa aparece como <b>"Não disponível"</b>.
+  </p>
+
+  <h3>Carbon Network 🌐</h3>
+  <span class="selo">BETA v0.15</span>
+  <p>
+    O Carbon Network é o app de <b>Rede e Internet</b>. Ele mostra como está a
+    sua conexão agora e junta três ações principais: consertar a internet,
+    limpar o cache de DNS e medir a velocidade. Esta parte está marcada como
+    <b>BETA</b>: ela já funciona, mas ainda pode mudar antes da versão final.
+  </p>
+  <p>
+    Pense na internet como água passando por um cano. O cano é a sua conexão. A
+    <b>janela de recebimento</b> é a largura da porta por onde os dados entram.
+    O Windows sabe abrir e fechar essa porta sozinho, conforme a entrega vai
+    indo bem. Se algum programa desliga esse ajuste, a porta fica pequena: os
+    dados entram aos poucos e o download fica lento, mesmo com uma internet
+    rápida. É como um entregador que só pode deixar um pacote por vez na porta.
+  </p>
+
+  <p><b>O que ele faz:</b></p>
+  <ul>
+    <li><b>Mostra a conexão agora:</b> o nome da conexão (Wi-Fi ou cabo), a velocidade do link em Mbps, o DNS em uso e se o ajuste da janela TCP está ligado, desligado, limitado ou "Não disponível".</li>
+    <li><b>Ver de novo:</b> lê todas essas informações outra vez.</li>
+    <li><b>Limpar cache de DNS:</b> apaga a lista de endereços de sites que o Windows guarda para abrir mais rápido. A lista se refaz sozinha conforme você navega.</li>
+    <li><b>Medir velocidade:</b> baixa 2 MB de teste e mostra a velocidade de download em Mbps, com uma barra de progresso. Se o teste trouxer, também mostra o ping (o tempo de ida e volta dos dados).</li>
+    <li><b>Consertar minha internet:</b> primeiro pergunta se você confirma. Se confirmar, liga de novo o ajuste automático da janela de recebimento do TCP e faz reparos seguros de rede. O que for mudado fica registrado no histórico.</li>
+    <li><b>Avisos de verdade:</b> se a ação precisar de administrador, ele avisa na tela. Se algo der errado, mostra a mensagem de erro real, sem esconder o problema.</li>
+  </ul>
+  <p>
+    O <b>DNS</b> é como uma agenda de contatos com o endereço dos sites. Se um
+    site mudou de lugar, a agenda velha atrapalha e o site pode não abrir.
+    Limpar o cache é apagar essa agenda velha: ela se refaz sozinha. O teste de
+    velocidade é como encher um balde de 2 MB e ver quanto tempo demora: quanto
+    maior o número em Mbps, mais rápido para baixar.
+  </p>
+
+  <p><b>Quando usar:</b></p>
+  <ul>
+    <li>Quando um site não abre, mas a internet parece estar funcionando: tente limpar o cache de DNS.</li>
+    <li>Quando o download está lento e você quer ver se o ajuste da janela TCP está desligado.</li>
+    <li>Quando quer saber quantos Mbps chegam no seu PC agora.</li>
+    <li>Quando quer conferir o nome da conexão e o DNS que está em uso.</li>
+  </ul>
+
+  <p><b>O que ele NÃO faz:</b></p>
+  <ul>
+    <li><b>Não aumenta a sua internet.</b> Ele mede e conserta ajustes do Windows; não muda o plano que você contratou.</li>
+    <li><b>Não mede o envio (upload).</b> O teste de velocidade é só de download.</li>
+    <li><b>Não troca os seus servidores de DNS.</b> O botão só limpa a lista guardada.</li>
+    <li><b>Não mede o sinal do Wi-Fi.</b> Se o sinal está fraco, o app não mostra isso na tela.</li>
+    <li><b>Não apaga os seus arquivos.</b></li>
+    <li><b>Não conserta o que está fora do PC:</b> cabo solto, roteador desligado ou problema da operadora continuam iguais.</li>
+    <li><b>Não promete que a internet vai ficar perfeita.</b> Ele mostra o que encontrou, o que mudou e o que ficou registrado.</li>
+  </ul>
+
+  <h3>Carbon Startup ⚙️</h3>
+  <p>
+    O Carbon Startup é o app de <b>Inicialização e Processos</b>. Ele tem duas
+    abas: uma mostra o que abre junto com o Windows; a outra mostra o que está
+    rodando agora. É como a fila da porta de entrada de uma festa: se muita
+    gente entra de uma vez, todo mundo demora.
+  </p>
+  <p>
+    Imagine que o Windows é uma casa e cada programa da inicialização é alguém
+    que entra junto quando a porta abre. Muita gente junta deixa a entrada
+    lenta. Desativar um item é pedir para essa pessoa esperar lá fora: ela
+    continua existindo e pode entrar quando você chamar. A aba Processos é como
+    olhar a sala agora: cada processo é alguém trabalhando. Um usa mais a força
+    (CPU), outro ocupa mais a mesa (RAM).
+  </p>
+
+  <p><b>O que ele faz:</b></p>
+  <ul>
+    <li><b>Aba Inicialização:</b> lista os programas que abrem sozinhos com o Windows. Para cada item mostra o nome, a origem (Registro, Pasta Inicialização ou Tarefa agendada), o comando, o impacto estimado (Alto, Médio ou Baixo) e o status (Ativo ou Desativado).</li>
+    <li><b>Desativar:</b> tira o item da abertura automática. Antes, guarda um backup do estado original. O programa <b>não</b> é removido nem desinstalado: ele só deixa de abrir sozinho.</li>
+    <li><b>Reativar:</b> volta o item pelo backup, do jeito que era antes.</li>
+    <li><b>Backups de inicialização:</b> uma lista com o que foi desativado, quando, e se já foi reativado.</li>
+    <li><b>Aba Processos:</b> mostra o que está rodando agora: nome, PID (o número que identifica cada processo), RAM, CPU, GPU (só se você marcar "Incluir GPU", que deixa a leitura mais lenta), editor, estado, prioridade e caminho do arquivo.</li>
+    <li><b>Filtro e ordem:</b> procurar por nome, caminho, editor ou PID; ordenar por RAM, CPU, GPU, nome, PID, caminho ou editor; e atualizar a lista a cada 10 segundos, se você quiser.</li>
+    <li><b>Ações de processo:</b> abrir a pasta do arquivo, mudar a prioridade e encerrar o processo. Encerrar sempre pede confirmação.</li>
+    <li><b>Proteção:</b> processos críticos do Windows aparecem como protegidos: não podem ser encerrados nem ter a prioridade alterada.</li>
+  </ul>
+
+  <p><b>Quando usar:</b></p>
+  <ul>
+    <li>Quando o PC demora para ligar ou fica pesado logo depois de ligar: veja a aba Inicialização.</li>
+    <li>Quando quer impedir um programa de abrir sozinho, sem desinstalar nada.</li>
+    <li>Quando um programa travou e não fecha: veja a aba Processos.</li>
+    <li>Quando quer descobrir quem está gastando mais RAM ou CPU: ordene a lista.</li>
+    <li>Quando desconfia de algo abrindo sem você mandar.</li>
+  </ul>
+
+  <p><b>O que ele NÃO faz:</b></p>
+  <ul>
+    <li><b>Não desinstala nem apaga programas.</b> Desativar da inicialização só impede a abertura automática.</li>
+    <li><b>Não apaga os seus arquivos.</b></li>
+    <li><b>Não encerra processos essenciais do Windows</b> e não muda a prioridade deles.</li>
+    <li><b>Não escolhe por você o que é seguro desligar.</b> Ele mostra o impacto estimado e você decide.</li>
+    <li><b>Não salva o seu trabalho.</b> Encerrar um processo pode perder o que ainda não foi salvo: por isso o app pede confirmação.</li>
+  </ul>
+
+  <p>
+    💡 <b>Dica:</b> na dúvida, não desligue. Se você não sabe o que um item faz,
+    deixe como está. Os dois apps mostram as informações, mas quem decide é você.
+  </p>
+</section>

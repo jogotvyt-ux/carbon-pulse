@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120" role="img" aria-label="Silhueta do Papai Noel em um trenó puxado por duas renas">
+  <!-- ==========================================================
+       Papai Noel no trenó puxado por 2 renas - silhueta decorativa
+       Tudo em sombra: preenchimento escuro + contorno claro sutil
+       ========================================================== -->
+
+  <style>
+    /* estilo base das silhuetas */
+    .cp-sombra { fill: #16171c; stroke: rgba(255,255,255,.18); stroke-width: 1; stroke-linejoin: round; }
+    /* traços finos (pernas, chifres e rédeas): contorno claro por baixo e sombra por cima */
+    .cp-traco-claro  { fill: none; stroke: rgba(255,255,255,.18); stroke-linecap: round; stroke-linejoin: round; }
+    .cp-traco-escuro { fill: none; stroke: #16171c; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <defs>
+    <!-- ================= RENA (desenhada uma vez e reutilizada) ================= -->
+    <g id="rena">
+      <!-- corpo, peito e anca -->
+      <ellipse class="cp-sombra" cx="46" cy="36" rx="24" ry="11" transform="rotate(-8 46 36)"/>
+      <circle class="cp-sombra" cx="62" cy="34" r="10"/>
+      <circle class="cp-sombra" cx="27" cy="34" r="10"/>
+
+      <!-- pescoço -->
+      <path class="cp-sombra" d="M56 30 C60 20 66 12 72 8 L80 13 C74 20 70 28 68 38 Z"/>
+
+      <!-- cabeça, focinho e orelha -->
+      <ellipse class="cp-sombra" cx="79" cy="10" rx="9" ry="5.5" transform="rotate(-22 79 10)"/>
+      <ellipse class="cp-sombra" cx="87" cy="6" rx="4.5" ry="2.8" transform="rotate(-15 87 6)"/>
+      <path class="cp-sombra" d="M74 6 L68 -1 L79 4 Z"/>
+
+      <!-- cauda -->
+      <path class="cp-sombra" d="M24 31 C18 28 13 30 10 34 C15 37 20 35 24 35 Z"/>
+
+      <!-- chifres -->
+      <path class="cp-traco-claro" stroke-width="3.2" d="M77 3 C76 -3 78 -8 84 -12 M80 -4 C84 -8 87 -8 90 -6 M82 -8 C84 -11 87 -13 90 -13"/>
+      <path class="cp-traco-escuro" stroke-width="2" d="M77 3 C76 -3 78 -8 84 -12 M80 -4 C84 -8 87 -8 90 -6 M82 -8 C84 -11 87 -13 90 -13"/>
+
+      <!-- patas dianteiras (galopando) -->
+      <path class="cp-traco-claro" stroke-width="5.6" d="M62 41 C70 45 76 52 79 58 M58 43 C61 50 59 56 53 59"/>
+      <path class="cp-traco-escuro" stroke-width="4" d="M62 41 C70 45 76 52 79 58 M58 43 C61 50 59 56 53 59"/>
+
+      <!-- patas traseiras -->
+      <path class="cp-traco-claro" stroke-width="5.6" d="M30 43 C25 49 19 54 13 57 M35 44 C34 51 37 56 41 59"/>
+      <path class="cp-traco-escuro" stroke-width="4" d="M30 43 C25 49 19 54 13 57 M35 44 C34 51 37 56 41 59"/>
+
+      <!-- cascos -->
+      <ellipse class="cp-sombra" cx="80" cy="60" rx="3.2" ry="2" transform="rotate(35 80 60)"/>
+      <ellipse class="cp-sombra" cx="52" cy="60" rx="3" ry="2" transform="rotate(-20 52 60)"/>
+      <ellipse class="cp-sombra" cx="12" cy="58" rx="3" ry="2" transform="rotate(-30 12 58)"/>
+      <ellipse class="cp-sombra" cx="42" cy="60" rx="3" ry="2" transform="rotate(25 42 60)"/>
+
+      <!-- arreio do peito -->
+      <path fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2" d="M55 25 C62 30 64 38 61 45"/>
+    </g>
+  </defs>
+
+  <!-- ================================ CENA ================================ -->
+  <g transform="translate(13 5)">
+
+    <!-- ===== patim do trenó ===== -->
+    <path class="cp-traco-claro" stroke-width="5.2" d="M36 96 C30 90 34 82 42 85 C66 94 102 94 124 87 C138 83 145 75 144 67 C143.5 62 151 62 151 68"/>
+    <path class="cp-traco-escuro" stroke-width="3.8" d="M36 96 C30 90 34 82 42 85 C66 94 102 94 124 87 C138 83 145 75 144 67 C143.5 62 151 62 151 68"/>
+
+    <!-- suportes do patim -->
+    <path class="cp-traco-claro" stroke-width="5" d="M66 88 L70 97 M112 86 L116 95"/>
+    <path class="cp-traco-escuro" stroke-width="3.6" d="M66 88 L70 97 M112 86 L116 95"/>
+
+    <!-- ===== corpo curvo do trenó ===== -->
+    <path class="cp-sombra" d="M46 66 C40 78 50 88 64 88 L118 86 C136 85 148 72 150 56 C151 48 143 46 141 53 C137 68 126 76 112 77 L70 78 C58 78 52 72 56 64 C58 58 53 60 46 66 Z"/>
+
+    <!-- ===== saco de presentes ===== -->
+    <path class="cp-sombra" d="M72 55 C62 50 52 58 54 68 C56 76 66 78 71 71 Z"/>
+    <path class="cp-sombra" d="M70 57 L76 60 L70 64 Z"/>
+
+    <!-- ===== Papai Noel ===== -->
+    <!-- bota -->
+    <ellipse class="cp-sombra" cx="110" cy="78" rx="9" ry="4"/>
+    <!-- casaco -->
+    <path class="cp-sombra" d="M84 50 C76 58 76 72 84 79 L108 78 C116 70 116 58 108 50 Z"/>
+    <!-- cinto -->
+    <path fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4" d="M82 66 L111 65"/>
+    <!-- braço e mão segurando as rédeas -->
+    <path class="cp-traco-claro" stroke-width="6.5" d="M106 57 C114 60 121 62 127 63"/>
+    <path class="cp-traco-escuro" stroke-width="5" d="M106 57 C114 60 121 62 127 63"/>
+    <circle class="cp-sombra" cx="128" cy="63" r="3.4"/>
+    <!-- cabeça -->
+    <circle class="cp-sombra" cx="99" cy="37" r="8"/>
+    <!-- barba arredondada -->
+    <path class="cp-sombra" d="M96 39 C90 43 89 51 93 56 C97 61 107 59 111 53 C113 47 109 41 105 39 Z"/>
+    <!-- aba do gorro -->
+    <ellipse class="cp-sombra" cx="95" cy="30" rx="11.5" ry="4" transform="rotate(-10 95 30)"/>
+    <!-- gorro caído -->
+    <path class="cp-sombra" d="M87 28 C89 18 97 12 107 10 C113 9 117 12 117 16 C109 16 102 21 98 26 C94 30 90 31 87 28 Z"/>
+    <!-- pom-pom -->
+    <circle class="cp-sombra" cx="117" cy="16" r="4"/>
+
+    <!-- ===== renas ===== -->
+    <!-- rena de trás -->
+    <use href="#rena" transform="translate(184 28) scale(0.85)"/>
+    <!-- rena da frente -->
+    <use href="#rena" transform="translate(278 18) scale(0.9)"/>
+
+    <!-- ===== rédeas finas ===== -->
+    <path class="cp-traco-claro" stroke-width="2.4" d="M130 62 C160 68 202 66 234 58 M130 62 C190 74 288 62 331 50"/>
+    <path class="cp-traco-escuro" stroke-width="1.3" d="M130 62 C160 68 202 66 234 58 M130 62 C190 74 288 62 331 50"/>
+
+  </g>
+</svg>

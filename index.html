@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carbon Pulse • @estais_bem_morto</title>
+<style>
+  :root {
+    --preto: #050507;
+    --preto-card: #0c0d10;
+    --vermelho: #dc2626;
+    --vermelho-neon: #ff2d55;
+    --verde: #14532d;
+    --verde-claro: #22c55e;
+    --dourado: #fbbf24;
+    --branco: #f5f5f5;
+    --cinza: #9ca3af;
+    --metal: #6b7280;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--preto);
+    color: var(--branco);
+    overflow-x: hidden;
+  }
+
+  /* ===== NEVE ===== */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  /* ===== LUZES DE NATAL ===== */
+  .luzes {
+    position: fixed; top: 0; left: 0; right: 0; height: 26px;
+    display: flex; justify-content: space-around; align-items: flex-start;
+    z-index: 60; pointer-events: none;
+    background: linear-gradient(180deg, rgba(5,5,7,.9), transparent);
+    padding: 0 10px;
+    transform-origin: top center;
+    animation: balancar 7s ease-in-out infinite;
+  }
+  .luzes::before {
+    content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 12px;
+    border-bottom: 2px solid #23262d; border-radius: 0 0 50% 50%;
+  }
+  .luz { margin-top: 11px; }
+  @keyframes balancar { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.1deg); } }
+  .luz { width: 10px; height: 18px; border-radius: 50% 50% 60% 60%; opacity: .85; animation: piscar 2.4s infinite; }
+  .luz:nth-child(4n+1) { background: var(--vermelho-neon); box-shadow: 0 0 12px var(--vermelho-neon); animation-delay: 0s; }
+  .luz:nth-child(4n+2) { background: var(--dourado); box-shadow: 0 0 12px var(--dourado); animation-delay: .6s; }
+  .luz:nth-child(4n+3) { background: var(--verde-claro); box-shadow: 0 0 12px var(--verde-claro); animation-delay: 1.2s; }
+  .luz:nth-child(4n)   { background: #60a5fa; box-shadow: 0 0 12px #60a5fa; animation-delay: 1.8s; }
+  @keyframes piscar { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+  /* ===== HERO ===== */
+  header {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 24px 40px; position: relative;
+    background:
+      radial-gradient(ellipse at 50% -20%, rgba(220,38,38,.22), transparent 55%),
+      radial-gradient(ellipse at 80% 110%, rgba(20,83,45,.35), transparent 60%),
+      radial-gradient(ellipse at 10% 90%, rgba(251,191,36,.08), transparent 55%);
+  }
+  .logo-wrap { position: relative; margin-bottom: 26px; animation: flutuar 5s ease-in-out infinite; }
+  .logo-wrap img { width: 132px; height: 132px; object-fit: contain; filter: drop-shadow(0 0 30px rgba(255,45,85,.45)); }
+  .gorro {
+    position: absolute; top: -34px; right: -6px; font-size: 52px; transform: rotate(18deg);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.6));
+  }
+  @keyframes flutuar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: .06em; font-weight: 800;
+    background: linear-gradient(90deg, #fff, var(--vermelho-neon), var(--dourado), var(--verde-claro), #fff);
+    background-size: 300% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: brilho-h1 8s linear infinite;
+  }
+  @keyframes brilho-h1 { to { background-position: 300% center; } }
+  .assinatura { margin-top: 10px; color: var(--cinza); font-size: 1.05rem; letter-spacing: .2em; text-transform: uppercase; }
+  .assinatura b { color: var(--vermelho-neon); }
+  .tagline { margin-top: 26px; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: #d1d5db; max-width: 720px; line-height: 1.6; }
+  .tagline span { color: var(--dourado); }
+
+  /* ===== BOTAO NATALINO ===== */
+  .btn-natal {
+    position: relative; display: inline-flex; align-items: center; gap: 14px;
+    margin-top: 42px; padding: 20px 46px; border-radius: 999px;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: .08em; text-decoration: none;
+    color: #fff; text-transform: uppercase;
+    background: linear-gradient(135deg, var(--verde) 0%, #166534 40%, var(--vermelho) 100%);
+    border: 2px solid rgba(255,255,255,.15);
+    box-shadow: 0 0 0 0 rgba(255,45,85,.6), 0 10px 40px rgba(220,38,38,.35);
+    animation: pulso 2.2s infinite;
+    transition: transform .25s, box-shadow .25s;
+    overflow: hidden;
+  }
+  .btn-natal svg { width: 30px; height: 30px; fill: #fff; flex: none; }
+  .btn-natal::after {
+    content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+    transform: skewX(-20deg); animation: brilho-btn 3.2s infinite;
+  }
+  .btn-natal:hover { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(255,45,85,.15), 0 14px 50px rgba(220,38,38,.55); }
+  @keyframes pulso {
+    0% { box-shadow: 0 0 0 0 rgba(255,45,85,.55), 0 10px 40px rgba(220,38,38,.35); }
+    70% { box-shadow: 0 0 0 18px rgba(255,45,85,0), 0 10px 40px rgba(220,38,38,.35); }
+    100% { box-shadow: 0 0 0 0 rgba(255,45,85,0), 0 10px 40px rgba(220,38,38,.35); }
+  }
+  @keyframes brilho-btn { 0% { left: -80%; } 60%, 100% { left: 130%; } }
+
+  .hero-extra { margin-top: 22px; color: var(--metal); font-size: .9rem; }
+  .hero-extra b { color: var(--verde-claro); }
+
+  /* ===== SETAS ===== */
+  .seta { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); color: var(--cinza); font-size: 1.6rem; animation: descer 2s infinite; }
+  @keyframes descer { 0%,100% { transform: translate(-50%, 0); opacity: .4; } 50% { transform: translate(-50%, 10px); opacity: 1; } }
+
+  /* ===== SEÇÕES ===== */
+  section { padding: 90px 24px; position: relative; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .titulo-secao { text-align: center; font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
+  .titulo-secao .ornamento { color: var(--dourado); }
+  .sub-secao { text-align: center; color: var(--cinza); max-width: 700px; margin: 0 auto 56px; line-height: 1.6; }
+
+  /* animação ao entrar na tela */
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.ativo { opacity: 1; transform: translateY(0); }
+
+  /* ===== CARDS DE PILARES ===== */
+  .grade-pilares { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .card-pilar {
+    background: linear-gradient(180deg, var(--preto-card), #08080a);
+    border: 1px solid #1f2127; border-radius: 18px; padding: 30px 26px;
+    position: relative; overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .card-pilar::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--verde-claro), var(--dourado), var(--vermelho-neon));
+    opacity: .7;
+  }
+  .card-pilar:hover { transform: translateY(-8px); border-color: var(--vermelho-neon); box-shadow: 0 20px 50px rgba(220,38,38,.22); }
+  .card-pilar .emoji { font-size: 2.2rem; display: block; margin-bottom: 14px; }
+  .card-pilar h3 { font-size: 1.2rem; margin-bottom: 10px; color: #fff; }
+  .card-pilar p { color: #9ca3af; line-height: 1.6; font-size: .95rem; }
+
+  /* ===== GRID DE SEÇÕES DO PAINEL ===== */
+  .grade-painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .item-painel {
+    display: flex; gap: 18px; align-items: flex-start;
+    background: #0a0b0e; border: 1px solid #1c1e24; border-radius: 14px; padding: 22px;
+    transition: border-color .3s, transform .3s, background .3s;
+  }
+  .item-painel:hover { border-color: var(--dourado); transform: translateX(6px); background: #0d0f13; }
+  .item-painel .icone {
+    flex: none; width: 46px; height: 46px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 1.4rem;
+    background: radial-gradient(circle at 30% 20%, #26292f, #121317);
+    border: 1px solid #26292f;
+  }
+  .item-painel h4 { font-size: 1.02rem; margin-bottom: 6px; }
+  .item-painel p { color: #8b919c; font-size: .9rem; line-height: 1.55; }
+  .selo {
+    display: inline-block; margin-top: 8px; font-size: .72rem; letter-spacing: .06em;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #2a2d34; color: var(--dourado);
+    text-transform: uppercase;
+  }
+
+  /* ===== PRINCIPIOS ===== */
+  .faixa-principios { background: linear-gradient(180deg, #070708, #0a0a0c); border-top: 1px solid #141519; border-bottom: 1px solid #141519; }
+  .grade-principios { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .card-principio { text-align: center; padding: 34px 24px; border: 1px dashed #23262d; border-radius: 16px; transition: border-color .3s, background .3s; }
+  .card-principio:hover { border-color: var(--verde-claro); background: rgba(34,197,94,.04); }
+  .card-principio .emoji { font-size: 2rem; margin-bottom: 12px; display: block; }
+  .card-principio h3 { margin-bottom: 8px; }
+  .card-principio p { color: #9ca3af; font-size: .93rem; line-height: 1.6; }
+
+  /* ===== NUNCA FAZ ===== */
+  .lista-nunca { max-width: 760px; margin: 0 auto; list-style: none; }
+  .lista-nunca li {
+    display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px;
+    border-left: 3px solid var(--vermelho); background: #0a0a0c; margin-bottom: 12px; border-radius: 0 12px 12px 0;
+    color: #d1d5db; line-height: 1.5;
+  }
+  .lista-nunca li b { color: #fff; }
+  .lista-nunca .x { color: var(--vermelho-neon); font-weight: 800; }
+
+  /* ===== CTA FINAL ===== */
+  .cta-final {
+    text-align: center; padding: 110px 24px 130px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(220,38,38,.2), transparent 60%),
+      radial-gradient(ellipse at 20% 100%, rgba(20,83,45,.4), transparent 60%);
+  }
+  .cta-final h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); margin-bottom: 14px; }
+  .cta-final h2 .natal { color: var(--dourado); }
+  .cta-final p { color: var(--cinza); max-width: 620px; margin: 0 auto; line-height: 1.6; }
+
+  /* ===== RODAPE ===== */
+  footer { border-top: 1px solid #141519; padding: 34px 24px; text-align: center; color: #6b7280; font-size: .88rem; }
+  footer .id { color: #d1d5db; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; margin-bottom: 8px; }
+  footer .id b { color: var(--vermelho-neon); }
+  footer .coracao { color: var(--vermelho-neon); }
+
+  /* ===== FLOCOS CSS extras ===== */
+  .estrela { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .6; animation: piscar-estrela 3s infinite; }
+  @keyframes piscar-estrela { 0%,100% { opacity: .15; } 50% { opacity: .9; } }
+
+  /* ===== NAVEGACAO DO TOPO ===== */
+  @media (max-width: 600px) {
+    .btn-natal { padding: 17px 30px; font-size: 1.05rem; }
+    .item-painel:hover { transform: none; }
+  }
+  .topnav {
+    position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 70; max-width: 94vw; overflow-x: auto;
+    background: rgba(8, 8, 10, .78); backdrop-filter: blur(10px);
+    border: 1px solid #23262d; border-radius: 999px; padding: 6px;
+  }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a {
+    color: #c3c7cf; text-decoration: none; font-size: .85rem; font-weight: 700;
+    padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+    transition: color .25s, background .25s;
+  }
+  .topnav a:hover { color: #fff; background: rgba(255,255,255,.07); }
+  .topnav a.ativo { color: #fff; background: linear-gradient(135deg, rgba(20,83,45,.85), rgba(220,38,38,.6)); }
+
+  @media (max-width: 600px) {
+    .topnav { top: 26px; }
+    .topnav a { padding: 7px 12px; font-size: .78rem; }
+  }
+
+
+  /* ===== BADGE DE VERSÃO ===== */
+  .badge-beta {
+    display: inline-block; margin-top: 18px; padding: 6px 18px; border-radius: 999px;
+    border: 1px solid var(--verde-claro); color: var(--verde-claro);
+    font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700;
+    background: rgba(34,197,94,.06);
+    animation: piscar-badge 3s infinite;
+  }
+  .demo-info { margin-top: 14px; color: #9ca3af; max-width: 640px; font-size: .92rem; line-height: 1.6; }
+  .demo-info b { color: var(--dourado); }
+  @keyframes piscar-badge { 0%,100% { box-shadow: 0 0 0 rgba(34,197,94,0); } 50% { box-shadow: 0 0 18px rgba(34,197,94,.35); } }
+
+  /* ===== TRENÓ DO PAPAI NOEL (SOMBRA) ===== */
+  .treno {
+    position: fixed; top: 16%; left: 0; width: 340px; z-index: 2;
+    pointer-events: none; opacity: .95;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,.18));
+    animation: treno-passar 10s linear infinite;
+  }
+  .treno svg { width: 100%; height: auto; display: block; }
+  @keyframes treno-passar {
+    0%   { transform: translateX(-380px) translateY(0); }
+    55%  { transform: translateX(105vw) translateY(-18px); }
+    56%  { transform: translateX(105vw) translateY(-18px); opacity: .95; }
+    56.5%{ opacity: 0; }
+    99.9%{ transform: translateX(-380px) translateY(0); opacity: 0; }
+    100% { transform: translateX(-380px) translateY(0); opacity: .95; }
+  }
+
+  /* ===== JANELINHAS COM NEVE ===== */
+  .janelinhas { display: flex; gap: 26px; justify-content: center; margin-bottom: 46px; flex-wrap: wrap; }
+  .janela {
+    width: 66px; height: 88px; border-radius: 9px; position: relative;
+    background: linear-gradient(180deg, #171a20 0%, #0b0c0f 100%);
+    border: 2px solid #2a2d34;
+    box-shadow: inset 0 0 22px rgba(255,255,255,.05), 0 6px 20px rgba(0,0,0,.5);
+  }
+  .janela::before {
+    content: ""; position: absolute; inset: 22px 9px 9px;
+    background: radial-gradient(circle at 50% 65%, rgba(251,191,36,.30), transparent 72%);
+    animation: luz-janela 4s ease-in-out infinite;
+  }
+  .janela::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(#fff 1px, transparent 1.4px), radial-gradient(#fff 1px, transparent 1.4px);
+    background-size: 17px 23px, 13px 19px;
+    background-position: 4px 30px, 9px 40px;
+    opacity: .25;
+    animation: neve-cair 6s linear infinite;
+    animation-delay: var(--atraso, 0s);
+    border-radius: 7px;
+  }
+  .neve-tampa {
+    position: absolute; top: -7px; left: -12%; right: -12%; height: 15px;
+    background: #fff; border-radius: 0 0 14px 14px;
+    box-shadow: 0 5px 12px rgba(255,255,255,.22);
+    z-index: 2;
+  }
+  @keyframes luz-janela { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+  @keyframes neve-cair { 0% { background-position: 4px 0, 9px 5px; } 100% { background-position: 4px 46px, 9px 43px; } }
+
+  /* ===== SECOES DE CONTEUDO (fragmentos) ===== */
+  .frag { padding: 70px 24px; }
+  .interno { max-width: 1080px; margin: 0 auto; }
+  .frag h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); margin-bottom: 20px; }
+  .frag h3 { margin: 22px 0 10px; color: #fff; }
+  .frag p { color: #c3c7cf; line-height: 1.75; margin-bottom: 14px; max-width: 900px; }
+  .frag ul { margin: 10px 0 18px 22px; }
+  .frag ol { margin: 10px 0 18px 22px; }
+  .frag ol li { color: #c3c7cf; line-height: 1.7; margin-bottom: 12px; }
+  .frag li { color: #c3c7cf; line-height: 1.7; margin-bottom: 8px; }
+  .frag strong { color: #fff; }
+  .frag:nth-of-type(even) { background: #08080a; }
+
+  .grade-bastidores { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+  .card-bastidor { background: #0a0b0e; border: 1px solid #1c1e24; border-radius: 14px; padding: 22px; transition: border-color .3s, transform .3s; }
+  .card-bastidor:hover { border-color: var(--vermelho-neon); transform: translateY(-4px); }
+  .card-bastidor h3 { margin: 0 0 10px; color: #fff; font-size: 1.05rem; }
+  .card-bastidor p { font-size: .9rem; margin: 0; color: #9aa0aa; }
+
+  .linha-tempo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 26px 0; }
+  .etapa {
+    position: relative; background: #0b0c10; border: 1px solid #1e2127; border-radius: 16px; padding: 26px 22px 22px;
+    transition: transform .3s, border-color .3s;
+  }
+  .etapa:hover { transform: translateY(-6px); border-color: var(--dourado); }
+  .etapa::before { content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 3px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, var(--verde-claro), var(--vermelho-neon)); }
+  .etapa h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--dourado); }
+  .etapa p { font-size: .93rem; margin: 0; }
+
+  .grade-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+  .cartao { background: #0a0b0e; border: 1px solid #1c1e24; border-radius: 14px; padding: 20px; transition: border-color .3s, transform .3s; }
+  .cartao:hover { border-color: var(--verde-claro); transform: translateY(-4px); }
+  .cartao h4 { margin-bottom: 8px; color: #fff; font-size: 1rem; }
+  .cartao p { font-size: .9rem; margin: 0; color: #9aa0aa; }
+
+  .selo {
+    display: inline-block; margin-bottom: 16px; font-size: .75rem; letter-spacing: .1em;
+    padding: 4px 14px; border-radius: 999px; text-transform: uppercase; font-weight: 700;
+    border: 1px solid var(--dourado); color: var(--dourado); background: rgba(251,191,36,.07);
+  }
+  .selo.verde { border-color: var(--verde-claro); color: var(--verde-claro); background: rgba(34,197,94,.07); }
+
+  .frag details { background: #0a0b0e; border: 1px solid #1c1e24; border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+  .frag summary { cursor: pointer; padding: 16px 20px; font-weight: 700; color: #e5e7eb; list-style: none; position: relative; }
+  .frag summary::-webkit-details-marker { display: none; }
+  .frag summary::after { content: "+"; position: absolute; right: 20px; color: var(--vermelho-neon); font-weight: 800; transition: transform .2s; }
+  .frag details[open] summary::after { transform: rotate(45deg); }
+  .frag details p { padding: 0 20px 16px; margin: 0; font-size: .93rem; }
+
+  /* ===== ABAS DO PAINEL ===== */
+  .abas-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; }
+  .aba-btn {
+    background: #0b0c10; color: #c3c7cf; border: 1px solid #23262d; border-radius: 999px;
+    padding: 10px 18px; cursor: pointer; font-weight: 700; font-size: .88rem;
+    transition: border-color .25s, color .25s, background .25s, box-shadow .25s;
+  }
+  .aba-btn:hover { border-color: var(--verde-claro); color: #fff; }
+  .aba-btn.ativa {
+    background: linear-gradient(135deg, rgba(20,83,45,.6), rgba(220,38,38,.45));
+    border-color: var(--dourado); color: #fff; box-shadow: 0 0 16px rgba(251,191,36,.25);
+  }
+  .aba-painel { display: none; }
+  .aba-painel.ativa { display: block; animation: aparecer .45s ease; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* ===== TABELAS E LISTAS DOS PLANOS ===== */
+  .tabela-planos { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: .9rem; }
+  .tabela-planos th, .tabela-planos td { padding: 10px 12px; border-bottom: 1px solid #1f2127; text-align: left; }
+  .tabela-planos thead th { color: var(--dourado); text-transform: uppercase; font-size: .72rem; letter-spacing: .08em; }
+  .tabela-planos td:not(:first-child), .tabela-planos th:not(:first-child) { text-align: center; }
+  .tabela-planos tbody tr:hover { background: rgba(255,255,255,.03); }
+  .cartao ul { margin: 8px 0 0 18px; }
+  .cartao li { font-size: .88rem; color: #9aa0aa; line-height: 1.5; margin-bottom: 4px; }
+
+</style>
+<link rel="stylesheet" href="assets/natal-extra.css">
+</head>
+<body>
+
+<!-- NAVEGACAO DO TOPO -->
+<nav class="topnav" aria-label="Navegacao do site">
+  <a href="#topo" class="ativo">Inicio</a>
+  <a href="#painel-detalhado">Painel</a>
+  <a href="#versoes">Versoes</a>
+  <a href="#seguranca">Seguranca</a>
+  <a href="#faq">FAQ</a>
+  <a href="#comprar">Comprar</a>
+</nav>
+
+<!-- PAPAI NOEL PASSANDO ATRAS DAS FRASES (a cada 10s) -->
+<div class="santa-passando" aria-hidden="true"></div>
+
+<!-- NEVE -->
+<canvas id="snow"></canvas>
+
+<!-- TRENO DO PAPAI NOEL (SOMBRA) -->
+<div class="treno" aria-hidden="true">
+  <svg viewBox="0 0 360 110">
+    <defs>
+      <g id="rena">
+        <ellipse cx="0" cy="0" rx="24" ry="11"/>
+        <polygon points="-14,-6 -20,-24 -12,-30 -4,-10"/>
+        <ellipse cx="-23" cy="-25" rx="10" ry="6"/>
+        <path d="M-26,-31 l-5,-9 m5,9 l-2,-11 m9,11 l3,-9 m-3,9 l6,-7" stroke="#191a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M10,6 L20,28 M6,8 L-2,28 M-10,6 L-20,28 M-14,4 L-4,26" stroke="#191a1f" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <polygon points="-24,-2 -32,-6 -24,-8"/>
+      </g>
+    </defs>
+    <g fill="#191a1f">
+      <use href="#rena" transform="translate(300,64)"/>
+      <use href="#rena" transform="translate(244,60) scale(0.82)"/>
+      <path d="M150,50 Q220,42 278,38" stroke="#191a1f" stroke-width="1.5" fill="none"/>
+      <path d="M62,84 q0,-18 15,-20 l62,-10 q14,-2 16,10 l2,10 q1,10 -12,10 l-70,0 q-13,0 -13,-12 z"/>
+      <circle cx="110" cy="46" r="10"/>
+      <polygon points="99,40 122,40 110,21"/>
+      <circle cx="110" cy="20" r="3.5"/>
+      <path d="M56,94 q8,9 18,9 l82,0" stroke="#191a1f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M118,52 q14,-2 32,-4" stroke="#191a1f" stroke-width="2" fill="none"/>
+    </g>
+  </svg>
+</div>
+
+<!-- LUZES DE NATAL -->
+<div class="luzes" aria-hidden="true">
+  <div class="luz"></div><div class="luz"></div><div class="luz"></div><div class="luz"></div>
+  <div class="luz"></div><div class="luz"></div><div class="luz"></div><div class="luz"></div>
+  <div class="luz"></div><div class="luz"></div><div class="luz"></div><div class="luz"></div>
+  <div class="luz"></div><div class="luz"></div><div class="luz"></div><div class="luz"></div>
+  <div class="luz"></div><div class="luz"></div><div class="luz"></div><div class="luz"></div>
+</div>
+
+<!-- HERO -->
+<header id="topo">
+  <div class="logo-wrap">
+    <img src="assets/carbonpulse-natal.png" alt="Logo Carbon Pulse de Natal" onerror="this.style.display='none'">
+  </div>
+  <h1>CARBON PULSE</h1>
+  <div class="assinatura">por <b>@estais_bem_morto</b></div>
+  <div class="badge-beta">DEMO v0.2</div>
+  <p class="demo-info">Demonstração da v0.2 em desenvolvimento — novas abas de <b>Rede</b>, <b>Processador</b> e <b>Vídeo</b>, tema de Natal, versão grátis com limites e muito mais vindo por aí. O app atual é a <b>v0.15 BETA</b>.</p>
+  <p class="tagline">
+    Seu centro de <span>otimização</span>, <span>manutenção</span>, <span>diagnóstico</span> e
+    <span>recuperação</span> para Windows — reunido em um único painel bonito, seguro e honesto.
+  </p>
+
+  <a class="btn-natal" href="https://discord.gg/HdbGYX4Nkb" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+    Compre agora
+  </a>
+  <div class="hero-extra">Compra pelo nosso <b>Discord</b> • entrega e suporte direto com o desenvolvedor</div>
+
+  <div class="seta">⌄</div>
+  <div class="fio-natal" aria-hidden="true"></div>
+</header>
+
+<!-- PILARES -->
+<section>
+  <div class="container">
+    <h2 class="titulo-secao reveal">🎄 Um painel, <span class="ornamento">quatro poderes</span></h2>
+    <p class="sub-secao reveal">O Carbon Pulse reúne em uma única janela tudo o que você precisa para cuidar do seu Windows.</p>
+    <div class="grade-pilares">
+      <div class="card-pilar reveal">
+        <span class="emoji">⚡</span>
+        <h3>Otimização</h3>
+        <p>Ajustes do Windows explicados um por um, com nível de risco, exigência de administrador e possibilidade de desfazer. Perfis prontos para desempenho, jogos e economia.</p>
+      </div>
+      <div class="card-pilar reveal">
+        <span class="emoji">🧹</span>
+        <h3>Manutenção</h3>
+        <p>Limpeza segura de RAM e disco, gestão de programas de inicialização e encerramento protegido de processos. Nada de arquivos pessoais é apagado.</p>
+      </div>
+      <div class="card-pilar reveal">
+        <span class="emoji">🩺</span>
+        <h3>Diagnóstico</h3>
+        <p>Hardware detectado, uso em tempo real, bateria, temperatura e drivers. Sem sensor disponível? O app mostra "Não disponível" em vez de inventar número.</p>
+      </div>
+      <div class="card-pilar reveal">
+        <span class="emoji">🛟</span>
+        <h3>Recuperação</h3>
+        <p>Ferramentas de resgate para quando o PC está lento ou instável: diagnóstico de integridade, reparos seguros e limpeza de estados corrompidos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÕES DO PAINEL -->
+<section style="padding-top: 20px;">
+  <div class="container">
+    <h2 class="titulo-secao reveal">🎁 Conheça o <span class="ornamento">painel por dentro</span></h2>
+    <p class="sub-secao reveal">Cada seção foi feita para fazer algo de verdade — e mostrar exatamente o que fez.</p>
+    <div class="grade-painel">
+
+      <div class="item-painel reveal">
+        <div class="icone">🏠</div>
+        <div>
+          <h4>Início</h4>
+          <p>Resumo do PC: processador, memória, discos, vídeo e sistema, com uso atual de CPU, RAM e disco em tempo real.</p>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">🧠</div>
+        <div>
+          <h4>Memória RAM</h4>
+          <p>Uso atual, processos que mais consomem e limpeza segura de memória de trabalho. Processos essenciais do Windows são protegidos.</p>
+          <span class="selo">Limpar RAM</span>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">💾</div>
+        <div>
+          <h4>Armazenamento</h4>
+          <p>Análise do disco, limpeza de temporários e caches seguros, busca de duplicados e arquivos grandes. Documentos e fotos ficam intactos.</p>
+          <span class="selo">Limpeza de disco</span>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">🚀</div>
+        <div>
+          <h4>Inicialização e Processos</h4>
+          <p>Veja e suspenda o que abre com o Windows (estado original salvo e restaurável) e gerencie processos em execução com CPU/RAM.</p>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">⚙️</div>
+        <div>
+          <h4>Otimizador</h4>
+          <p>Catálogo de ajustes com descrição, risco e desfazer. Snapshots automáticos antes de cada mudança e histórico completo em SQLite.</p>
+          <span class="selo">Perfis prontos</span>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">🔌</div>
+        <div>
+          <h4>Central de Drivers</h4>
+          <p>Informações de dispositivos e drivers, com indicação de itens sem driver ou com problema reportado pelo Windows.</p>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">🛟</div>
+        <div>
+          <h4>Resgate do PC</h4>
+          <p>Diagnóstico de integridade do sistema, reparos seguros e limpeza de estados corrompidos, sempre registrados no histórico.</p>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">🔋</div>
+        <div>
+          <h4>Bateria e Temperatura</h4>
+          <p>Carga, estado de energia e saúde da bateria, além de sensores de temperatura quando o hardware expõe.</p>
+        </div>
+      </div>
+
+      <div class="item-painel reveal">
+        <div class="icone">🎛️</div>
+        <div>
+          <h4>Configurações</h4>
+          <p>Tema (padrão Blood Carbon), idioma (PT-BR padrão, 6 idiomas disponíveis), preferências e informações da versão.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPIOS -->
+<section class="faixa-principios">
+  <div class="container">
+    <h2 class="titulo-secao reveal">⭐ Os princípios do Carbon Pulse</h2>
+    <p class="sub-secao reveal">Mais do que recursos: um jeito de fazer.</p>
+    <div class="grade-principios">
+      <div class="card-principio reveal">
+        <span class="emoji">🚫</span>
+        <h3>Nada de função falsa</h3>
+        <p>Todo botão faz algo de verdade. Zero botão decorativo, nenhum botão de enfeite.</p>
+      </div>
+      <div class="card-principio reveal">
+        <span class="emoji">📊</span>
+        <h3>Nada de número inventado</h3>
+        <p>Sem dado real? Aparece "Não disponível". O app nunca chuta um valor.</p>
+      </div>
+      <div class="card-principio reveal">
+        <span class="emoji">↩️</span>
+        <h3>Desfazer sempre que for seguro</h3>
+        <p>Snapshot do estado original, histórico em SQLite e reversão sempre que tecnicamente seguro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUNCA FAZ -->
+<section>
+  <div class="container">
+    <h2 class="titulo-secao reveal">🛡️ O que ele <span class="ornamento">nunca</span> faz</h2>
+    <p class="sub-secao reveal">Segurança não é um recurso a mais — é a base.</p>
+    <ul class="lista-nunca">
+      <li class="reveal"><span class="x">✕</span><span><b>Nunca desativa Defender, Firewall ou Windows Update</b> (nem serviços essenciais).</span></li>
+      <li class="reveal"><span class="x">✕</span><span><b>Nunca apaga arquivos pessoais</b> — Documentos, Fotos, Vídeos ou Downloads.</span></li>
+      <li class="reveal"><span class="x">✕</span><span><b>Nunca encerra processos críticos</b> do sistema (csrss, winlogon, lsass, dwm, audiodg…).</span></li>
+      <li class="reveal"><span class="x">✕</span><span><b>Nunca expõe sua rede</b>: a API local escuta apenas em 127.0.0.1, com header próprio para comandos.</span></li>
+      <li class="reveal"><span class="x">✕</span><span><b>Nunca pede administrador sem necessidade</b> — cada ação que exige elevação avisa antes.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="interno">
+<section class="frag" id="visao">
+  <h2>O que é o Carbon Pulse?</h2>
+
+  <p>
+    O Carbon Pulse é um programa para Windows que junta, em uma só janela,
+    várias ferramentas para cuidar do seu computador. Em vez de abrir um monte
+    de programas diferentes, você faz tudo em um lugar só.
+  </p>
+
+  <p>
+    Ele serve para qualquer pessoa que usa Windows 10 ou 11, tanto para quem
+    entende muito de computador quanto para quem não entende nada. Não precisa
+    criar conta nem fazer login, e nada é enviado para a nuvem: é só abrir e
+    usar. Cada botão explica o que faz, e o app mostra o que aconteceu depois.
+  </p>
+
+  <p>
+    Ele existe para cuidar do PC de um jeito honesto: nada de número inventado
+    (quando falta informação, aparece <b>“Não disponível”</b>) e nada de botão
+    de mentira. Tudo o que muda no sistema fica guardado no histórico, com a
+    opção de desfazer quando é possível.
+  </p>
+
+  <ul>
+    <li><b>Otimização:</b> ajustes do Windows explicados um por um, com o risco de cada um e opção de desfazer.</li>
+    <li><b>Manutenção:</b> limpeza de RAM e de disco, controle do que abre junto com o Windows e dos processos.</li>
+    <li><b>Diagnóstico:</b> mostra o hardware do PC, o uso em tempo real, bateria, temperatura e drivers (os programas que fazem as peças do PC funcionarem).</li>
+    <li><b>Recuperação:</b> ferramentas de resgate para quando o computador está lento ou com problemas.</li>
+  </ul>
+
+  <p>
+    A versão inicial publicada é a v0.1. A v0.15 BETA está em desenvolvimento 🎄
+    e a v0.2 é a próxima versão estável planejada.
+    <b>CARBON PULSE • @estais_bem_morto</b>
+  </p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="versoes">
+  <h2>A história das versões</h2>
+
+  <div class="linha-tempo">
+    <div class="etapa">
+      <h3>v0.1</h3>
+      <p>Foi a primeira versão para todo mundo usar. Ela já era um painel completo, com quatro jeitos de ajudar o PC: deixar o Windows mais rápido (otimização), limpar e cuidar dele (manutenção), mostrar o que está acontecendo (diagnóstico) e tentar consertar quando algo dá errado (recuperação). O app só mostra números de verdade: se um dado não existe, aparece “Não disponível”. E tudo o que ele muda no PC fica anotado no histórico (um caderninho do app), com o botão Desfazer quando dá para voltar atrás.</p>
+    </div>
+    <div class="etapa">
+      <h3>v0.15 BETA</h3>
+      <p>É a versão de agora, feita para testar novidades. “Beta” quer dizer que ela já funciona, mas ainda pode mudar antes de ficar pronta. Ela ganhou o tema natalino animado 🎄, as abas Rede, Processador e Vídeo, explicações mais simples e várias correções de erros. É uma prévia do que vai virar a v0.2.</p>
+    </div>
+    <div class="etapa">
+      <h3>v0.2</h3>
+      <p>É a próxima versão estável, ainda em planejamento. A ideia é deixar o app funcionando bem no PC atual e completar o painel: ferramentas para cuidar da internet, um ajuste para ligar e desligar o turbo do processador, um botão para reaplicar ajustes que o Windows desfez sozinho, uma página Sobre com a versão e as atualizações, e um visual mais bonito. Ela só vira oficial quando estiver pronta e testada.</p>
+    </div>
+  </div>
+
+  <p>Cada versão é um passo: a v0.1 mostrou o painel completo, a v0.15 BETA testa novidades e a v0.2 vai juntar o que der certo. É assim, com calma e teste, que o Carbon Pulse fica melhor a cada dia. — CARBON PULSE • @estais_bem_morto</p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="v01">
+  <h2>O que já vem na v0.1</h2>
+  <p>A v0.1 já vem com 9 partes para cuidar do seu PC. Cada uma faz uma coisa diferente:</p>
+
+  <div class="grade-cartoes">
+
+    <div class="cartao">
+      <h4>Início</h4>
+      <p>Mostra um resumo do seu PC: processador, memória, discos, placa de vídeo e Windows. Também mostra quanto de CPU, RAM e disco você está usando agora.</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Memória RAM</h4>
+      <p>Mostra quanta memória está em uso e quais programas mais gastam. O botão Limpar RAM libera a memória dos programas que não precisam dela, sem fechar os programas essenciais do Windows.</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Armazenamento</h4>
+      <p>Analisa o disco e mostra o que está ocupando espaço. A limpeza apaga só temporários e caches seguros, e seus documentos, fotos e vídeos nunca são apagados sem você escolher e confirmar.</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Inicialização e Processos</h4>
+      <p>Lista os programas que abrem junto com o Windows, e você pode desligar os que não precisa (e voltar como era antes). Também mostra os programas que estão rodando agora, com uso de CPU e RAM.</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Otimizador</h4>
+      <p>Tem ajustes do Windows explicados um por um, com o risco de cada um e se dá para desfazer. Antes de aplicar, ele guarda uma cópia de como estava antes.</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Central de Drivers</h4>
+      <p>Mostra informações dos aparelhos do PC e dos drivers deles. Quando o Windows avisa, indica o que está sem driver ou com problema, usando só ferramentas seguras do Windows.</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Resgate do PC</h4>
+      <p>Serve para quando o PC está lento ou com problemas. Faz diagnóstico, reparos seguros do Windows e limpeza de coisas corrompidas, anotando tudo o que fez.</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Bateria e Temperatura</h4>
+      <p>Mostra a carga da bateria, se o PC está na tomada e a saúde dela. Também mostra a temperatura da CPU, da GPU e de outros sensores quando o aparelho informa; se não informar, aparece "Não disponível".</p>
+    </div>
+
+    <div class="cartao">
+      <h4>Configurações</h4>
+      <p>Aqui você troca o tema (o padrão é Blood Carbon), o idioma (PT-BR por padrão, com 6 opções) e outras preferências. Também vê a versão do app e a documentação.</p>
+    </div>
+
+  </div>
+
+  <p class="assinatura">CARBON PULSE • @estais_bem_morto</p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="v015">
+  <h2>v0.15 BETA - o presente de Natal</h2>
+  <span class="selo">EM DESENVOLVIMENTO</span>
+  <p>Esta é uma <b>versão de teste da v0.2</b>. Ou seja: é uma prévia para você ver o que está chegando, e algumas coisas ainda podem mudar até a versão final. 🎄</p>
+  <ul>
+    <li><b>Tema de Natal animado:</b> o app ganhou um visual de Natal, com luzinhas e neve se mexendo na tela.</li>
+    <li><b>Nova aba de Rede e Internet:</b> mostra como está a sua internet e tem um botão para consertar a internet lenta.</li>
+    <li><b>Nova aba do Processador:</b> mostra informações do processador e deixa você ligar ou desligar o turbo (o turbo deixa o processador mais rápido, mas ele esquenta mais).</li>
+    <li><b>Nova aba da Placa de Vídeo:</b> mostra informações sobre a placa de vídeo do seu PC.</li>
+    <li><b>Descrições mais simples:</b> os textos foram reescritos com palavras fáceis, para todo mundo entender.</li>
+    <li><b>Muitas correções:</b> vários errinhos foram consertados para o app funcionar melhor.</li>
+  </ul>
+  <p>Tudo o que aparece nesta lista ainda está <b>EM DESENVOLVIMENTO</b>: pode mudar, melhorar ou ganhar mais detalhes até a v0.2 ficar pronta.</p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="v02">
+  <h2>O futuro: v0.2</h2>
+  <span class="selo">EM DESENVOLVIMENTO</span>
+
+  <p>A v0.2 é a próxima versão estável, construída em cima da v0.15 BETA. Ela só vira oficial quando estiver pronta e testada.</p>
+
+  <ul>
+    <li><b>Versão grátis com limites:</b> uma edição gratuita com as funções essenciais, e os painéis (Básico, Super, Extreme Premium e Supreme Carbon) liberando cada vez mais recursos.</li>
+    <li><b>Página de Planos e Edições:</b> dentro do app, mostra o que a sua edição inclui e onde ativar.</li>
+    <li><b>Botão de reaplicar ajustes:</b> às vezes o próprio Windows volta uma configuração ao padrão. Esse botão aplica de novo o que o sistema desfez, com histórico e desfazer.</li>
+    <li><b>Página Sobre e Atualizações:</b> versão do app, o que mudou em cada atualização e um botão para exportar um relatório do seu PC.</li>
+    <li><b>Driver Center turbinado:</b> detecção do modelo do PC, fontes oficiais dos fabricantes, relatórios e ponto de restauração antes de mexer em drivers.</li>
+    <li><b>Mais testes:</b> cada função nova tem o seu próprio teste, e o plano prevê que todos passem no PC atual.</li>
+  </ul>
+
+  <p>A v0.15 é uma prévia disso: ela mostra uma parte do que a v0.2 vai trazer por completo.</p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="seguranca">
+  <h2>Seguro de verdade 🛡️</h2>
+  <p>O Carbon Pulse cuida do seu computador sem mexer no que é seu. Tudo o que ele guarda fica no seu próprio PC: o histórico do que foi feito, seus ajustes e as cópias de segurança. Nada vai para a internet.</p>
+  <p>Até a conversa interna do app acontece só dentro do computador: a janela e o motor do Carbon Pulse falam entre si por um canal local, que existe apenas na sua máquina. Não tem conta, não tem login e nada é enviado para fora.</p>
+  <ul>
+    <li>Nunca desliga o antivírus nem o Microsoft Defender.</li>
+    <li>Nunca desliga o firewall nem a atualização do Windows.</li>
+    <li>Nunca apaga seus arquivos pessoais (Documentos, Fotos, Vídeos ou Downloads).</li>
+    <li>Nunca fecha programas essenciais do sistema.</li>
+    <li>Nunca pede permissão de administrador (aquela janelinha do Windows) sem precisar.</li>
+  </ul>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="como-funciona">
+  <h2>Como ele cuida do seu PC</h2>
+  <p>
+    O Carbon Pulse é cuidadoso. Ele nunca muda nada no seu computador
+    escondido. Tudo o que ele faz segue os mesmos quatro passos:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Ele tira uma “foto” antes. 📸</strong><br />
+      Antes de mexer em qualquer coisa, ele anota como estava. É como tirar
+      uma foto do quarto antes de arrumar: se der errado, dá para ver como
+      era no começo.
+    </li>
+    <li>
+      <strong>Ele faz a mudança.</strong><br />
+      Só depois ele muda o que você pediu. Por exemplo: limpar a memória,
+      desligar um programa que abre junto com o Windows ou mudar uma
+      configuração.
+    </li>
+    <li>
+      <strong>Ele escreve tudo num caderninho. 📒</strong><br />
+      Cada coisa que ele faz vira uma linha no caderninho dele (o
+      histórico). Lá fica escrito o que mudou, quando mudou e o que é
+      preciso para voltar atrás. O caderninho fica guardado no seu próprio
+      PC, não vai para a internet.
+    </li>
+    <li>
+      <strong>Ele dá um botão de DESFAZER. ↩️</strong><br />
+      Quando dá para voltar atrás com segurança, aparece o botão de
+      desfazer. É como o botão de voltar: você aperta e tudo volta a ser
+      como era antes. Se voltar atrás não for seguro, ele fala isso na sua
+      cara em vez de fingir que desfez.
+    </li>
+  </ol>
+
+  <p>
+    E tem mais: ele nunca desliga o Defender, o Firewall ou o Windows
+    Update. E nunca fecha os programas que o Windows precisa para
+    funcionar.
+  </p>
+
+  <h3>Por que às vezes aparece “Não disponível”?</h3>
+  <p>
+    Às vezes o app mostra <strong>“Não disponível”</strong>. Isso quer dizer
+    que ele não conseguiu medir aquela coisa. Pode ser que o seu PC não
+    tenha aquele sensor, que o driver não mostre a informação ou que o
+    número não exista naquele momento.
+  </p>
+  <p>
+    Ele prefere dizer “Não disponível” do que inventar um número. É como
+    perguntar a temperatura a um termômetro quebrado: melhor dizer
+    “não sei” do que chutar. Por isso não é um erro nem um defeito:
+    é o app sendo honesto com você.
+  </p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="faq">
+  <h2>Perguntas frequentes</h2>
+
+  <details>
+    <summary>Funciona em qualquer Windows?</summary>
+    <p>Ele foi feito para Windows 10 e Windows 11. No Windows 11 já vem tudo pronto. No Windows 10, às vezes é preciso instalar antes um programa de graça da Microsoft, o WebView2.</p>
+  </details>
+
+  <details>
+    <summary>Precisa de conta?</summary>
+    <p>Não. O Carbon Pulse não tem conta, nem senha, nem login. Você instala e já usa. Tudo o que ele guarda fica no seu próprio computador.</p>
+  </details>
+
+  <details>
+    <summary>Pesa muito?</summary>
+    <p>Não. O programa em si tem mais ou menos 12 MB, um tamanho bem pequeno. Ele também guarda alguns dados e cópias de segurança no seu PC, mas nada gigante.</p>
+  </details>
+
+  <details>
+    <summary>Precisa ser administrador?</summary>
+    <p>Para instalar e usar, não. Qualquer pessoa consegue. Só algumas ações mais fortes, que mexem em partes do Windows, pedem permissão de administrador. Quando isso acontece, o app avisa antes, e o Windows mostra uma janela pedindo sua permissão.</p>
+  </details>
+
+  <details>
+    <summary>Onde compro?</summary>
+    <p>A compra é feita pelo Discord do desenvolvedor, @estais_bem_morto. Clique no botão "COMPRE AGORA" aqui no site e fale com ele por lá. A entrega e o suporte também acontecem pelo Discord.</p>
+  </details>
+
+  <details>
+    <summary>O que é "Não disponível"?</summary>
+    <p>É o texto que aparece quando o seu PC não consegue mostrar uma informação, como a temperatura ou a saúde da bateria. Algumas peças e sensores simplesmente não têm esse dado. O Carbon Pulse prefere ser honesto a inventar um número.</p>
+  </details>
+
+  <details>
+    <summary>Posso desfazer alterações?</summary>
+    <p>Na maioria das vezes, sim. Antes de mudar algo, o Carbon Pulse guarda como tudo estava antes. Se você quiser voltar atrás, é só usar o Desfazer no histórico. Quando desfazer não é seguro, ele avisa em vez de fingir que desfez.</p>
+  </details>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="guia">
+  <h2>Explicando como se fosse para uma criança</h2>
+  <p>Pense na memória RAM como a sua mochila da escola. Quando ela fica cheia demais, achar o caderno certo vira uma bagunça. O Carbon Pulse tira da mochila as coisas que você não está usando agora e deixa o espaço livre de novo. Os itens mais importantes do Windows continuam guardados com cuidado e nunca são jogados fora. 🎒</p>
+  <p>O disco é como o seu quarto: com o tempo, o lixo se acumula nos cantos. A limpeza de disco remove os arquivos temporários e os restos que ninguém precisa mais. E pode ficar tranquilo: seus documentos, fotos e vídeos ficam onde estão — o app só mexe neles se você escolher e confirmar.</p>
+  <p>O otimizador é como regular a bicicleta: banco na altura certa, pneu cheio, freio afinado. A bicicleta não vira mágica, mas roda muito melhor. O Carbon Pulse ajusta o Windows explicando o que cada mudança faz antes de você decidir. 🚲</p>
+  <p>E se algo não der certo? Tem o desfazer, que funciona como o botão de voltar atrás. Antes de mexer em qualquer coisa, o app guarda uma foto do jeito que estava. Se algo der problema, é só usar o histórico para retornar ao começo.</p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="bastidores">
+  <h2>Por dentro do projeto</h2>
+  <p>
+    Um pouco do que existe por trás do Carbon Pulse, explicado de um jeito simples.
+  </p>
+
+  <div class="grade-bastidores">
+    <article class="card-bastidor">
+      <h3>Tema Blood Carbon</h3>
+      <p>
+        O visual padrão do app é escuro: fundo preto, com vermelho nos destaques
+        e tons de cinza no restante. O nome vem dessa mistura de preto com vermelho.
+      </p>
+    </article>
+
+    <article class="card-bastidor">
+      <h3>Uma página web dentro de uma janela</h3>
+      <p>
+        A interface é feita com tecnologia de página web (HTML, CSS e JavaScript),
+        mas aparece dentro de uma janela normal no Windows, usando o WebView2.
+        Você usa como um app comum, sem abrir navegador.
+      </p>
+    </article>
+
+    <article class="card-bastidor">
+      <h3>Fala 6 idiomas</h3>
+      <p>
+        O app está disponível em 6 idiomas. O português do Brasil é o padrão,
+        e você pode trocar o idioma nas configurações.
+      </p>
+    </article>
+
+    <article class="card-bastidor">
+      <h3>Um app honesto</h3>
+      <p>
+        Nada de número inventado. Se o app não consegue medir algo, ele mostra
+        “Não disponível” em vez de chutar um valor. Todo botão faz algo de verdade.
+      </p>
+    </article>
+
+    <article class="card-bastidor">
+      <h3>Tudo roda no seu computador</h3>
+      <p>
+        O app não depende de nuvem, conta ou sincronização. Os dados ficam no
+        seu próprio PC, e o que acontece nele é você quem controla.
+      </p>
+    </article>
+  </div>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="comprar">
+  <h2>Como comprar</h2>
+
+  <p>
+    A compra do Carbon Pulse acontece pelo <strong>Discord</strong> do
+    desenvolvedor. Não é uma loja automática: você entra no servidor, fala
+    direto com o <strong>@estais_bem_morto</strong>, combina o valor por lá e recebe
+    o app. O <strong>suporte</strong> também é feito no Discord.
+  </p>
+
+  <ol>
+    <li>
+      <strong>Clique em COMPRE AGORA.</strong><br />
+      O botão fica aqui no site e leva você até o Discord do desenvolvedor.
+    </li>
+    <li>
+      <strong>Entre no Discord do desenvolvedor.</strong><br />
+      Se ainda não tiver conta, crie uma no Discord (no aplicativo oficial ou
+      no navegador) e entre no servidor pelo convite.
+    </li>
+    <li>
+      <strong>Fale com @estais_bem_morto.</strong><br />
+      Diga que quer o Carbon Pulse. O <strong>valor é combinado ali no
+      Discord</strong>, direto com ele — o site não publica preço.
+    </li>
+    <li>
+      <strong>Receba o app e o suporte.</strong><br />
+      Depois do combinado, você recebe o aplicativo e a ajuda para instalar.
+      Se tiver dúvida ou problema depois, o suporte continua no mesmo lugar:
+      o Discord.
+    </li>
+  </ol>
+
+  <p>
+    Resumindo: tudo acontece no Discord — a compra, a entrega e o suporte.
+    O valor é combinado por lá, direto com o desenvolvedor.
+  </p>
+</section>
+</div>
+
+<div class="interno">
+<section class="frag" id="v015-app">
+  <h2>O Natal chegou no app 🎄</h2>
+  <span class="selo">DEMO v0.2</span>
+
+  <p>Nesta versão de teste, o Carbon Pulse ganhou um tema de Natal oficial. Você pode escolher esse tema ou voltar para o Blood Carbon, o tema padrão, quando quiser. ❄️</p>
+
+  <ul>
+    <li><b>Neve e pisca-pisca no app:</b> a tela ganhou neve caindo e luzinhas de Natal piscando, só para entrar no clima.</li>
+    <li><b>Abas novas:</b> chegaram as abas de Rede, Processador e Vídeo, cada uma mostrando informações daquela parte do seu PC.</li>
+    <li><b>Primeira execução mais pessoal:</b> na primeira vez que você abre o app, ele faz perguntas mais elaboradas para se ajustar a você: como você usa o PC, qual tema prefere e qual é a sua experiência com computador.</li>
+    <li><b>Descrições simples:</b> tudo continua explicado com palavras fáceis, do jeito que já era antes.</li>
+  </ul>
+
+  <p>Lembre que esta é uma <b>versão de teste da v0.2</b>: as novidades podem mudar até a versão final ficar pronta.</p>
+</section>
+</div>
+
+<section class="frag" id="painel-detalhado">
+  <div class="interno">
+    <h2>O painel em detalhes</h2>
+    <p>Clique em uma aba para ver tudo sobre cada parte do Carbon Pulse.</p>
+    <div id="painel-abas">
+<div class="aba-painel" data-aba="Otimizador"><h2>Otimizador, em detalhe</h2>
+
+  <p>
+    O Otimizador é a parte do Carbon Pulse que mexe nas configurações do
+    Windows para deixar o PC do seu jeito. Funciona como uma caixa de
+    ferramentas: cada ajuste é uma chave diferente, que muda uma coisa
+    diferente.
+  </p>
+
+  <p>
+    Nada é feito no escuro. Cada ajuste vem com uma explicação em palavras
+    simples, o risco que ele tem, se precisa de administrador e se dá para
+    desfazer depois. Você lê, pensa e só então decide aplicar.
+  </p>
+
+  <h3>O que você vê na tela</h3>
+  <ul>
+    <li><b>A lista de ajustes:</b> cada item é uma opção do Windows que pode ser ligada ou desligada.</li>
+    <li><b>A explicação de cada ajuste:</b> diz o que ele muda, com palavras fáceis.</li>
+    <li><b>O risco:</b> avisa se o ajuste é tranquilo ou se pode dar problema.</li>
+    <li><b>O aviso de administrador:</b> aparece quando o ajuste precisa de permissão extra do Windows.</li>
+    <li><b>O aviso de desfazer:</b> diz se aquele ajuste pode ser revertido depois.</li>
+    <li><b>Os perfis:</b> juntam vários ajustes em um grupo com um objetivo, como desempenho, jogos ou economia.</li>
+  </ul>
+
+  <h3>O que cada botão faz</h3>
+  <ul>
+    <li><b>Aplicar um ajuste:</b> o Carbon Pulse guarda o snapshot e faz a mudança que você escolheu.</li>
+    <li><b>Usar um perfil:</b> em vez de escolher ajuste por ajuste, você começa pelo grupo que combina com o seu objetivo.</li>
+    <li><b>Desfazer:</b> fica no histórico e devolve o PC ao estado que foi guardado, quando isso é seguro.</li>
+  </ul>
+
+  <h3>O que é snapshot e o que é desfazer</h3>
+  <p>
+    <b>Snapshot</b> é uma cópia guardada de como o Windows estava antes da
+    mudança. Pode ser um pedaço das configurações do Windows ou um arquivo de
+    backup. O Carbon Pulse tira essa cópia sozinho, antes de aplicar qualquer
+    ajuste, e guarda tudo na pasta de backups do aplicativo.
+  </p>
+  <p>
+    <b>Desfazer</b> é usar essa cópia para voltar atrás. Cada ajuste aplicado
+    vira uma linha no histórico, e o histórico sabe o que é preciso fazer para
+    reverter. Se voltar atrás não for seguro, o Carbon Pulse avisa em vez de
+    fingir que desfez. ↩️
+  </p>
+
+  <h3>Quando pode dar errado</h3>
+  <p>⚠️ Aviso de risco não é enfeite. Fique atento quando:</p>
+  <ul>
+    <li><b>O ajuste mexe em algo importante:</b> desligar uma função do Windows pode fazer um programa ou um recurso parar de funcionar.</li>
+    <li><b>Você aplica muitos ajustes de uma vez:</b> se algo der problema, fica mais difícil saber qual ajuste foi o culpado.</li>
+    <li><b>O aviso de administrador aparece:</b> só aceite a permissão do Windows se você entendeu o que o ajuste faz.</li>
+    <li><b>O ajuste não pode ser desfeito:</b> o histórico explica o motivo, e pode ser preciso restaurar o backup na mão.</li>
+  </ul>
+  <p>
+    Uma coisa o Otimizador nunca faz: desligar o Defender, o Firewall, o
+    Windows Update ou serviços essenciais do Windows.
+  </p>
+
+  <h3>Uma dica</h3>
+  <p>
+    Vá devagar: aplique um ajuste, use o PC por um tempo e veja se está tudo
+    bem. Se algo ficar estranho, abra o histórico e use o Desfazer. É melhor
+    mudar uma coisa por vez do que apertar todos os botões de uma vez.
+  </p>
+
+  <p><b>CARBON PULSE • @estais_bem_morto</b></p></div>
+<div class="aba-painel" data-aba="Memória RAM"><h2>Memória RAM, em detalhe</h2>
+
+  <p>
+    A memória RAM é a memória de trabalho do computador. Pense nela como a
+    mesa de trabalho: a mesa é onde você deixa os papéis que está usando
+    agora. Quanto maior a mesa, mais coisas cabem ao mesmo tempo. Quando a
+    mesa fica cheia demais, você começa a trocar papéis de lugar o tempo todo
+    e o trabalho fica lento.
+  </p>
+  <p>
+    O disco é como o armário: guarda tudo, mesmo com o PC desligado, mas
+    demora mais para buscar. A RAM é rápida e guarda só o que está em uso
+    agora. Quando você abre um programa, ele sai do armário e ocupa um
+    pedaço da mesa.
+  </p>
+
+  <h3>O que a página mostra</h3>
+  <ul>
+    <li><strong>Uso atual:</strong> quanto da sua RAM está ocupado naquele momento.</li>
+    <li><strong>Programas que mais gastam:</strong> a lista dos programas que estão usando mais memória, para você saber quem está enchendo a mesa.</li>
+  </ul>
+  <p>
+    Se o seu PC não mostrar algum número, aparece
+    <strong>“Não disponível”</strong> em vez de um valor inventado.
+  </p>
+
+  <h3>O que o botão “Limpar RAM” faz</h3>
+  <p>
+    Ele libera a memória de trabalho que ficou parada em processos não
+    críticos. É como tirar da mesa os papéis que ninguém está usando agora,
+    deixando mais espaço livre para o que importa.
+  </p>
+
+  <h3>O que ele NÃO faz</h3>
+  <ul>
+    <li>Ele <strong>não fecha os seus programas</strong>: o que você abriu continua aberto.</li>
+    <li>Ele <strong>não encerra processos essenciais</strong> do Windows. Esses são protegidos e nunca são tocados.</li>
+    <li>Ele não apaga nenhum arquivo seu.</li>
+  </ul>
+
+  <h3>Quando usar</h3>
+  <p>
+    Use quando o PC estiver lento e você tiver muitas abas do navegador e
+    muitos programas abertos ao mesmo tempo. É um bom momento para liberar
+    espaço. Se o PC está tranquilo, não precisa clicar em nada.
+  </p>
+
+  <h3>Fica no histórico</h3>
+  <p>
+    Toda limpeza de RAM é registrada no histórico do Carbon Pulse, com a data
+    e o resultado. Assim você pode ver depois o que foi feito, quando e com
+    que efeito. 📝
+  </p></div>
+<div class="aba-painel" data-aba="Armazenamento"><h2>Armazenamento, em detalhe</h2>
+
+  <p>
+    Com o tempo, o disco do PC vai enchendo. E não é só com os seus arquivos:
+    os programas também vão deixando sujeira pelo caminho. A aba Armazenamento
+    serve para você ver o que está ocupando espaço e tirar o que não faz falta.
+  </p>
+
+  <h3>Para que serve a análise do disco</h3>
+  <p>
+    A análise olha o seu disco e mostra onde o espaço está indo. É como abrir
+    o armário para ver o que tem dentro antes de jogar coisa fora: você
+    entende primeiro, decide depois. Ela também mostra as pastas que só
+    acumulam arquivos temporários, aqueles que existem por um tempo e depois
+    não servem mais para nada.
+  </p>
+
+  <h3>O que a limpeza apaga</h3>
+  <ul>
+    <li><b>Arquivos temporários:</b> restos que os programas e o próprio Windows deixam para trás, como sobras de instalação e arquivos que ninguém mais usa.</li>
+    <li><b>Caches seguros:</b> cópias que os aplicativos guardam para ir mais rápido. Elas podem ser criadas de novo sozinhas quando for preciso.</li>
+  </ul>
+  <p>Só isso. A limpeza existe para tirar a sujeira, não as suas coisas.</p>
+
+  <h3>O que ela NUNCA apaga 🛡️</h3>
+  <ul>
+    <li><b>Documentos</b></li>
+    <li><b>Fotos</b></li>
+    <li><b>Vídeos</b></li>
+    <li><b>Downloads</b></li>
+  </ul>
+  <p>
+    Esses arquivos são seus. Nada neles é apagado sem que você escolha o
+    arquivo e confirme. Se a limpeza fosse uma faxina, ela limparia o pó:
+    nunca abriria a gaveta das suas lembranças para jogar o que tem lá fora.
+  </p>
+
+  <h3>Ferramentas de arquivos</h3>
+  <p>
+    Além da limpeza, a aba tem ferramentas para você entender melhor o que
+    ocupa espaço:
+  </p>
+  <ul>
+    <li><b>Localizar:</b> encontra arquivos no disco.</li>
+    <li><b>Duplicados:</b> mostra arquivos repetidos, que ocupam espaço mais de uma vez sem precisar.</li>
+    <li><b>Grandes arquivos:</b> lista os arquivos mais pesados, que costumam ser os que mais ocupam espaço.</li>
+  </ul>
+  <p>
+    Elas mostram a lista para você. A decisão de apagar é sua, e nada some
+    antes de você escolher e confirmar.
+  </p>
+
+  <h3>Uma dica 💡</h3>
+  <p>
+    Antes de limpar, faça backup do que é importante. Copie os seus arquivos
+    pessoais para um pen drive, um HD externo ou a nuvem que você já usa. É
+    rápido de fazer e evita qualquer susto. A limpeza do Carbon Pulse é feita
+    para ser segura, mas backup nunca é demais.
+  </p></div>
+<div class="aba-painel" data-aba="Inicialização e Processos"><h2>Inicialização e Processos, em detalhe</h2>
+
+  <p>
+    Esta aba mostra duas listas do seu PC: o que abre sozinho quando o Windows
+    liga e o que está rodando agora. As duas ajudam a entender por que o
+    computador fica lento e o que pode ser desligado com segurança.
+  </p>
+
+  <h3>O que são programas de inicialização?</h3>
+  <p>
+    São coisas que abrem sozinhas quando você liga o PC. Por exemplo: um
+    mensageiro, o atualizador de um jogo, um programa da impressora ou uma
+    ferramenta que fica escondida perto do relógio. Cada item desses usa um
+    pouco de memória e de processador logo que o Windows começa, e alguns
+    continuam usando depois.
+  </p>
+  <p>
+    Ter muitos itens ligados pode fazer o PC demorar mais para ligar e ficar
+    mais pesado no dia a dia. A lista da aba mostra o que está nessa fila.
+  </p>
+
+  <h3>Como desligar um item e voltar como era</h3>
+  <ol>
+    <li>Abra a lista de inicialização e encontre o item que você quer parar.</li>
+    <li>Desligue o item (suspender ou desativar).</li>
+    <li>Reinicie o PC, se quiser ver a diferença.</li>
+  </ol>
+  <p>
+    Antes de mexer, o Carbon Pulse guarda o <b>estado original</b> do item: se
+    estava ligado, ele anota que estava ligado. Se você mudar de ideia, é só
+    restaurar, e o item volta como era antes.
+  </p>
+  <p>
+    Desligar da inicialização <b>não apaga o programa</b>. Ele só deixa de
+    abrir sozinho. Você ainda pode abri-lo normalmente pelo atalho quando
+    quiser.
+  </p>
+
+  <h3>O que é um processo?</h3>
+  <p>
+    Processo é um programa em execução, ou seja, rodando naquele momento.
+    Quando você abre o navegador, ele vira um ou mais processos. O Carbon
+    Pulse mostra o que está rodando e quanto de processador (CPU) e de
+    memória (RAM) cada um está usando. Assim você vê quem está pesando no PC.
+  </p>
+  <p>
+    Encerrar um processo fecha ele agora, como se você tivesse fechado o
+    programa. Isso pode ajudar com um programa travado, mas cuidado:
+    trabalho não salvo pode ser perdido.
+  </p>
+
+  <h3>Por que o app protege processos essenciais</h3>
+  <p>
+    Alguns processos são peças que o próprio Windows usa para funcionar:
+    cuidam da tela, do login, do som e de outras partes básicas. Se fossem
+    fechados à força, o computador poderia congelar, reiniciar do nada ou
+    parar de responder.
+  </p>
+  <p>
+    Por isso o Carbon Pulse protege esses processos e não os encerra, mesmo
+    se você pedir. É uma trava de segurança, não um defeito do app.
+  </p>
+
+  <h3>Dica: desligue só o que você conhece 💡</h3>
+  <p>
+    Antes de desligar um item da inicialização ou encerrar um processo,
+    descubra o que ele é. Se você não reconhece o nome, deixe como está:
+    muitas vezes é algo importante do Windows ou de um programa que você usa.
+    Se não sabe o que faz, não desligue.
+  </p>
+
+  <ul>
+    <li><b>Inicialização:</b> o que abre junto com o Windows. Desligar não apaga o programa, e dá para voltar como era.</li>
+    <li><b>Processo:</b> o que está rodando agora, com uso de CPU e RAM.</li>
+    <li><b>Proteção:</b> o essencial do Windows nunca é encerrado pelo app.</li>
+  </ul></div>
+<div class="aba-painel" data-aba="Central de Drivers"><h2>Central de Drivers, em detalhe</h2>
+
+  <h3>O que é um driver? 🔧</h3>
+  <p>
+    Driver é o “manual de instruções” que ensina o Windows a conversar com cada
+    peça do seu PC. A placa de vídeo, o som, a rede, o mouse, a impressora: cada
+    uma precisa do seu manual para funcionar direito. Se o manual falta ou está
+    com defeito, a peça pode não funcionar bem.
+  </p>
+
+  <h3>O que a página mostra</h3>
+  <p>
+    A Central de Drivers junta, em um lugar só, as informações dos aparelhos do
+    seu PC e dos drivers deles. É o próprio Windows que fornece esses dados.
+  </p>
+  <ul>
+    <li>Os aparelhos que o Windows encontrou no seu computador.</li>
+    <li>As informações do driver de cada aparelho, quando o Windows informa.</li>
+    <li>Um aviso nos itens que estão sem driver ou com problema.</li>
+  </ul>
+  <p>
+    Quando o Windows não tem uma informação, aparece
+    <b>“Não disponível”</b>. O app não chuta nem inventa: é melhor dizer
+    “não sei” do que mostrar um dado errado.
+  </p>
+
+  <h3>E quando um item aparece com problema?</h3>
+  <p>
+    Quer dizer que o Windows avisou que aquele aparelho está sem driver ou com
+    algum problema. Pode ser, por exemplo, um som que não toca ou uma
+    impressora que não imprime. O aviso serve para você saber onde olhar
+    primeiro.
+  </p>
+
+  <h3>Por que o app não baixa driver sozinho?</h3>
+  <p>
+    Segurança. Um driver é um programa que entra fundo no sistema, e um arquivo
+    ruim pode quebrar o PC ou trazer vírus escondido junto. Por isso o Carbon
+    Pulse não baixa nem instala arquivos de fontes desconhecidas: ele só usa os
+    mecanismos seguros do próprio Windows e mostra a informação para você
+    decidir com calma.
+  </p>
+
+  <h3>Dica: atualize pelo site oficial do fabricante ✅</h3>
+  <p>
+    Precisa atualizar um driver? Vá ao site oficial do fabricante: o site do
+    seu PC ou notebook, ou o site de quem fez a peça (placa de vídeo, som,
+    impressora). Procure o modelo certo, escolha a versão para o seu Windows e
+    instale conforme as instruções do próprio fabricante. Depois reinicie o PC e
+    abra a Central de Drivers de novo para conferir.
+  </p>
+  <p>
+    Evite sites que prometem “instalar todos os drivers de uma vez”. O site
+    oficial é mais seguro e não cobra nada por isso.
+  </p></div>
+<div class="aba-painel" data-aba="Resgate do PC"><h2>Resgate do PC, em detalhe</h2>
+
+  <p>
+    A aba Resgate do PC 🛟 é a parte do Carbon Pulse feita para quando o
+    computador não está bem. Ela não deixa o PC novo e não faz milagre: ela
+    olha para dentro do Windows, encontra o que está quebrado e tenta
+    consertar com as ferramentas do próprio Windows.
+  </p>
+
+  <h3>Quando usar</h3>
+  <p>Vale a pena abrir o Resgate quando o PC:</p>
+  <ul>
+    <li>está <b>lento</b>, mesmo com pouca coisa aberta;</li>
+    <li>está <b>travando</b> ou congelando sozinho;</li>
+    <li>está <b>se comportando de um jeito estranho</b>: programas fecham sozinhos, aparecem mensagens de erro sem motivo, o Windows demora demais para abrir;</li>
+    <li>começou a dar problema depois de uma atualização do Windows que não terminou bem.</li>
+  </ul>
+  <p>
+    Se o PC está normal, não precisa mexer. E se o problema é só um programa
+    pesado aberto, fechar esse programa resolve mais do que qualquer reparo.
+  </p>
+
+  <h3>O que ele diagnostica</h3>
+  <p>
+    O primeiro passo é o diagnóstico. Ele verifica a
+    <b>integridade do sistema</b>: se os arquivos do Windows estão inteiros e
+    se existe algo corrompido (quebrado ou danificado). O diagnóstico não
+    mexe em nada: ele só olha e mostra o que encontrou.
+  </p>
+
+  <h3>O que são os reparos seguros do Windows</h3>
+  <p>
+    Quando o diagnóstico acha um problema, o Carbon Pulse pode aplicar
+    <b>reparos seguros do Windows</b>. Isso quer dizer consertos feitos com as
+    ferramentas do próprio Windows, nas partes do sistema que estão quebradas
+    — nada de conserto inventado e nada de programa de fonte desconhecida.
+    Ele também pode limpar estados corrompidos: restos quebrados guardados
+    pelo sistema que atrapalham o funcionamento.
+  </p>
+  <p>
+    Os reparos não apagam seus arquivos pessoais (Documentos, Fotos, Vídeos ou
+    Downloads) e não desligam o Defender, o Firewall nem o Windows Update. Se
+    algum reparo precisar de permissão de administrador, o app avisa antes, e
+    o Windows mostra a janelinha pedindo a sua permissão. E o resultado
+    aparece sempre: deu certo ou não deu, sem enrolação.
+  </p>
+
+  <h3>Pode demorar ⏳</h3>
+  <p>
+    Sim, alguns reparos demoram. Antes de começar, o app avisa e mostra uma
+    estimativa de tempo. Durante o trabalho, pode parecer que nada está
+    acontecendo, mas o Windows continua trabalhando por dentro.
+  </p>
+  <p>
+    O melhor a fazer é ter paciência: deixe o app aberto, não desligue o PC no
+    meio e, se puder, vá fazer outra coisa enquanto espera.
+  </p>
+
+  <h3>Tudo fica registrado</h3>
+  <p>
+    Cada verificação e cada reparo ficam anotados no histórico do Carbon
+    Pulse: o que foi feito e qual foi o resultado. Você pode consultar depois,
+    mesmo que tenha fechado o app.
+  </p>
+  <p>
+    Se alguma coisa não puder ser desfeita, o app avisa em vez de fingir que
+    desfez. E vale lembrar: o Resgate conserta o que o Windows consegue
+    consertar. Se o problema for de uma peça do PC ou de um programa, ele pode
+    não resolver tudo.
+  </p>
+
+  <p>
+    Resumindo: o Resgate do PC é uma ferramenta para usar com calma. Ele
+    verifica, tenta consertar o que dá e conta tudo o que fez. Sem promessa de
+    milagre, mas com trabalho honesto.
+  </p></div>
+<div class="aba-painel" data-aba="Bateria e Temperatura"><h2>Bateria e Temperatura, em detalhe</h2>
+
+  <p>
+    Esta aba mostra como está a energia do seu PC e o quanto as peças estão
+    esquentando. Serve para você perceber quando algo está estranho, como uma
+    bateria que acaba rápido demais ou um notebook que fica quente sem motivo.
+  </p>
+
+  <h3>🔋 O que aparece sobre a bateria</h3>
+  <ul>
+    <li>
+      <b>Carga:</b> quanta bateria ainda resta, em porcentagem (por exemplo,
+      80%).
+    </li>
+    <li>
+      <b>Na tomada:</b> se o carregador do PC está ligado ou não naquele
+      momento.
+    </li>
+    <li>
+      <b>Saúde da bateria:</b> mostra se ela ainda está bem ou se já perdeu
+      parte da força com o tempo. Isso só aparece quando o seu aparelho envia
+      essa informação ao Windows.
+    </li>
+  </ul>
+
+  <h3>🌡️ O que aparece sobre a temperatura</h3>
+  <ul>
+    <li>
+      <b>CPU:</b> o processador, que é como o “cérebro” do PC.
+    </li>
+    <li>
+      <b>GPU:</b> a placa de vídeo, que cuida da imagem na tela e ajuda nos
+      jogos.
+    </li>
+    <li>
+      <b>Outros sensores:</b> alguns PCs têm sensores extras além desses dois.
+      Eles só aparecem quando o aparelho informa.
+    </li>
+  </ul>
+
+  <h3>Por que às vezes aparece “Não disponível”?</h3>
+  <p>
+    Nem todo notebook tem um sensor de temperatura que o Windows consegue ler.
+    Às vezes o sensor existe, mas o driver não entrega o número. O mesmo vale
+    para a saúde da bateria. Nesses casos o Carbon Pulse escreve
+    <b>“Não disponível”</b> em vez de chutar um valor. Não é defeito do app:
+    simplesmente falta essa informação no seu aparelho.
+  </p>
+
+  <h3>💡 Dicas para cuidar do seu PC</h3>
+  <ul>
+    <li>
+      <b>Deixe a ventilação livre.</b> Não use o notebook em cima de cama,
+      almofada ou tapete: isso abafa as saídas de ar e faz tudo esquentar
+      mais.
+    </li>
+    <li>
+      <b>Use na tomada quando precisar de força.</b> Para jogos ou tarefas
+      pesadas, ligar o carregador ajuda o PC a usar todo o seu desempenho,
+      sem economizar por causa da bateria.
+    </li>
+  </ul>
+
+  <p class="assinatura">CARBON PULSE • @estais_bem_morto</p></div>
+<div class="aba-painel" data-aba="Configurações"><h2>Configurações, em detalhe</h2>
+
+  <p>
+    A aba <b>Configurações</b> é onde você deixa o Carbon Pulse do seu jeito.
+    Lá dá para trocar o tema, mudar o idioma, refazer as perguntas da primeira
+    execução e ver a versão do app. Vamos ver cada uma dessas opções.
+  </p>
+
+  <h3>Trocar de tema 🎄</h3>
+  <p>
+    O tema é o visual do app: as cores do fundo, dos botões e dos destaques.
+    O tema oficial padrão é o <b>Blood Carbon</b>, escuro, com vermelho e
+    cinza. Na <b>v0.15</b>, que é a versão de Natal, o tema de Natal já vem
+    selecionado quando você abre o app. Se quiser, troque quando quiser.
+  </p>
+  <p>
+    Para trocar: abra <b>Configurações</b>, procure a parte de <b>tema</b> e
+    clique no tema que você gostar. Ele muda na hora, e o app lembra da sua
+    escolha da próxima vez que abrir. São 13 temas:
+  </p>
+  <ul>
+    <li><b>Blood Carbon</b> — o padrão oficial: preto com vermelho;</li>
+    <li><b>Pure AMOLED</b> — preto puro com branco;</li>
+    <li><b>Midnight</b> — azul escuro;</li>
+    <li><b>Cyber Red</b> — vermelho neon;</li>
+    <li><b>Neon Blue</b> — azul neon;</li>
+    <li><b>Purple Galaxy</b> — roxo e rosa;</li>
+    <li><b>Matrix</b> — verde;</li>
+    <li><b>Emerald</b> — verde-esmeralda;</li>
+    <li><b>Arctic</b> — tema claro, branco e azul;</li>
+    <li><b>Titanium</b> — cinza metálico;</li>
+    <li><b>Cyberpunk</b> — amarelo e rosa;</li>
+    <li><b>Gold</b> — dourado;</li>
+    <li><b>Christmas</b> — vermelho e verde de Natal.</li>
+  </ul>
+  <p>
+    Além dos temas, também existe a opção de usar uma <b>cor de destaque
+    personalizada</b>: você digita o código HEX (ou os valores RGB), confere a
+    prévia e pode salvar as cores que mais gostou nos favoritos.
+  </p>
+
+  <h3>Trocar o idioma 🌐</h3>
+  <p>
+    O Carbon Pulse fala <b>6 idiomas</b>. O padrão é o <b>português do Brasil
+    (PT-BR)</b>. Para trocar: abra <b>Configurações</b>, procure a parte de
+    <b>idioma</b> e escolha o que você quer. Os textos do app passam a aparecer
+    no idioma escolhido.
+  </p>
+
+  <h3>Refazer a configuração inicial</h3>
+  <p>
+    Na primeira vez que você abre o app, ele faz algumas perguntas para se
+    ajustar a você: como você usa o PC, qual tema prefere e qual é a sua
+    experiência com computador. Se quiser responder tudo de novo, abra
+    <b>Configurações</b> e procure a opção de <b>refazer a configuração
+    inicial</b>. As perguntas de boas-vindas aparecem outra vez, e você pode
+    mudar as suas respostas.
+  </p>
+
+  <h3>Onde ver a versão</h3>
+  <p>
+    A versão do app aparece em dois lugares. Em <b>Configurações</b> fica a
+    parte com as informações da versão, junto do acesso à documentação. E no
+    canto de baixo à esquerda da janela aparece sempre
+    <b>CARBON PULSE v0.2 • @estais_bem_morto</b>.
+  </p>
+
+  <p>
+    Essas opções são só do app: elas mudam o visual e os textos, não os ajustes
+    do Windows.
+  </p></div>
+<div class="aba-painel" data-aba="Rede e Internet"><h2>Rede e Internet, em detalhe</h2>
+  <span class="selo">DEMO v0.2</span>
+
+  <p>A aba <b>Rede e Internet</b> 🌐 mostra como está a sua conexão e junta três botões úteis: consertar a internet, limpar o cache de DNS e medir a velocidade. Ela chegou na v0.15 BETA, então ainda pode mudar.</p>
+
+  <h3>O que a página mostra</h3>
+  <p>No cartão <b>"Sua conexão agora"</b> aparecem informações lidas direto do Windows:</p>
+  <ul>
+    <li><b>O nome da conexão:</b> o nome do adaptador de rede ou do Wi-Fi em que você está conectado.</li>
+    <li><b>Velocidade do link:</b> a velocidade que o seu adaptador está usando agora, em Mbps.</li>
+    <li><b>DNS:</b> os servidores que traduzem o nome dos sites (por exemplo, "exemplo.com") para o endereço numérico que o computador entende.</li>
+    <li><b>Ajuste da janela TCP:</b> se o Windows está ajustando sozinho o tamanho da "porta de entrega" dos dados. Aparece <b>Ligado (normal)</b>, <b>Desligado</b>, <b>Ligado, mas limitado</b> ou <b>Não disponível</b>.</li>
+  </ul>
+  <p>Nada é inventado: quando o Windows não informa alguma coisa, aparece <b>"Não disponível"</b>. O botão <b>"Ver de novo"</b> lê tudo outra vez.</p>
+
+  <h3>O botão "Consertar minha internet"</h3>
+  <p>Antes de fazer qualquer coisa, o app pede confirmação: você pode confirmar ou cancelar. Se confirmar, ele coloca os ajustes de rede de volta no padrão do Windows: o ajuste automático da janela TCP volta ao normal, e outros dois ajustes de rede (RSC e carimbos de tempo) voltam ao padrão. Isso não apaga os seus arquivos, e o que for mudado fica registrado no histórico, com os comandos para desfazer.</p>
+  <p>Pense na internet como água passando por um cano. Se o cano é largo, passa muita água de uma vez. A <b>janela</b> é a largura da "porta" onde os dados entram: o Windows sabe abrir e fechar essa porta conforme a entrega vai indo bem. Se algum programa desliga esse ajuste, a porta fica pequena, os dados entram aos poucos e o download fica lento, mesmo com uma internet rápida. É como um entregador que só pode deixar um pacote por vez na porta. 📦 O botão abre a porta de novo.</p>
+
+  <h3>Limpar cache de DNS</h3>
+  <p>O Windows guarda uma lista dos "endereços" dos sites que você já visitou, para abrir mais rápido da próxima vez. Se um site mudou de lugar, essa lista velha pode atrapalhar e o site não abrir. Este botão apaga a lista guardada (usando o comando <b>ipconfig /flushdns</b> do Windows), e ela se refaz sozinha conforme você navega. A ação também fica no histórico.</p>
+
+  <h3>Medir velocidade</h3>
+  <p>Este botão baixa um arquivo de teste de verdade (do servidor speed.cloudflare.com) e mede quanto tempo demorou. O resultado aparece em <b>Mbps</b>: quanto maior o número, mais rápido para baixar. A tela mostra uma barra de progresso enquanto o teste roda. O app pede 2 MB de dados, e o servidor aceita no máximo 50 MB por teste, justamente para não gastar a sua conexão. É um teste de <b>download</b>, não de envio (upload).</p>
+
+  <h3>Por que era preciso administrador?</h3>
+  <p>Mudar os ajustes de rede do Windows vale para o computador inteiro, não só para um programa. Por isso o Windows só deixa fazer isso quem está como <b>administrador</b>. O app confere isso antes: se você não estiver como administrador, ele avisa na tela e pede para abrir o Carbon Pulse com o botão direito e escolher <b>"Executar como administrador"</b>.</p>
+
+  <p>Se algo der errado, o app mostra a mensagem de erro de verdade na tela, sem esconder o problema. Esta é uma versão <b>BETA</b>: o que está descrito aqui pode mudar antes da versão final.</p></div>
+<div class="aba-painel" data-aba="Processador e Placa de Video"><h2>Processador e Placa de Video, em detalhe</h2>
+  <span class="selo">DEMO v0.2</span>
+
+  <p>Estas duas abas são novas e ainda estão em teste: podem mudar até a v0.2. Elas mostram só o que o seu próprio PC informa. Se um dado não existe, aparece <b>“Não disponível”</b> em vez de um número inventado.</p>
+
+  <h3>🧠 A aba do Processador</h3>
+  <p>O processador é o cérebro do PC: ele faz as contas de tudo o que você abre. No topo aparece o nome dele. Embaixo, a aba mostra:</p>
+  <ul>
+    <li><b>Núcleos:</b> quantos “trabalhadores” o processador tem. Cada núcleo faz uma tarefa, então mais núcleos conseguem fazer mais coisas ao mesmo tempo.</li>
+    <li><b>Frequência:</b> a velocidade dele, medida em GHz (gigahertz). Pense no velocímetro de um carro: quanto maior o número, mais rápido ele vai.</li>
+    <li><b>Uso:</b> uma porcentagem de quanto ele está ocupado agora. 0% quer dizer parado; 100% quer dizer trabalhando no máximo.</li>
+    <li><b>Temperatura:</b> o quanto ele está esquentando, em °C. Só aparece quando o PC tem um sensor que informa isso. Se não tiver, fica “Não disponível”.</li>
+  </ul>
+
+  <h3>O que é o TURBO?</h3>
+  <p>Todo processador tem uma velocidade normal. O turbo é um modo que deixa ele passar dessa velocidade quando precisa de mais força. É como um atleta que anda normalmente e, na hora de correr, dispara.</p>
+  <p>Só que correr cansa e esquenta. Com o turbo ligado, o processador fica mais rápido, mas esquenta mais, gasta mais energia e o ventilador pode fazer mais barulho.</p>
+  <p>Com o turbo desligado, ele fica na velocidade normal: mais frio e mais silencioso, gastando menos energia. Em troca, pode ficar um pouco mais lento em jogos e programas pesados.</p>
+  <p>No app, o turbo é um interruptor. O Carbon Pulse <b>pergunta antes</b> de ligar ou desligar. Às vezes o Windows pede permissão de administrador; nesse caso, abra o Carbon Pulse como administrador. E alguns processadores não deixam mudar o turbo por esse caminho: aí o interruptor aparece como <b>indisponível</b>.</p>
+
+  <h3>🎮 A aba da Placa de Vídeo</h3>
+  <p>A placa de vídeo é a peça que desenha a tela: o Windows, os vídeos e os jogos passam por ela. A aba mostra:</p>
+  <ul>
+    <li><b>Nome:</b> o modelo da placa, junto com o fabricante.</li>
+    <li><b>Memória:</b> a memória própria da placa, separada da memória RAM do PC. É onde ela guarda imagens e texturas.</li>
+    <li><b>Driver:</b> a versão e a data do programa que faz o Windows conversar com a placa. Sem ele, a placa não funciona direito.</li>
+    <li><b>Resolução:</b> o tamanho da tela em pontos (por exemplo, largura × altura). É o mesmo tamanho que você escolhe nas configurações de tela do Windows.</li>
+  </ul>
+  <p>A aba também mostra o status da placa no Gerenciador de Dispositivos: é ali que o Windows avisa quando algo está com problema.</p>
+
+  <h3>Quando vale atualizar o driver?</h3>
+  <p>Atualize se:</p>
+  <ul>
+    <li>o Gerenciador de Dispositivos mostra um erro na placa;</li>
+    <li>jogos travam, fecham sozinhos ou mostram imagens estranhas;</li>
+    <li>um jogo novo pede um driver mais novo para funcionar;</li>
+    <li>a data do driver é de mais de um ano atrás e você joga ou usa programas pesados. O próprio app avisa quando o driver está velho.</li>
+  </ul>
+  <p>Se está tudo funcionando, na maioria das vezes <b>não precisa atualizar</b>. Um driver novo sem motivo pode trazer problemas novos.</p>
+  <p>Baixe sempre do site oficial do fabricante da sua placa: NVIDIA, AMD ou Intel. Evite sites de download desconhecidos. O Windows Update também entrega drivers, mas a versão do site do fabricante costuma ser mais nova.</p>
+  <p>O Carbon Pulse só mostra as informações: ele não baixa nem instala driver nenhum sozinho.</p></div>
+<div class="aba-painel" data-aba="As otimizações em números"><h2>As otimizações em números</h2>
+  <div class="grade-cartoes">
+    <div class="cartao">
+      <h4>148 ajustes de otimização</h4>
+      <p>O catálogo do Carbon Pulse reúne 148 ajustes do Windows prontos para aplicar – cada um com explicação, nível de risco e opção de desfazer.</p>
+    </div>
+    <div class="cartao">
+      <h4>7 perfis prontos</h4>
+      <p>Para não escolher um por um: <b>Gaming</b>, <b>Ultra Leve</b>, <b>Economia de Bateria</b>, <b>Equilibrado</b>, <b>Alto Desempenho</b>, <b>Silencioso</b> e <b>Personalizado</b>.</p>
+    </div>
+    <div class="cartao">
+      <h4>1 histórico de tudo</h4>
+      <p>Cada alteração fica registrada: o que mudou, quando e o que fazer para voltar atrás.</p>
+    </div>
+    <div class="cartao">
+      <h4>0 números inventados</h4>
+      <p>Se o PC não informa algo, aparece "Não disponível" – nunca um valor chutado.</p>
+    </div>
+  </div>
+  <p>Dentro do app você escolhe o que quer: aplicar um perfil inteiro de uma vez ou abrir o catálogo e ver ajuste por ajuste, do jeito que preferir.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="interno">
+<section class="frag" id="planos">
+  <h2>🔴 Planos do Carbon Pulse</h2>
+  <p>A Carbon Pulse é um conjunto de ferramentas avançadas para otimização, manutenção, diagnóstico e recuperação do Windows. Escolha o plano que combina com você:</p>
+
+  <div class="grade-cartoes">
+    <div class="cartao">
+      <h4>🥉 Painel Básico</h4>
+      <p><b>50 otimizações.</b></p>
+      <ul>
+        <li>Limpeza de arquivos temporários</li>
+        <li>Gerenciamento de inicialização</li>
+        <li>Otimização básica de memória</li>
+        <li>Ajustes de desempenho</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <h4>🥈 Painel Super</h4>
+      <p><b>85 otimizações.</b></p>
+      <ul>
+        <li>Todas as funções do Básico</li>
+        <li>Otimização de energia</li>
+        <li>Diagnóstico de armazenamento</li>
+        <li>Ajustes de rede</li>
+        <li>Gerenciamento de serviços</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <h4>🥇 Painel Extreme Premium</h4>
+      <p><b>140 otimizações.</b></p>
+      <ul>
+        <li>Todas as funções do Super</li>
+        <li>Otimizações avançadas para jogos</li>
+        <li>Diagnóstico de hardware</li>
+        <li>Monitoramento de temperatura</li>
+        <li>Ajustes avançados do Windows</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <h4>💎 Painel Supreme Carbon</h4>
+      <p><b>200 otimizações.</b></p>
+      <ul>
+        <li>Todas as funções anteriores</li>
+        <li>Ferramentas avançadas de manutenção</li>
+        <li>Recuperação de configurações</li>
+        <li>Diagnóstico completo</li>
+        <li>Gerenciamento avançado do sistema</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>🚀 Aplicativos Carbon</h3>
+  <div class="grade-cartoes">
+    <div class="cartao"><h4>Carbon RAM Cleaner</h4><p>Gerenciamento e diagnóstico de memória RAM.</p></div>
+    <div class="cartao"><h4>Carbon Driver Center</h4><p>Identificação e atualização de drivers pelos fabricantes.</p></div>
+    <div class="cartao"><h4>Carbon Battery</h4><p>Saúde, consumo e economia de bateria.</p></div>
+    <div class="cartao"><h4>Carbon Game Boost</h4><p>Otimizações seguras para jogos.</p></div>
+    <div class="cartao"><h4>Carbon Network</h4><p>Diagnóstico de internet, DNS e conexão.</p></div>
+    <div class="cartao"><h4>Carbon Startup</h4><p>Controle de programas que iniciam com o Windows.</p></div>
+    <div class="cartao"><h4>Carbon Storage</h4><p>Análise de SSD, HDD e espaço ocupado.</p></div>
+    <div class="cartao"><h4>Carbon Temperature</h4><p>Monitoramento de CPU, GPU e temperaturas.</p></div>
+    <div class="cartao"><h4>Carbon Health</h4><p>Diagnóstico geral do computador.</p></div>
+    <div class="cartao"><h4>Carbon Rescue</h4><p>Pontos de restauração e reversão de alterações.</p></div>
+  </div>
+
+  <h3>💡 Outras funcionalidades</h3>
+  <ul>
+    <li>Detecção automática da marca e modelo do computador</li>
+    <li>Identificação de hardware</li>
+    <li>Perfis para computadores fracos, intermediários e potentes</li>
+    <li>Modo economia de bateria e modo máximo desempenho</li>
+    <li>Comparação antes e depois das otimizações</li>
+    <li>Histórico de alterações e restauração das configurações originais</li>
+    <li>Verificação de integridade do Windows</li>
+    <li>Monitor de processos em tempo real</li>
+    <li>Atualizador de aplicativos</li>
+    <li>Relatório completo da saúde do computador</li>
+  </ul>
+
+  <h3>💻 Desenvolvimento</h3>
+  <p>Cada módulo é desenvolvido separadamente, com funcionalidades reais, testes e possibilidade de desfazer alterações.</p>
+  <p><b>Meta do projeto:</b> 200 otimizações • 10 módulos principais • interface premium • Windows 10 e 11 • baixo consumo de memória e CPU.</p>
+  <p class="assinatura"><b>CARBON PULSE</b> — Performance além dos limites. 🔴</p>
+</section>
+</div>
+
+<section class="frag" id="planos-detalhado">
+  <div class="interno">
+    <h2>Planos e aplicativos em detalhes</h2>
+    <p>Clique em uma aba para conhecer cada plano e cada aplicativo Carbon.</p>
+    <div data-abas>
+<div class="aba-painel" data-aba="Painel Básico"><h2>Painel Básico, em detalhe</h2>
+
+  <p>
+    O Painel Básico é o plano mais simples do Carbon Pulse. Ele serve para
+    quem quer o essencial: um Windows mais limpo, mais leve e mais rápido no
+    dia a dia, sem entrar em ajustes avançados.
+  </p>
+  <p>
+    Se você usa o PC para estudar, trabalhar, ver vídeos e navegar, e só
+    quer que ele pare de ficar lento e cheio de coisas inúteis, o Básico é
+    para você.
+  </p>
+
+  <h3>🧹 O que são as ~50 otimizações</h3>
+  <p>
+    São cerca de 50 tarefas e ajustes prontos. Cada um mexe em uma coisa
+    específica do Windows, como apagar lixo, organizar o que abre junto com o
+    sistema ou liberar memória.
+  </p>
+  <p>
+    Nada é feito no escuro: cada ajuste tem uma explicação simples, um aviso
+    de risco quando precisa e a opção de desfazer depois. Você lê, entende e
+    só então aplica.
+  </p>
+
+  <h3>O que o Básico inclui</h3>
+  <ul>
+    <li>
+      <b>Limpeza de arquivos temporários:</b> apaga os arquivos que o Windows e
+      os programas deixam para trás. No dia a dia, isso libera espaço no disco
+      e ajuda quando o PC está cheio de lixo acumulado.
+    </li>
+    <li>
+      <b>Gerenciamento de inicialização:</b> mostra e organiza os programas que
+      abrem sozinhos quando você liga o PC. Desligar o que você não usa faz o
+      Windows começar mais rápido e gasta menos memória logo de cara.
+    </li>
+    <li>
+      <b>Otimização básica de memória:</b> libera a memória RAM que ficou presa
+      em processos que não são importantes. É útil quando você abre muitas abas
+      e muitos programas ao mesmo tempo. Ele não fecha os seus programas.
+    </li>
+    <li>
+      <b>Ajustes de desempenho:</b> muda configurações do Windows que afetam a
+      velocidade e a resposta do PC. Cada ajuste explica o que muda e o risco
+      que tem, e existem perfis para computadores fracos, intermediários e
+      potentes.
+    </li>
+  </ul>
+
+  <h3>💡 Dicas de uso</h3>
+  <ul>
+    <li>
+      <b>Comece pela inicialização.</b> Olhe a lista do que abre com o Windows
+      e desligue só o que você reconhece e não usa. Se sentir falta de algo, é
+      só ligar de novo.
+    </li>
+    <li>
+      <b>Faça uma coisa por vez.</b> Use a comparação antes e depois e o
+      histórico para ver o que mudou. Se algo ficar estranho, desfaça em vez de
+      aplicar tudo de uma vez.
+    </li>
+  </ul>
+
+  <p><b>CARBON PULSE</b> • @estais_bem_morto</p></div>
+<div class="aba-painel" data-aba="Painel Super"><h2>Painel Super, em detalhe</h2>
+
+  <p>
+    O Painel Super é para quem quer mais que o básico. Ele tem
+    <b>85 otimizações</b> e inclui todas as funções do Painel Básico. Além
+    disso, cuida de quatro áreas que fazem diferença no dia a dia: energia,
+    armazenamento, rede e serviços do Windows.
+  </p>
+  <p>
+    É o plano de quem usa o PC para jogar, trabalhar, estudar ou tudo junto.
+    Se você só navega e assiste a vídeos, o Básico já resolve. Mas se o PC é a
+    sua ferramenta principal, o Super ajuda a mantê-lo rápido e estável.
+  </p>
+
+  <h3>O que o Super herda do Básico</h3>
+  <p>
+    Tudo o que o Básico faz continua aqui: limpeza de arquivos temporários,
+    controle dos programas que abrem junto com o Windows, otimização básica
+    de memória e ajustes de desempenho. Quem sobe do Básico para o Super não
+    perde nada: só ganha funções novas.
+  </p>
+
+  <h3>🔋 Energia</h3>
+  <p>
+    O Windows tem vários modos de usar energia, e nem sempre o modo ativo é o
+    melhor para o que você está fazendo. A otimização de energia ajusta esses
+    modos para o PC não gastar força à toa nem ficar lento sem motivo.
+  </p>
+  <ul>
+    <li>
+      <b>Notebook longe da tomada:</b> o foco é economizar bateria, para você
+      assistir a uma aula ou terminar um trabalho sem o PC apagar no meio.
+    </li>
+    <li>
+      <b>Notebook na tomada:</b> o foco é desempenho, para o jogo ou o programa
+      pesado usar toda a força do PC.
+    </li>
+    <li>
+      <b>Desktop:</b> evita que o PC fique preso em modo de economia sem
+      necessidade, o que pode deixar tudo mais lento.
+    </li>
+  </ul>
+  <p>
+    Exemplo prático: você abre o jogo e o PC estava em modo de economia. A
+    otimização coloca o modo de desempenho, e o PC para de segurar força sem
+    motivo. No fim do dia, longe da tomada, o modo de economia volta a
+    ajudar a bateria durar mais.
+  </p>
+
+  <h3>💾 Diagnóstico de armazenamento</h3>
+  <p>
+    O disco guarda o Windows, os programas, os jogos e os seus arquivos.
+    Quando ele enche ou começa a dar problema, o PC todo fica lento. O
+    diagnóstico olha o disco e mostra o que está acontecendo, de um jeito
+    simples de entender.
+  </p>
+  <ul>
+    <li>
+      <b>Espaço ocupado:</b> mostra o que está tomando o seu espaço, como jogos
+      grandes, vídeos e arquivos temporários que só acumulam.
+    </li>
+    <li>
+      <b>Saúde do disco:</b> indica como estão o SSD ou o HD, para você se
+      organizar antes que algo falhe de vez.
+    </li>
+    <li>
+      <b>Resultado simples:</b> em vez de números difíceis, você vê o que está
+      pesado e o que pode ser limpo com segurança.
+    </li>
+  </ul>
+  <p>
+    Exemplo prático: o jogo demora para abrir e o PC trava ao salvar um
+    arquivo. O diagnóstico mostra que o disco está quase cheio. Aí você decide
+    o que tirar, com calma, sabendo o que ocupa mais.
+  </p>
+
+  <h3>🌐 Rede</h3>
+  <p>
+    A rede é o que liga o seu PC à internet. Quando ela está mal ajustada,
+    tudo parece lento: jogo trava, chamada de vídeo falha, site demora a abrir.
+    Os ajustes de rede mexem em configurações de conexão para deixar tudo
+    mais estável.
+  </p>
+  <ul>
+    <li>
+      <b>Diagnóstico:</b> verifica a internet, o DNS e a conexão. O DNS é como
+      uma lista telefônica: ele transforma o nome do site no endereço certo. Se
+      ele está com problema, o site não abre, mesmo com internet funcionando.
+    </li>
+    <li>
+      <b>Ajustes:</b> aplicam configurações de rede seguras para o seu uso. Se
+      algo não melhorar, dá para desfazer e voltar como era antes.
+    </li>
+  </ul>
+  <p>
+    Exemplo prático: a chamada de vídeo trava e o jogo fica com ping alto. Ping
+    é o tempo que a informação leva para ir e voltar. Antes de culpar o PC, o
+    diagnóstico mostra se o problema está na conexão.
+  </p>
+
+  <h3>Serviços do Windows</h3>
+  <p>
+    Serviços são pequenos programas que o Windows roda em segundo plano, mesmo
+    quando você não está vendo. Muitos são necessários. Outros só gastam
+    memória e processador. O gerenciamento de serviços mostra a lista,
+    explica para que serve cada um e deixa você desligar o que não precisa.
+  </p>
+  <ul>
+    <li>
+      <b>Exemplo:</b> se você nunca usa impressora, o serviço de impressão pode
+      ficar desligado sem saudade.
+    </li>
+    <li>
+      <b>Sem susto:</b> o app explica antes de mexer, você decide, e dá para
+      voltar atrás depois.
+    </li>
+  </ul>
+  <p>
+    Exemplo prático: o PC fica lento mesmo sem nada aberto na tela. Muitos
+    serviços rodando ao mesmo tempo podem ser parte da causa. Desligando os que
+    não fazem falta, sobra mais memória para o que você realmente usa.
+  </p>
+
+  <h3>Quando vale subir do Básico para o Super</h3>
+  <ul>
+    <li>Você joga no PC e quer mais desempenho sem perder estabilidade.</li>
+    <li>Usa notebook e a bateria acaba rápido demais.</li>
+    <li>O disco vive cheio e o PC demora mais do que deveria.</li>
+    <li>A internet é instável em jogos ou chamadas de vídeo.</li>
+    <li>O PC tem muitos programas rodando em segundo plano.</li>
+  </ul>
+  <p>
+    Se você só quer manter o PC limpo, controlar a inicialização e fazer ajustes
+    simples, o Básico já dá conta. O Super começa a valer quando o PC é usado
+    para coisas mais pesadas e você quer cuidado extra em cada parte.
+  </p>
+
+  <h3>Segurança e como voltar atrás</h3>
+  <p>
+    O Super segue a mesma regra do resto do Carbon Pulse: nada é mexido sem
+    você saber, e as alterações podem ser desfeitas. O histórico guarda o que
+    foi mudado, e os pontos de restauração do Carbon Rescue permitem voltar ao
+    estado anterior se algo não gostar. A limpeza também não apaga os seus
+    arquivos pessoais: documentos, fotos, vídeos e downloads continuam onde
+    estão.
+  </p>
+
+  <p class="assinatura">CARBON PULSE • @estais_bem_morto</p></div>
+<div class="aba-painel" data-aba="Painel Extreme Premium"><h2>Painel Extreme Premium, em detalhe</h2>
+
+  <p>
+    O Painel Extreme Premium é o plano mais completo da linha principal do
+    Carbon Pulse. Ele junta tudo o que existe no Painel Super com funções
+    extras, chegando a cerca de 140 otimizações. É feito para quem joga e
+    para quem gosta de mexer no computador a fundo.
+  </p>
+
+  <p>
+    A ideia é simples: mais controle sobre o PC, com explicações claras e a
+    opção de desfazer quando algo não ficar bom.
+  </p>
+
+  <h3>O que vem além do Super</h3>
+  <ul>
+    <li><b>Otimizações para jogos:</b> ajustes seguros pensados para a hora de jogar, com menos coisas do sistema atrapalhando o jogo.</li>
+    <li><b>Diagnóstico de hardware:</b> o Carbon Pulse identifica as peças do seu computador, como processador, placa de vídeo, memória e armazenamento, e mostra o que encontrou.</li>
+    <li><b>Monitoramento de temperatura:</b> acompanha o calor do processador e da placa de vídeo, para você saber se o PC está esquentando demais.</li>
+    <li><b>Ajustes avançados do Windows:</b> opções mais fundas do sistema, cada uma com explicação em palavras simples, aviso de risco e informação sobre desfazer.</li>
+  </ul>
+
+  <h3>Para quem é esse plano</h3>
+  <ul>
+    <li><b>Gamers:</b> quem quer o PC mais preparado na hora de jogar e quer ver o que está acontecendo enquanto joga.</li>
+    <li><b>Usuários avançados:</b> quem gosta de ajustar o Windows com detalhe, mas não quer fazer tudo na mão nem no escuro.</li>
+    <li><b>Quem usa o PC pesado:</b> quem roda programas grandes, edita vídeo, mexe com várias janelas ao mesmo tempo ou simplesmente quer o máximo de controle.</li>
+  </ul>
+
+  <h3>Um exemplo: antes e depois 🎮</h3>
+  <p>
+    Imagine o seu dia a dia de quem joga. Antes de conhecer o Extreme, o
+    normal era mais ou menos assim:
+  </p>
+  <p><b>Antes:</b></p>
+  <ul>
+    <li>O PC liga e vários programas abrem sozinhos, comendo memória antes mesmo do jogo.</li>
+    <li>O jogo demora a abrir e dá engasgos justo na hora mais importante.</li>
+    <li>A ventoinha faz barulho e você não sabe se é calor demais ou só barulho normal.</li>
+    <li>Você não sabe qual peça está segurando o PC: se é a memória, a placa de vídeo ou o disco.</li>
+    <li>Você mexe em uma configuração do Windows, algo para de funcionar e não sabe o que foi.</li>
+  </ul>
+  <p><b>Depois, com o Extreme:</b></p>
+  <ul>
+    <li>Você usa o Carbon Startup para decidir o que abre junto com o Windows.</li>
+    <li>Antes de jogar, aplica o perfil de jogos do Carbon Game Boost.</li>
+    <li>Durante a partida, vê a temperatura do processador e da placa de vídeo na tela.</li>
+    <li>Faz o diagnóstico de hardware e entende onde está o gargalo do seu PC.</li>
+    <li>Se algum ajuste causar problema, abre o histórico e desfaz a mudança.</li>
+  </ul>
+  <p>
+    O Carbon Pulse também mostra a comparação antes e depois das otimizações,
+    para você ver na prática o que mudou.
+  </p>
+
+  <h3>O que esperar (e o que não esperar)</h3>
+  <p>
+    O Extreme deixa o PC mais bem ajustado, mas não é mágica. O resultado
+    depende do seu computador, do jogo e da configuração que você escolher.
+    Um PC antigo não vira um PC novo, mas pode ficar mais organizado e com
+    menos coisas atrapalhando.
+  </p>
+  <p>
+    Uma coisa o Carbon Pulse nunca faz: desligar o Defender, o Firewall, o
+    Windows Update ou serviços essenciais do Windows.
+  </p>
+
+  <h3>Segurança em primeiro lugar</h3>
+  <ul>
+    <li>Cada ajuste explica o que muda, com palavras fáceis.</li>
+    <li>O risco de cada ajuste aparece antes de você aplicar.</li>
+    <li>O Carbon Pulse guarda uma cópia da configuração antes de mudar qualquer coisa.</li>
+    <li>O histórico mostra tudo o que foi feito e permite voltar atrás quando é seguro.</li>
+  </ul>
+
+  <h3>Uma dica</h3>
+  <p>
+    Vá com calma: aplique os ajustes em grupos pequenos, jogue um pouco e veja
+    como o PC se comporta. Se algo ficar estranho, use o histórico para
+    desfazer. Mudar uma coisa por vez é sempre mais fácil de entender do que
+    apertar todos os botões de uma vez.
+  </p>
+
+  <p><b>CARBON PULSE • @estais_bem_morto</b></p></div>
+<div class="aba-painel" data-aba="Painel Supreme Carbon"><h2>Painel Supreme Carbon, em detalhe</h2>
+  <p>O Painel Supreme Carbon é o plano mais completo do Carbon Pulse. Ele junta tudo o que os outros painéis fazem e coloca mais ferramentas na caixa: a meta é chegar a cerca de 200 otimizações. Pense nele como a oficina inteira, e não só uma caixa de ferramentas. 💎</p>
+
+  <p>O que é uma otimização? É um ajuste que deixa o computador trabalhar melhor, como regular o banco e o freio de uma bicicleta. Nada de mágica: cada ajuste é explicado antes e pode ser desfeito.</p>
+
+  <h3>O que vem no plano</h3>
+  <ul>
+    <li>Todas as funções dos painéis Básico, Super e Extreme Premium</li>
+    <li>Ferramentas avançadas de manutenção</li>
+    <li>Recuperação de configurações</li>
+    <li>Diagnóstico completo</li>
+    <li>Gerenciamento avançado do sistema</li>
+  </ul>
+
+  <h3>Ferramentas avançadas de manutenção</h3>
+  <p>Manutenção é cuidar das coisas antes que elas quebrem, como trocar o óleo da bicicleta. As ferramentas avançadas são a parte mais funda da caixa de ferramentas: elas servem para cuidar do computador com mais detalhe do que as ferramentas simples.</p>
+
+  <h3>Recuperação de configurações</h3>
+  <p>Imagine que você arrumou o quarto, mas não gostou de como ficou. A recuperação de configurações é o botão de voltar atrás: o app guarda uma foto do jeito que estava antes de mexer em qualquer coisa. Se algo der errado, dá para voltar ao começo.</p>
+
+  <h3>Diagnóstico completo</h3>
+  <p>É como a consulta no médico: em vez de olhar só a garganta, o médico examina tudo. O diagnóstico completo olha o computador inteiro, encontra problemas e mostra um relatório fácil de entender sobre como está a saúde do PC. 🩺</p>
+
+  <h3>Gerenciamento avançado do sistema</h3>
+  <p>É como ganhar as chaves da casa toda, e não só do seu quarto. Você vê e controla mais partes do Windows. Com poder maior vem mais responsabilidade: por isso cada mudança é explicada e pode ser desfeita.</p>
+
+  <h3>Para quem faz sentido</h3>
+  <ul>
+    <li><b>Usuários avançados:</b> quem gosta de mexer nos detalhes e entender cada ajuste.</li>
+    <li><b>Técnicos:</b> quem cuida de vários computadores e precisa de um diagnóstico completo em um lugar só.</li>
+    <li><b>Quem quer tudo:</b> quem prefere um plano só, com todas as funções, em vez de escolher item por item.</li>
+  </ul>
+
+  <p>Se você está começando agora, um painel mais simples pode bastar. O Supreme é para quem quer o conjunto completo.</p>
+
+  <p class="assinatura"><b>CARBON PULSE</b> — Performance além dos limites. 🔴</p></div>
+<div class="aba-painel" data-aba="Carbon RAM Cleaner e Carbon Health"><h2>Carbon RAM Cleaner e Carbon Health</h2>
+  <p>
+    O Carbon Pulse tem dois aplicativos que cuidam de coisas diferentes: o
+    <b>Carbon RAM Cleaner</b> cuida da memória RAM e o <b>Carbon Health</b> faz
+    o diagnóstico do computador. Abaixo, cada um é explicado com calma.
+  </p>
+
+  <h3>🧠 Carbon RAM Cleaner: cuidando da memória RAM</h3>
+  <p>
+    A memória RAM é a memória de trabalho do computador. Pense nela como a
+    mesa de trabalho: é onde você deixa os papéis que está usando agora.
+    Quando a mesa fica cheia demais, você perde tempo trocando papéis de lugar
+    e o trabalho fica lento. O RAM Cleaner é como alguém que organiza a mesa:
+    tira o que ninguém está usando e deixa espaço livre para o que importa.
+  </p>
+
+  <h4>O que ele faz</h4>
+  <ul>
+    <li>Mostra quanto da sua RAM está em uso naquele momento.</li>
+    <li>Lista os programas que mais estão gastando memória, para você saber quem está enchendo a mesa.</li>
+    <li>Tem o botão <b>Limpar RAM</b>: ele libera a memória de trabalho que ficou parada em processos não críticos (programas comuns, que não são essenciais para o Windows).</li>
+    <li>Protege os processos essenciais do Windows: eles nunca são encerrados.</li>
+    <li>Registra cada limpeza no histórico do Carbon Pulse, com data e resultado. Assim você pode ver depois o que foi feito, quando e com que efeito.</li>
+  </ul>
+
+  <h4>Quando usar</h4>
+  <p>
+    Use quando o PC estiver lento e você tiver muitas abas do navegador e muitos
+    programas abertos ao mesmo tempo. É o momento em que a mesa está cheia. Se o
+    PC está tranquilo, não precisa clicar em nada.
+  </p>
+
+  <h4>O que ele NÃO faz</h4>
+  <ul>
+    <li><b>Não fecha os seus programas:</b> o que você abriu continua aberto.</li>
+    <li><b>Não encerra processos essenciais do Windows</b> (como <code>lsass</code> ou <code>dwm</code>). Eles são protegidos e nunca são tocados.</li>
+    <li><b>Não apaga nenhum arquivo seu.</b></li>
+    <li><b>Não aumenta a RAM física do PC:</b> ele só organiza a memória que já existe. Não é um acelerador mágico.</li>
+    <li><b>Não inventa número:</b> se o PC não informar alguma medida, aparece <b>“Não disponível”</b>.</li>
+  </ul>
+
+  <h3>🩺 Carbon Health: o check-up do computador</h3>
+  <p>
+    O Carbon Health é como um check-up no médico, ou como o painel do carro
+    com as luzinhas de aviso: ele olha cada parte do PC, mede o que pode ser
+    medido e mostra o resultado de um jeito fácil de entender. No Carbon
+    Pulse, esse diagnóstico aparece em várias partes, como o Início (resumo do
+    PC e uso em tempo real), a Bateria e Temperatura e a Central de Drivers.
+  </p>
+
+  <h4>O que ele faz</h4>
+  <ul>
+    <li>Reúne as informações do hardware detectado: processador, memória, discos, placa de vídeo e sistema operacional.</li>
+    <li>Mostra o uso em tempo real de CPU, RAM e disco.</li>
+    <li>Mostra a carga, o estado de energia e a saúde da bateria, quando o hardware informa.</li>
+    <li>Mostra as temperaturas de CPU, GPU e outros sensores, quando o driver informa.</li>
+    <li>Junta informações de dispositivos e drivers, indicando problemas quando o Windows avisa.</li>
+    <li>Gera um relatório completo da saúde do computador.</li>
+  </ul>
+
+  <h4>Quando usar</h4>
+  <p>
+    Use para conhecer melhor o seu PC, quando ele estiver lento ou estranho e
+    você quiser entender o que está acontecendo, e antes e depois de uma
+    otimização, para comparar como era com como ficou.
+  </p>
+
+  <h4>O que ele NÃO faz</h4>
+  <ul>
+    <li><b>Não chuta valores:</b> se um sensor ou driver não mostra a informação, aparece <b>“Não disponível”</b> em vez de um número inventado.</li>
+    <li><b>Não manda seus dados para a internet:</b> tudo fica no seu próprio PC.</li>
+    <li><b>Não é um conserto mágico:</b> ele mostra o que mediu. Para aplicar ajustes, use o Otimizador; para reparos, use o Resgate do PC.</li>
+    <li><b>Não desliga o antivírus, o firewall nem o Windows Update.</b></li>
+  </ul>
+
+  <p>
+    Resumindo: o <b>RAM Cleaner</b> organiza a mesa de trabalho (a memória) e o
+    <b>Health</b> faz o check-up e mostra o resultado. Os dois seguem a mesma
+    regra do Carbon Pulse: nada de número inventado e nada escondido. Tudo o
+    que acontece fica no histórico do seu PC.
+  </p></div>
+<div class="aba-painel" data-aba="Carbon Driver Center e Carbon Storage"><h2>Carbon Driver Center e Carbon Storage</h2>
+
+  <p>
+    Estes dois aplicativos do Carbon Pulse cuidam de duas partes importantes do
+    PC: os drivers (os programas que fazem as peças funcionarem) e o
+    armazenamento (o espaço do disco). Cada um resolve um tipo de problema.
+  </p>
+
+  <h3>🔧 Carbon Driver Center</h3>
+
+  <p>
+    O Carbon Driver Center (a Central de Drivers) junta em um lugar só as
+    informações dos aparelhos do seu computador e dos drivers deles. Um driver
+    é como o “manual de instruções” que ensina o Windows a conversar com cada
+    peça: a placa de vídeo, o som, a internet, o mouse, a impressora. Se o
+    manual falta ou está com defeito, a peça pode não funcionar direito.
+  </p>
+
+  <p><b>O que ele faz:</b></p>
+  <ul>
+    <li><b>Lista os aparelhos:</b> mostra o que o Windows encontrou dentro do seu PC.</li>
+    <li><b>Mostra os drivers:</b> quando o Windows informa, você vê os dados do driver de cada aparelho.</li>
+    <li><b>Avisa sobre problemas:</b> um item sem driver ou com defeito aparece com aviso, para você saber onde olhar primeiro.</li>
+    <li><b>Usa só caminhos seguros:</b> as ações de manutenção passam pelas ferramentas seguras do próprio Windows.</li>
+    <li><b>Não inventa:</b> se o Windows não tem a informação, aparece <b>“Não disponível”</b>.</li>
+  </ul>
+
+  <p><b>Quando usar:</b></p>
+  <ul>
+    <li>Quando uma peça parou de funcionar: o som sumiu, a impressora não imprime, a internet está estranha.</li>
+    <li>Quando o Windows mostra um aviso de aparelho com problema.</li>
+    <li>Depois de formatar o PC ou de uma atualização grande do Windows.</li>
+    <li>Antes de pedir ajuda: abra o app e veja o que está marcado com problema.</li>
+  </ul>
+
+  <p><b>O que ele NÃO faz:</b></p>
+  <ul>
+    <li><b>Não baixa driver de fonte desconhecida.</b> Um driver entra fundo no sistema; um arquivo ruim pode quebrar o PC ou trazer vírus escondido.</li>
+    <li><b>Não instala arquivos de sites aleatórios</b> que prometem “todos os drivers de uma vez”.</li>
+    <li><b>Não mexe nos seus arquivos pessoais.</b> Ele cuida de drivers, não das suas coisas.</li>
+    <li><b>Não chuta informação.</b> Se não sabe, diz “Não disponível”.</li>
+  </ul>
+
+  <p>
+    É como uma ficha médica do PC: ela mostra cada aparelho, o “remédio” que ele
+    usa e onde está doendo. Mas ela não compra remédio em farmácia desconhecida.
+    Para atualizar um driver, vá ao site oficial do fabricante do seu PC ou da
+    peça, baixe a versão certa para o seu Windows e siga as instruções dele.
+  </p>
+
+  <h3>💾 Carbon Storage</h3>
+
+  <p>
+    O Carbon Storage (a aba Armazenamento) olha para o seu disco e mostra onde
+    o espaço está indo. Com o tempo, o disco enche: não só com os seus
+    arquivos, mas também com a sujeira que os programas vão deixando pelo
+    caminho.
+  </p>
+
+  <p><b>O que ele faz:</b></p>
+  <ul>
+    <li><b>Analisa o disco:</b> mostra quanto espaço está ocupado e quais pastas só acumulam temporários.</li>
+    <li><b>Limpa com segurança:</b> remove arquivos temporários e caches seguros, que os programas podem criar de novo quando precisarem.</li>
+    <li><b>Ferramentas de arquivos:</b> ajuda a localizar arquivos, achar duplicados (os repetidos, que ocupam espaço várias vezes) e listar os grandes arquivos.</li>
+  </ul>
+
+  <p><b>Quando usar:</b></p>
+  <ul>
+    <li>Quando o disco está quase cheio ou o Windows avisa que falta espaço.</li>
+    <li>Quando o PC está lento e você quer ver o que está pesando.</li>
+    <li>Antes de instalar um jogo ou programa grande, para liberar espaço.</li>
+    <li>Quando quer descobrir arquivos grandes ou repetidos que você nem sabia que tinha.</li>
+  </ul>
+
+  <p><b>O que ele NÃO faz:</b></p>
+  <ul>
+    <li><b>Não apaga arquivos pessoais:</b> Documentos, Fotos, Vídeos e Downloads ficam intactos.</li>
+    <li><b>Não apaga seus arquivos pessoais sem você escolher e confirmar.</b> As ferramentas mostram a lista; a decisão é sua.</li>
+    <li><b>Não remove nada além de temporários e caches seguros</b> na limpeza.</li>
+    <li><b>Não inventa números.</b> Se um dado não existe, aparece “Não disponível”.</li>
+  </ul>
+
+  <p>
+    É como uma faxina: ela limpa o pó dos cantos, mas nunca abre a gaveta das
+    suas lembranças para jogar o que tem lá fora. E, antes de limpar, uma dica:
+    faça backup do que é importante em um pen drive, HD externo ou na nuvem que
+    você já usa. A limpeza é feita para ser segura, mas backup nunca é demais.
+  </p>
+
+  <h3>🛡️ Segurança que vale para os dois</h3>
+  <ul>
+    <li>Não desativam o Microsoft Defender, o firewall nem o Windows Update.</li>
+    <li>Não apagam arquivos pessoais (Documentos, Fotos, Vídeos ou Downloads).</li>
+    <li>Não encerram processos essenciais do Windows.</li>
+    <li>Não pedem permissão de administrador sem precisar: cada ação que precisa de elevação avisa antes.</li>
+    <li>Não enviam seus dados para a internet: tudo fica no seu próprio PC.</li>
+  </ul>
+
+  <p class="assinatura"><b>CARBON PULSE</b> • @estais_bem_morto</p></div>
+<div class="aba-painel" data-aba="Carbon Battery e Carbon Temperature"><h2>Carbon Battery e Carbon Temperature</h2>
+
+  <p>
+    Estes dois aplicativos cuidam de duas coisas que todo PC sente: energia e
+    calor. O Carbon Battery olha para a bateria. O Carbon Temperature olha para
+    a temperatura das peças. Os dois mostram só o que o seu PC informa. Se falta
+    um dado, aparece <b>“Não disponível”</b> em vez de um número inventado.
+  </p>
+
+  <h3>🔋 Carbon Battery</h3>
+  <p>
+    O Carbon Battery mostra a saúde, o consumo e a economia da bateria. Ele é
+    mais útil em notebooks, mas funciona em qualquer PC: em um computador de
+    mesa, sem bateria, é normal ver <b>“Não disponível”</b> nessa parte.
+  </p>
+  <p>Na prática, ele mostra:</p>
+  <ul>
+    <li>
+      <b>Carga:</b> quanta bateria ainda resta, em porcentagem (por exemplo,
+      80%). É como a barra do celular.
+    </li>
+    <li>
+      <b>Na tomada:</b> se o carregador está ligado no PC naquele momento.
+    </li>
+    <li>
+      <b>Saúde da bateria:</b> se ela ainda segura bem ou se já perdeu força
+      com o tempo. Isso só aparece quando o aparelho envia essa informação ao
+      Windows.
+    </li>
+  </ul>
+  <p>
+    <b>Quando usar:</b> quando a bateria acaba rápido demais, quando você quer
+    saber se ela está velha ou quando precisa escolher entre economizar energia
+    e usar o PC no máximo.
+  </p>
+  <p>
+    <b>Analogia simples:</b> a bateria é como um tanque de água. A carga é o
+    quanto ainda tem no tanque. A saúde é o tamanho do tanque: com os anos, ele
+    pode encolher e guardar menos água.
+  </p>
+
+  <h3>🌡️ Carbon Temperature</h3>
+  <p>
+    O Carbon Temperature monitora as temperaturas do PC: processador (CPU),
+    placa de vídeo (GPU) e outros sensores, quando existem. Tudo aparece em
+    graus Celsius (°C).
+  </p>
+  <p>
+    <b>Quando usar:</b> quando o ventilador fica barulhento sem motivo, quando
+    o PC fica lento depois de um tempo ligado, quando um jogo trava, ou quando
+    você só quer saber se está tudo normal.
+  </p>
+  <p>
+    <b>Analogia simples:</b> a temperatura é como a febre do PC. Um pouco de
+    calor é normal, do mesmo jeito que o corpo esquenta quando corre. Mas calor
+    demais por muito tempo cansa as peças, como uma febre alta cansa uma pessoa.
+  </p>
+
+  <h3>Por que às vezes aparece “Não disponível”?</h3>
+  <p>
+    Nem todo PC tem um sensor de temperatura que o Windows consegue ler. Às
+    vezes o sensor existe, mas o driver não entrega o número. O mesmo vale para
+    a saúde da bateria.
+  </p>
+  <p>
+    Nesses casos, o Carbon Pulse escreve <b>“Não disponível”</b>. Ele não chuta
+    um valor. Não é defeito do app: simplesmente falta essa informação no seu
+    aparelho.
+  </p>
+
+  <h3>💡 Dicas de bateria e calor</h3>
+  <ul>
+    <li>
+      <b>Deixe a ventilação livre.</b> Não use o notebook em cima de cama,
+      almofada ou tapete: isso abafa as saídas de ar e faz tudo esquentar mais.
+      É como usar um casaco grosso no verão.
+    </li>
+    <li>
+      <b>Use na tomada quando precisar de força.</b> Para jogos ou tarefas
+      pesadas, ligar o carregador ajuda o PC a usar todo o seu desempenho, sem
+      economizar por causa da bateria.
+    </li>
+    <li>
+      <b>Cuide das duas coisas juntas.</b> Calor demais cansa a bateria. Uma
+      ventilação boa ajuda o PC inteiro a durar mais.
+    </li>
+  </ul>
+
+  <p class="assinatura">CARBON PULSE • @estais_bem_morto</p></div>
+<div class="aba-painel" data-aba="Carbon Network e Carbon Startup"><h2>Carbon Network e Carbon Startup</h2>
+  <p>
+    Estes dois apps cuidam de coisas que costumam deixar o PC lento: a
+    <b>internet</b> e os <b>programas que abrem sozinhos</b> quando o Windows
+    liga. Cada um trabalha só na sua parte e não inventa número: o que o
+    Windows não informa aparece como <b>"Não disponível"</b>.
+  </p>
+
+  <h3>Carbon Network 🌐</h3>
+  <span class="selo">DEMO v0.2</span>
+  <p>
+    O Carbon Network é o app de <b>Rede e Internet</b>. Ele mostra como está a
+    sua conexão agora e junta três ações principais: consertar a internet,
+    limpar o cache de DNS e medir a velocidade. Esta parte está marcada como
+    <b>BETA</b>: ela já funciona, mas ainda pode mudar antes da versão final.
+  </p>
+  <p>
+    Pense na internet como água passando por um cano. O cano é a sua conexão. A
+    <b>janela de recebimento</b> é a largura da porta por onde os dados entram.
+    O Windows sabe abrir e fechar essa porta sozinho, conforme a entrega vai
+    indo bem. Se algum programa desliga esse ajuste, a porta fica pequena: os
+    dados entram aos poucos e o download fica lento, mesmo com uma internet
+    rápida. É como um entregador que só pode deixar um pacote por vez na porta.
+  </p>
+
+  <p><b>O que ele faz:</b></p>
+  <ul>
+    <li><b>Mostra a conexão agora:</b> o nome da conexão (Wi-Fi ou cabo), a velocidade do link em Mbps, o DNS em uso e se o ajuste da janela TCP está ligado, desligado, limitado ou "Não disponível".</li>
+    <li><b>Ver de novo:</b> lê todas essas informações outra vez.</li>
+    <li><b>Limpar cache de DNS:</b> apaga a lista de endereços de sites que o Windows guarda para abrir mais rápido. A lista se refaz sozinha conforme você navega.</li>
+    <li><b>Medir velocidade:</b> baixa 2 MB de teste e mostra a velocidade de download em Mbps, com uma barra de progresso. Se o teste trouxer, também mostra o ping (o tempo de ida e volta dos dados).</li>
+    <li><b>Consertar minha internet:</b> primeiro pergunta se você confirma. Se confirmar, liga de novo o ajuste automático da janela de recebimento do TCP e faz reparos seguros de rede. O que for mudado fica registrado no histórico.</li>
+    <li><b>Avisos de verdade:</b> se a ação precisar de administrador, ele avisa na tela. Se algo der errado, mostra a mensagem de erro real, sem esconder o problema.</li>
+  </ul>
+  <p>
+    O <b>DNS</b> é como uma agenda de contatos com o endereço dos sites. Se um
+    site mudou de lugar, a agenda velha atrapalha e o site pode não abrir.
+    Limpar o cache é apagar essa agenda velha: ela se refaz sozinha. O teste de
+    velocidade é como encher um balde de 2 MB e ver quanto tempo demora: quanto
+    maior o número em Mbps, mais rápido para baixar.
+  </p>
+
+  <p><b>Quando usar:</b></p>
+  <ul>
+    <li>Quando um site não abre, mas a internet parece estar funcionando: tente limpar o cache de DNS.</li>
+    <li>Quando o download está lento e você quer ver se o ajuste da janela TCP está desligado.</li>
+    <li>Quando quer saber quantos Mbps chegam no seu PC agora.</li>
+    <li>Quando quer conferir o nome da conexão e o DNS que está em uso.</li>
+  </ul>
+
+  <p><b>O que ele NÃO faz:</b></p>
+  <ul>
+    <li><b>Não aumenta a sua internet.</b> Ele mede e conserta ajustes do Windows; não muda o plano que você contratou.</li>
+    <li><b>Não mede o envio (upload).</b> O teste de velocidade é só de download.</li>
+    <li><b>Não troca os seus servidores de DNS.</b> O botão só limpa a lista guardada.</li>
+    <li><b>Não mede o sinal do Wi-Fi.</b> Se o sinal está fraco, o app não mostra isso na tela.</li>
+    <li><b>Não apaga os seus arquivos.</b></li>
+    <li><b>Não conserta o que está fora do PC:</b> cabo solto, roteador desligado ou problema da operadora continuam iguais.</li>
+    <li><b>Não promete que a internet vai ficar perfeita.</b> Ele mostra o que encontrou, o que mudou e o que ficou registrado.</li>
+  </ul>
+
+  <h3>Carbon Startup ⚙️</h3>
+  <p>
+    O Carbon Startup é o app de <b>Inicialização e Processos</b>. Ele tem duas
+    abas: uma mostra o que abre junto com o Windows; a outra mostra o que está
+    rodando agora. É como a fila da porta de entrada de uma festa: se muita
+    gente entra de uma vez, todo mundo demora.
+  </p>
+  <p>
+    Imagine que o Windows é uma casa e cada programa da inicialização é alguém
+    que entra junto quando a porta abre. Muita gente junta deixa a entrada
+    lenta. Desativar um item é pedir para essa pessoa esperar lá fora: ela
+    continua existindo e pode entrar quando você chamar. A aba Processos é como
+    olhar a sala agora: cada processo é alguém trabalhando. Um usa mais a força
+    (CPU), outro ocupa mais a mesa (RAM).
+  </p>
+
+  <p><b>O que ele faz:</b></p>
+  <ul>
+    <li><b>Aba Inicialização:</b> lista os programas que abrem sozinhos com o Windows. Para cada item mostra o nome, a origem (Registro, Pasta Inicialização ou Tarefa agendada), o comando, o impacto estimado (Alto, Médio ou Baixo) e o status (Ativo ou Desativado).</li>
+    <li><b>Desativar:</b> tira o item da abertura automática. Antes, guarda um backup do estado original. O programa <b>não</b> é removido nem desinstalado: ele só deixa de abrir sozinho.</li>
+    <li><b>Reativar:</b> volta o item pelo backup, do jeito que era antes.</li>
+    <li><b>Backups de inicialização:</b> uma lista com o que foi desativado, quando, e se já foi reativado.</li>
+    <li><b>Aba Processos:</b> mostra o que está rodando agora: nome, PID (o número que identifica cada processo), RAM, CPU, GPU (só se você marcar "Incluir GPU", que deixa a leitura mais lenta), editor, estado, prioridade e caminho do arquivo.</li>
+    <li><b>Filtro e ordem:</b> procurar por nome, caminho, editor ou PID; ordenar por RAM, CPU, GPU, nome, PID, caminho ou editor; e atualizar a lista a cada 10 segundos, se você quiser.</li>
+    <li><b>Ações de processo:</b> abrir a pasta do arquivo, mudar a prioridade e encerrar o processo. Encerrar sempre pede confirmação.</li>
+    <li><b>Proteção:</b> processos críticos do Windows aparecem como protegidos: não podem ser encerrados nem ter a prioridade alterada.</li>
+  </ul>
+
+  <p><b>Quando usar:</b></p>
+  <ul>
+    <li>Quando o PC demora para ligar ou fica pesado logo depois de ligar: veja a aba Inicialização.</li>
+    <li>Quando quer impedir um programa de abrir sozinho, sem desinstalar nada.</li>
+    <li>Quando um programa travou e não fecha: veja a aba Processos.</li>
+    <li>Quando quer descobrir quem está gastando mais RAM ou CPU: ordene a lista.</li>
+    <li>Quando desconfia de algo abrindo sem você mandar.</li>
+  </ul>
+
+  <p><b>O que ele NÃO faz:</b></p>
+  <ul>
+    <li><b>Não desinstala nem apaga programas.</b> Desativar da inicialização só impede a abertura automática.</li>
+    <li><b>Não apaga os seus arquivos.</b></li>
+    <li><b>Não encerra processos essenciais do Windows</b> e não muda a prioridade deles.</li>
+    <li><b>Não escolhe por você o que é seguro desligar.</b> Ele mostra o impacto estimado e você decide.</li>
+    <li><b>Não salva o seu trabalho.</b> Encerrar um processo pode perder o que ainda não foi salvo: por isso o app pede confirmação.</li>
+  </ul>
+
+  <p>
+    💡 <b>Dica:</b> na dúvida, não desligue. Se você não sabe o que um item faz,
+    deixe como está. Os dois apps mostram as informações, mas quem decide é você.
+  </p></div>
+<div class="aba-painel" data-aba="Carbon Game Boost e Carbon Rescue"><h2>Carbon Game Boost e Carbon Rescue</h2>
+
+  <p>
+    O Carbon Pulse tem vários aplicativos, e cada um ajuda em uma coisa
+    diferente. Dois deles são o Carbon Game Boost e o Carbon Rescue: um ajuda
+    na hora de jogar, e o outro ajuda a voltar atrás quando algo não dá certo.
+  </p>
+  <p>
+    Nenhum dos dois faz mágica. Os dois trabalham junto com o histórico do
+    Carbon Pulse: tudo o que muda fica anotado, e dá para consultar depois.
+  </p>
+
+  <h3>Carbon Game Boost 🎮</h3>
+  <p>
+    O Carbon Game Boost é o aplicativo de <b>otimizações seguras para
+    jogos</b>. Ele aplica ajustes pensados para a hora de jogar, sempre com
+    cuidado e sem forçar o seu computador além do limite.
+  </p>
+  <p>
+    Pense nele como arrumar a mesa antes de estudar: você tira o que está
+    atrapalhando e deixa o que importa por perto. A mesa não fica maior, mas o
+    trabalho rende bem mais.
+  </p>
+
+  <h4>O que ele faz</h4>
+  <ul>
+    <li>Aplica ajustes para jogos, um por um.</li>
+    <li>Explica cada ajuste em palavras simples: o que ele muda e para que serve.</li>
+    <li>Mostra o risco de cada ajuste antes de você decidir.</li>
+    <li>Avisa quando um ajuste precisa da permissão de administrador do Windows.</li>
+    <li>Guarda o estado original antes de mudar, para dar para desfazer depois.</li>
+    <li>Anota no histórico tudo o que foi aplicado.</li>
+  </ul>
+
+  <h4>Quando usar</h4>
+  <p>Use o Game Boost quando:</p>
+  <ul>
+    <li>o jogo está <b>travando</b> ou demorando para responder;</li>
+    <li>o PC parece <b>pesado</b> enquanto você joga;</li>
+    <li>você quer preparar o computador <b>antes</b> de abrir um jogo pesado.</li>
+  </ul>
+  <p>
+    O melhor momento é antes de começar a jogar. Não mexa em ajustes no meio
+    de uma partida: feche o jogo, aplique e só depois volte a jogar.
+  </p>
+
+  <h4>O que ele NÃO faz</h4>
+  <ul>
+    <li><b>Não faz overclock perigoso.</b> Overclock é forçar uma peça a trabalhar mais rápido do que ela foi feita para trabalhar. O Game Boost não faz isso, e não mexe em voltagem.</li>
+    <li><b>Não promete milagre de velocidade.</b> Se o PC não aguenta um jogo, nenhum ajuste resolve isso sozinho.</li>
+    <li><b>Não desliga o Defender, o Firewall nem o Windows Update.</b></li>
+    <li><b>Não apaga seus arquivos pessoais</b> (Documentos, Fotos, Vídeos, Downloads).</li>
+  </ul>
+
+  <h3>Carbon Rescue 🛟</h3>
+  <p>
+    O Carbon Rescue é o aplicativo de <b>pontos de restauração e reversão de
+    alterações</b>. Ele serve para voltar atrás: pega o computador do jeito que
+    estava antes de uma mudança e devolve esse estado.
+  </p>
+  <p>
+    Pense nele como o <b>&quot;salvar&quot; de um jogo</b>: antes de enfrentar
+    um chefe, você salva. Se der errado, volta para o ponto salvo em vez de
+    começar tudo de novo. Ele também funciona como o Ctrl+Z: o botão de
+    desfazer.
+  </p>
+
+  <h4>O que é um ponto de restauração</h4>
+  <p>
+    É como uma foto do computador tirada num momento bom. Se algo quebrar
+    depois, você pode voltar para essa foto. O Carbon Rescue cuida desses
+    pontos e usa o histórico do Carbon Pulse para reverter alterações feitas
+    pelos aplicativos.
+  </p>
+
+  <h4>O que ele faz</h4>
+  <ul>
+    <li>Cuida dos pontos de restauração, para você ter para onde voltar.</li>
+    <li>Mostra as alterações que ficaram registradas no histórico.</li>
+    <li>Reverte alterações quando isso é seguro.</li>
+    <li>Avisa quando uma alteração não pode ser desfeita com segurança, em vez de fingir que desfez.</li>
+  </ul>
+
+  <h4>Quando usar</h4>
+  <p>Use o Carbon Rescue quando:</p>
+  <ul>
+    <li>você vai testar um ajuste novo e quer ter um caminho de volta;</li>
+    <li>algo parou de funcionar depois de uma otimização;</li>
+    <li>você mudou várias configurações e se arrependeu;</li>
+    <li>o PC começou a se comportar de um jeito estranho depois de uma mudança.</li>
+  </ul>
+  <p>
+    Dica: crie um ponto de restauração <b>antes</b> de mexer em algo
+    importante. É bem mais fácil voltar quando existe para onde voltar. ↩️
+  </p>
+
+  <h4>O que ele NÃO faz</h4>
+  <ul>
+    <li><b>Não apaga arquivos pessoais.</b> Documentos, Fotos, Vídeos e Downloads ficam onde estão.</li>
+    <li><b>Não conserta peça quebrada.</b> Se o problema for no hardware, voltar atrás não resolve.</li>
+    <li><b>Não desliga as proteções do Windows</b> (Defender, Firewall, Windows Update).</li>
+    <li><b>Não garante que tudo pode ser desfeito.</b> Quando a reversão não é segura, ele avisa em vez de arriscar.</li>
+  </ul>
+
+  <h3>Como os dois trabalham juntos</h3>
+  <p>
+    É assim: o Game Boost aplica uma otimização, e o Carbon Pulse guarda o
+    estado original e anota tudo no histórico. Se depois o jogo ou o PC ficar
+    pior, o Carbon Rescue usa essa anotação para voltar atrás. Mudou? Desfaz.
+    Sem drama.
+  </p>
+  <p>
+    É por isso que vale a pena ir devagar: um ajuste por vez é muito mais fácil
+    de desfazer do que dez ajustes de uma vez.
+  </p>
+
+  <p><b>CARBON PULSE • @estais_bem_morto</b></p></div>
+<div class="aba-painel" data-aba="Qual plano escolher?"><h2>Qual plano escolher?</h2>
+  <p>Cada plano do Carbon Pulse inclui tudo o que vem nos planos anteriores. Veja a comparação:</p>
+
+  <style>
+    .rolagem-tabela { overflow-x: auto; margin: 22px 0; border: 1px solid #2a2d34; border-radius: 14px; background: var(--preto-card, #0c0d10); }
+    .tabela-planos { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .95rem; }
+    .tabela-planos caption { caption-side: top; text-align: left; padding: 14px 18px 10px; color: var(--cinza, #9ca3af); font-size: .82rem; }
+    .tabela-planos thead th { padding: 14px 12px; text-align: center; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--branco, #f5f5f5); background: rgba(255, 45, 85, .08); border-bottom: 1px solid #2a2d34; }
+    .tabela-planos thead th:first-child { text-align: left; }
+    .tabela-planos thead th:last-child { color: var(--dourado, #fbbf24); }
+    .tabela-planos tbody th { padding: 11px 16px; text-align: left; font-weight: 600; white-space: nowrap; color: var(--branco, #f5f5f5); }
+    .tabela-planos tbody td { padding: 11px 12px; text-align: center; border-left: 1px solid rgba(42, 45, 52, .55); }
+    .tabela-planos tbody tr + tr th, .tabela-planos tbody tr + tr td { border-top: 1px solid rgba(42, 45, 52, .55); }
+    .tabela-planos tbody tr:nth-child(even) { background: rgba(255, 255, 255, .02); }
+    .tabela-planos tbody tr:hover { background: rgba(255, 45, 85, .05); }
+    .tabela-planos .sim { color: var(--verde-claro, #22c55e); font-weight: 800; }
+    .tabela-planos .nao { color: #4b5563; font-weight: 700; }
+    .tabela-planos .num { color: var(--dourado, #fbbf24); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .tabela-planos tbody tr.linha-numero th, .tabela-planos tbody tr.linha-numero td { background: rgba(251, 191, 36, .05); font-size: 1rem; }
+  </style>
+
+  <div class="rolagem-tabela">
+    <table class="tabela-planos">
+      <caption>Comparação dos planos • ✓ = incluído • - = não incluído</caption>
+      <thead>
+        <tr>
+          <th scope="col">Recurso</th>
+          <th scope="col">Básico</th>
+          <th scope="col">Super</th>
+          <th scope="col">Extreme Premium</th>
+          <th scope="col">Supreme Carbon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="linha-numero">
+          <th scope="row">Número de otimizações</th>
+          <td class="num">50</td>
+          <td class="num">85</td>
+          <td class="num">140</td>
+          <td class="num">200</td>
+        </tr>
+        <tr>
+          <th scope="row">Limpeza de temporários</th>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Inicialização</th>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Memória</th>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Energia</th>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Rede</th>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Serviços</th>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Jogos</th>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Diagnóstico de hardware</th>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Temperatura</th>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Manutenção avançada</th>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Recuperação</th>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Diagnóstico completo</th>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+        </tr>
+        <tr>
+          <th scope="row">Gerenciamento avançado</th>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="nao">-</td>
+          <td class="sim">✓</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>Escolha o Básico se</b> você quer um PC mais limpo e rápido, com limpeza de temporários, controle do que inicia com o Windows e ajustes simples de memória e desempenho.</p>
+  <p><b>Escolha o Super se</b> você também quer economizar energia, cuidar da rede, organizar os serviços e ver a saúde do armazenamento.</p>
+  <p><b>Escolha o Extreme Premium se</b> você joga e quer mais desempenho nos jogos, ver a temperatura, conhecer o seu hardware e usar ajustes avançados do Windows.</p>
+  <p><b>Escolha o Supreme Carbon se</b> você quer tudo: manutenção avançada, recuperação de configurações, diagnóstico completo e gerenciamento avançado do sistema.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="janelinhas" aria-hidden="true">
+    <div class="janela" style="--atraso: 0s;"><span class="neve-tampa"></span></div>
+    <div class="janela" style="--atraso: 1.2s;"><span class="neve-tampa"></span></div>
+    <div class="janela" style="--atraso: 2.4s;"><span class="neve-tampa"></span></div>
+    <div class="janela" style="--atraso: .6s;"><span class="neve-tampa"></span></div>
+    <div class="janela" style="--atraso: 1.8s;"><span class="neve-tampa"></span></div>
+  </div>
+  <h2 class="reveal">Pronto para o seu PC <span class="natal">respirar</span>? 🎅</h2>
+  <p class="reveal">Garanta o Carbon Pulse agora mesmo pelo nosso Discord — pagamento, entrega e suporte em um só lugar.</p>
+  <a class="btn-natal reveal" href="https://discord.gg/HdbGYX4Nkb" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+    Compre agora
+  </a>
+</section>
+
+<footer>
+  <div class="id">CARBON PULSE • <b>@estais_bem_morto</b></div>
+  <div>Feito com <span class="coracao">♥</span> para o Windows • v0.15 BETA (prévia da v0.2)</div>
+  <div style="margin-top:8px;">🎄 Feliz Natal e um ótimo Ano Novo! 🎆</div>
+</footer>
+
+<script>
+/* ===== NEVE ===== */
+(function () {
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let flocos = [];
+  function redimensionar() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  redimensionar();
+  window.addEventListener('resize', redimensionar);
+
+  function criarFloco(inicial) {
+    return {
+      x: Math.random() * canvas.width,
+      y: inicial ? Math.random() * canvas.height : -12,
+      r: Math.random() * 3 + 0.7,
+      v: Math.random() * 0.9 + 0.4,
+      deriva: Math.random() * 0.6 - 0.3,
+      opacidade: Math.random() * 0.5 + 0.3
+    };
+  }
+  const quantidade = Math.min(220, Math.floor(window.innerWidth / 7));
+  for (let i = 0; i < quantidade; i++) flocos.push(criarFloco(true));
+
+  function desenhar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < flocos.length; i++) {
+      const f = flocos[i];
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.opacidade + ')';
+      ctx.fill();
+      f.y += f.v;
+      f.x += f.deriva;
+      if (f.y > canvas.height + 12) flocos[i] = criarFloco(false);
+    }
+    requestAnimationFrame(desenhar);
+  }
+  desenhar();
+})();
+
+/* ===== REVEAL AO ROLAR ===== */
+(function () {
+  const alvos = document.querySelectorAll('.reveal');
+  const observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('ativo');
+        observador.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  alvos.forEach(function (a, i) {
+    a.style.transitionDelay = (i % 6) * 70 + 'ms';
+    observador.observe(a);
+  });
+})();
+
+/* ===== NAVEGACAO ATIVA ===== */
+(function () {
+  const links = document.querySelectorAll('.topnav a');
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      links.forEach(function (x) { x.classList.remove('ativo'); });
+      a.classList.add('ativo');
+    });
+  });
+})();
+
+/* ===== ABAS DO PAINEL (funciona em varios grupos) ===== */
+(function () {
+  document.querySelectorAll('#painel-abas, [data-abas]').forEach(function (grupo) {
+    if (grupo.dataset.abasPronto === '1') return;
+    grupo.dataset.abasPronto = '1';
+    const paineis = Array.from(grupo.querySelectorAll('.aba-painel'));
+    if (!paineis.length) return;
+    const nav = document.createElement('div');
+    nav.className = 'abas-nav';
+    paineis.forEach(function (p, i) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'aba-btn' + (i === 0 ? ' ativa' : '');
+      b.textContent = p.dataset.aba || ('Aba ' + (i + 1));
+      b.addEventListener('click', function () {
+        nav.querySelectorAll('.aba-btn').forEach(function (x) { x.classList.remove('ativa'); });
+        b.classList.add('ativa');
+        paineis.forEach(function (q) { q.classList.toggle('ativa', q === p); });
+      });
+      nav.appendChild(b);
+    });
+    grupo.prepend(nav);
+    paineis.forEach(function (p, i) { p.classList.toggle('ativa', i === 0); });
+  });
+})();
+
+/* ===== ESTRELINHAS ===== */
+(function () {
+  const header = document.querySelector('header');
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('span');
+    s.className = 'estrela';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    header.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
