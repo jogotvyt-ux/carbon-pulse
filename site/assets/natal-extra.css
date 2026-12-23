@@ -1,0 +1,221 @@
+/* ============================================================================
+   CARBON PULSE • NATAL EXTRA
+   Arquivo: site/assets/natal-extra.css
+
+   Só complementa o estilo que já existe no index.html: nada aqui substitui
+   as regras originais, são camadas extras por cima delas.
+
+   Uso:
+     <link rel="stylesheet" href="assets/natal-extra.css">  (depois do <style>)
+     <div class="santa-passando" aria-hidden="true"></div>   (no body)
+     <div class="fio-natal" aria-hidden="true"></div>        (dentro do <header>)
+
+   A imagem do Papai Noel é procurada em assets/papai-noel.svg, ou seja,
+   na mesma pasta deste CSS.
+============================================================================ */
+
+
+/* ---------------------------------------------------------------------------
+   1) PAPAI NOEL PASSANDO ATRÁS DAS FRASES (a cada 10 s)
+   - position: fixed + z-index negativo = fica atrás de todo conteúdo que tem
+     fundo (seções, cards, faixas), mas continua visível nas áreas vazias
+     entre uma seção e outra e atrás dos textos sem fundo.
+   - Importante: deixe o elemento como filho direto do <body>. Se algum
+     ancestral criar um contexto de empilhamento com fundo, ele some.
+--------------------------------------------------------------------------- */
+.santa-passando {
+  position: fixed;
+  top: 38%;
+  left: 0;
+  width: 170px;
+  height: 230px;
+  z-index: -1; /* ABAIXO do conteúdo */
+  pointer-events: none;
+  background-image: url(papai-noel.svg);
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: santa-passar 10s linear infinite;
+}
+
+/* -30% (fora da esquerda) → 110vw (fora da direita) em ~6 s;
+   nos últimos ~4 s ele já saiu da tela e fica escondido. */
+@keyframes santa-passar {
+  0%   { transform: translateX(-30%); opacity: 0; }
+  1%   { opacity: .92; }
+  55%  { opacity: .92; }
+  60%  { transform: translateX(110vw); opacity: 0; }
+  100% { transform: translateX(110vw); opacity: 0; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   2) JANELINHAS • NEVE ACUMULADA MAIS BONITA
+   Reforça .janelinhas / .janela / .neve-tampa sem apagar o que já existe:
+   a tampa branca ganha montinhos irregulares, pingos derretendo e um brilho
+   que passeia devagar por cima da neve.
+--------------------------------------------------------------------------- */
+.janelinhas {
+  /* mantém o gap lateral original e só melhora a quebra de linha no celular */
+  row-gap: 34px;
+}
+
+.janela {
+  /* as sombras originais continuam; entram só um calor interno e um halo */
+  box-shadow:
+    inset 0 0 22px rgba(255, 255, 255, .05),
+    inset 0 -20px 26px rgba(251, 191, 36, .08),
+    0 6px 20px rgba(0, 0, 0, .5),
+    0 10px 24px rgba(251, 191, 36, .06);
+}
+
+/* a neve acumulada na tampa: barra branca com "montinhos" irregulares */
+.neve-tampa {
+  height: 16px;
+  background:
+    radial-gradient(9px 6px at 12% 100%, #fff 55%, transparent 60%),
+    radial-gradient(13px 8px at 38% 100%, #fff 55%, transparent 60%),
+    radial-gradient(8px 6px at 62% 100%, #fff 55%, transparent 60%),
+    radial-gradient(11px 7px at 86% 100%, #fff 55%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #eef2f8 100%);
+  border-radius: 0 0 12px 12px;
+  box-shadow:
+    0 5px 12px rgba(255, 255, 255, .22),
+    0 9px 20px rgba(190, 220, 255, .10);
+}
+
+/* pingos de neve derretendo na borda de baixo da tampa */
+.neve-tampa::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 6%;
+  right: 6%;
+  height: 11px;
+  background:
+    radial-gradient(4px 8px at 8% 0, #fff 96%, transparent),
+    radial-gradient(3px 5px at 26% 0, #fff 96%, transparent),
+    radial-gradient(5px 10px at 47% 0, #fff 96%, transparent),
+    radial-gradient(3px 6px at 68% 0, #fff 96%, transparent),
+    radial-gradient(4px 9px at 88% 0, #fff 96%, transparent);
+  background-repeat: no-repeat;
+  opacity: .85;
+  pointer-events: none;
+}
+
+/* brilho suave que passeia pela neve (não interfere no layout) */
+.neve-tampa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .95) 48%, transparent 62%);
+  background-size: 240% 100%;
+  mix-blend-mode: screen;
+  opacity: .75;
+  animation: brilho-neve 5.5s ease-in-out infinite;
+}
+
+@keyframes brilho-neve {
+  0%, 100% { background-position: 130% 0; }
+  50%      { background-position: -30% 0; }
+}
+
+/* deixa cada tampa um pouco diferente da outra (mais natural) */
+.janela:nth-child(2n) .neve-tampa { height: 14px; top: -6px; }
+.janela:nth-child(3n) .neve-tampa { height: 18px; top: -8px; }
+.janela:nth-child(2n) .neve-tampa::before { animation-delay: 1.6s; }
+.janela:nth-child(3n) .neve-tampa::before { animation-delay: 3.1s; }
+
+/* a neve caindo dentro da janela fica um tico mais lenta e visível */
+.janela::after {
+  opacity: .30;
+  animation-duration: 7s;
+}
+
+
+/* ---------------------------------------------------------------------------
+   3) PISCA-PISCA COM FIO CAÍDO (.fio-natal)
+   Para o rodapé do hero. O fio é desenhado por duas metades levemente
+   inclinadas (formando um "V" suave) e as lâmpadas são gradientes repetidos
+   pendurados nele. É absolute: coloque dentro do <header>.
+--------------------------------------------------------------------------- */
+.fio-natal {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: min(640px, 84%);
+  height: 46px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* as duas metades do fio + as lâmpadas */
+.fio-natal::before,
+.fio-natal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 51%;
+  height: 24px;
+  border-top: 2px solid #23262d;
+  background:
+    radial-gradient(circle at 9px 8px,  var(--vermelho-neon, #ff2d55) 0 3.2px, transparent 4px),
+    radial-gradient(circle at 23px 8px, var(--dourado, #fbbf24)      0 3.2px, transparent 4px),
+    radial-gradient(circle at 37px 8px, var(--verde-claro, #22c55e)  0 3.2px, transparent 4px),
+    radial-gradient(circle at 51px 8px, #60a5fa                      0 3.2px, transparent 4px);
+  background-size: 56px 24px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, .25));
+  opacity: .9;
+  animation: pisca-fio 2.8s ease-in-out infinite;
+}
+
+.fio-natal::before {
+  left: 0;
+  transform-origin: left top;
+  transform: rotate(6deg); /* a ponta direita desce até o meio */
+}
+
+.fio-natal::after {
+  right: 0;
+  transform-origin: right top;
+  transform: rotate(-6deg); /* a ponta esquerda desce até o meio */
+  animation-delay: 1.4s; /* metade do tempo: as metades piscam alternadas */
+}
+
+@keyframes pisca-fio {
+  0%, 100% { opacity: .45; }
+  50%      { opacity: 1; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   4) TELAS PEQUENAS
+--------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .santa-passando {
+    width: 120px;
+    height: 165px;
+    top: 46%;
+  }
+
+  .fio-natal {
+    width: 92%;
+    bottom: 8px;
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   5) ACESSIBILIDADE • SEM ANIMAÇÕES QUANDO O USUÁRIO PEDIR
+   (prefers-reduced-motion: reduce)
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* pedido do dono do app: o visual natalino continua animado;
+     apenas os brilhos decorativos da neve acumulada ficam parados */
+  .neve-tampa::before { animation: none !important; }
+}

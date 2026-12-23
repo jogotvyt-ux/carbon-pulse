@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<meta name="description" content="Carbon Pulse para celular - companheiro do app do Windows.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<title>Carbon Pulse • Celular</title>
+<style>
+  :root {
+    --preto: #050507; --card: #0c0d10; --vermelho: #dc2626; --vermelho-neon: #ff2d55;
+    --verde: #22c55e; --dourado: #fbbf24; --branco: #f5f5f5; --cinza: #9ca3af; --borda: #1c1e24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif; background: var(--preto); color: var(--branco);
+    min-height: 100dvh; padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+    background-image: radial-gradient(ellipse at 50% -10%, rgba(220,38,38,.18), transparent 55%),
+                      radial-gradient(ellipse at 90% 110%, rgba(20,83,45,.3), transparent 60%);
+  }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; animation: subir .6s ease; }
+  header img { width: 54px; height: 54px; border-radius: 12px; }
+  header h1 { font-size: 1.3rem; letter-spacing: .04em; }
+  header h1 span { color: var(--vermelho-neon); }
+  header p { color: var(--cinza); font-size: .8rem; }
+  .card {
+    background: linear-gradient(180deg, var(--card), #08080a); border: 1px solid var(--borda);
+    border-radius: 16px; padding: 18px; margin-bottom: 14px; animation: subir .6s ease both;
+  }
+  .card:nth-of-type(2) { animation-delay: .08s; } .card:nth-of-type(3) { animation-delay: .16s; }
+  .card:nth-of-type(4) { animation-delay: .24s; } .card:nth-of-type(5) { animation-delay: .32s; }
+  .card h2 { font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .emoji { font-size: 1.1rem; }
+  .linha { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #15171c; font-size: .9rem; }
+  .linha:last-child { border-bottom: none; }
+  .linha b { color: var(--dourado); font-weight: 600; }
+  .aviso { color: var(--cinza); font-size: .8rem; line-height: 1.5; margin-top: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px; border-radius: 999px; text-decoration: none; font-weight: 800;
+    letter-spacing: .05em; text-transform: uppercase; font-size: .95rem; color: #fff;
+    background: linear-gradient(135deg, #14532d, #166534 45%, var(--vermelho));
+    margin-top: 6px; box-shadow: 0 8px 30px rgba(220,38,38,.3);
+    animation: pulsar 2.4s infinite;
+  }
+  .btn svg { width: 22px; height: 22px; fill: #fff; }
+  .btn.secundario { background: #121317; border: 1px solid var(--borda); box-shadow: none; animation: none; color: #d1d5db; }
+  footer { text-align: center; color: #6b7280; font-size: .78rem; margin-top: 22px; line-height: 1.7; }
+  footer b { color: var(--vermelho-neon); }
+  @keyframes subir { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes pulsar { 0%,100% { box-shadow: 0 8px 30px rgba(220,38,38,.25); } 50% { box-shadow: 0 8px 42px rgba(255,45,85,.55); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="icones/icone-192.png" alt="Carbon Pulse" onerror="this.style.display='none'">
+  <div>
+    <h1>CARBON<span>PULSE</span></h1>
+    <p>companheiro do app para Windows • @estais_bem_morto</p>
+  </div>
+</header>
+
+<div class="card">
+  <h2><span class="emoji">📱</span> Seu aparelho</h2>
+  <div class="linha"><span>Tela</span><b id="info-tela">…</b></div>
+  <div class="linha"><span>Sistema</span><b id="info-sistema">…</b></div>
+  <div class="linha"><span>Núcleos</span><b id="info-nucleos">…</b></div>
+  <div class="linha"><span>Memória (aprox.)</span><b id="info-memoria">…</b></div>
+  <div class="linha"><span>Conexão</span><b id="info-conexao">…</b></div>
+  <div class="linha"><span>Bateria</span><b id="info-bateria">Não disponível</b></div>
+  <p class="aviso">Só o que o navegador permite ler aparece aqui. O resto mostra "Não disponível" – nada é inventado.</p>
+</div>
+
+<div class="card">
+  <h2><span class="emoji">💡</span> Dicas rápidas</h2>
+  <div class="linha"><span>Bateria</span><b>Evite calor; carregue antes de 20%</b></div>
+  <div class="linha"><span>Desempenho</span><b>Feche apps que não usa</b></div>
+  <div class="linha"><span>Internet</span><b>Reinicie o roteador se cair</b></div>
+</div>
+
+<div class="card">
+  <h2><span class="emoji">🛒</span> Adquira o Carbon Pulse</h2>
+  <a class="btn" href="https://discord.gg/HdbGYX4Nkb" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+    Compre agora
+  </a>
+</div>
+
+<footer>
+  <b>CARBON PULSE v0.2 DEMO</b> • @estais_bem_morto<br>
+  Versão para celular (companion) • 🎄 Feliz Natal!
+</footer>
+
+<script>
+  function txt(id, valor) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = valor || 'Não disponível';
+  }
+  txt('info-tela', window.screen.width + ' x ' + window.screen.height);
+  txt('info-sistema', (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Não disponível');
+  txt('info-nucleos', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' núcleos' : 'Não disponível');
+  txt('info-memoria', navigator.deviceMemory ? '~' + navigator.deviceMemory + ' GB' : 'Não disponível');
+  txt('info-conexao', navigator.onLine ? 'Online' : 'Offline');
+  window.addEventListener('online', function () { txt('info-conexao', 'Online'); });
+  window.addEventListener('offline', function () { txt('info-conexao', 'Offline'); });
+  if (navigator.getBattery) {
+    navigator.getBattery().then(function (b) {
+      const mostra = function () { txt('info-bateria', Math.round(b.level * 100) + '%' + (b.charging ? ' (carregando)' : '')); };
+      mostra();
+      b.addEventListener('levelchange', mostra);
+      b.addEventListener('chargingchange', mostra);
+    }).catch(function () {});
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>

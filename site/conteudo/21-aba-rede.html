@@ -1,0 +1,31 @@
+<section class="frag" id="aba-rede">
+  <h2>Rede e Internet, em detalhe</h2>
+  <span class="selo">BETA v0.15</span>
+
+  <p>A aba <b>Rede e Internet</b> 🌐 mostra como está a sua conexão e junta três botões úteis: consertar a internet, limpar o cache de DNS e medir a velocidade. Ela chegou na v0.15 BETA, então ainda pode mudar.</p>
+
+  <h3>O que a página mostra</h3>
+  <p>No cartão <b>"Sua conexão agora"</b> aparecem informações lidas direto do Windows:</p>
+  <ul>
+    <li><b>O nome da conexão:</b> o nome do adaptador de rede ou do Wi-Fi em que você está conectado.</li>
+    <li><b>Velocidade do link:</b> a velocidade que o seu adaptador está usando agora, em Mbps.</li>
+    <li><b>DNS:</b> os servidores que traduzem o nome dos sites (por exemplo, "exemplo.com") para o endereço numérico que o computador entende.</li>
+    <li><b>Ajuste da janela TCP:</b> se o Windows está ajustando sozinho o tamanho da "porta de entrega" dos dados. Aparece <b>Ligado (normal)</b>, <b>Desligado</b>, <b>Ligado, mas limitado</b> ou <b>Não disponível</b>.</li>
+  </ul>
+  <p>Nada é inventado: quando o Windows não informa alguma coisa, aparece <b>"Não disponível"</b>. O botão <b>"Ver de novo"</b> lê tudo outra vez.</p>
+
+  <h3>O botão "Consertar minha internet"</h3>
+  <p>Antes de fazer qualquer coisa, o app pede confirmação: você pode confirmar ou cancelar. Se confirmar, ele coloca os ajustes de rede de volta no padrão do Windows: o ajuste automático da janela TCP volta ao normal, e outros dois ajustes de rede (RSC e carimbos de tempo) voltam ao padrão. Isso não apaga os seus arquivos, e o que for mudado fica registrado no histórico, com os comandos para desfazer.</p>
+  <p>Pense na internet como água passando por um cano. Se o cano é largo, passa muita água de uma vez. A <b>janela</b> é a largura da "porta" onde os dados entram: o Windows sabe abrir e fechar essa porta conforme a entrega vai indo bem. Se algum programa desliga esse ajuste, a porta fica pequena, os dados entram aos poucos e o download fica lento, mesmo com uma internet rápida. É como um entregador que só pode deixar um pacote por vez na porta. 📦 O botão abre a porta de novo.</p>
+
+  <h3>Limpar cache de DNS</h3>
+  <p>O Windows guarda uma lista dos "endereços" dos sites que você já visitou, para abrir mais rápido da próxima vez. Se um site mudou de lugar, essa lista velha pode atrapalhar e o site não abrir. Este botão apaga a lista guardada (usando o comando <b>ipconfig /flushdns</b> do Windows), e ela se refaz sozinha conforme você navega. A ação também fica no histórico.</p>
+
+  <h3>Medir velocidade</h3>
+  <p>Este botão baixa um arquivo de teste de verdade (do servidor speed.cloudflare.com) e mede quanto tempo demorou. O resultado aparece em <b>Mbps</b>: quanto maior o número, mais rápido para baixar. A tela mostra uma barra de progresso enquanto o teste roda. O app pede 2 MB de dados, e o servidor aceita no máximo 50 MB por teste, justamente para não gastar a sua conexão. É um teste de <b>download</b>, não de envio (upload).</p>
+
+  <h3>Por que era preciso administrador?</h3>
+  <p>Mudar os ajustes de rede do Windows vale para o computador inteiro, não só para um programa. Por isso o Windows só deixa fazer isso quem está como <b>administrador</b>. O app confere isso antes: se você não estiver como administrador, ele avisa na tela e pede para abrir o Carbon Pulse com o botão direito e escolher <b>"Executar como administrador"</b>.</p>
+
+  <p>Se algo der errado, o app mostra a mensagem de erro de verdade na tela, sem esconder o problema. Esta é uma versão <b>BETA</b>: o que está descrito aqui pode mudar antes da versão final.</p>
+</section>

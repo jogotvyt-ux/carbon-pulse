@@ -1,0 +1,31 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Dados de execucao do app (historico, backups) ---
+data/
+*.log
+
+# --- Build ---
+build/
+dist/
+*.spec
+CarbonPulse.exe
+
+# --- Android (mobile) ---
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+
+# --- Instalador gerado ---
+Installer/*.exe
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Arquivo morto ---
+Historico/

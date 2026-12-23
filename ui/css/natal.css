@@ -1,0 +1,722 @@
+/*
+  CARBON PULSE v0.2 • natal.css
+  Tema natalino visual do app (A-NATAL-CSS): céu com estrelinhas, neve
+  caindo em camadas, pisca-pisca com brilho suave e janelinhas com neve
+  acumulada elegantes.
+
+  Regra de desempenho do contrato: só transform/opacity são animados.
+  O JS gera os elementos decorativos; aqui ficam apenas as classes:
+    <div class="cp-natal-neve"><span class="cp-natal-floco"></span>…</div>
+    <div class="cp-natal-pisca"><i class="cp-natal-luz"></i>…</div>
+    <div class="cp-natal-janela"><span class="cp-natal-neve-tampa"></span></div>
+  O JS pode sortear as variáveis --cp-floco-* e --cp-natal-luz-* por elemento
+  (style inline vence as classes).
+*/
+
+/* ------------------------------------------------------------
+   1. PALETA NATALINA
+   Tokens locais com fallback nas cores nomeadas de themes.css.
+   ------------------------------------------------------------ */
+[data-theme="christmas"] {
+  --cp-natal-verde: var(--cp-color-christmas_green, #0f7a3d);
+  --cp-natal-verde-escuro: var(--cp-color-forest, #14532d);
+  --cp-natal-vermelho: var(--cp-color-christmas_red, #d61f2c);
+  --cp-natal-dourado: var(--cp-color-gold, #d4af37);
+  --cp-natal-mel: var(--cp-color-honey, #ffcf4d);
+  --cp-natal-branco: var(--cp-color-snow, #f4f7fb);
+  --cp-natal-gelo: var(--cp-color-glacier, #d8f3ff);
+  --cp-natal-doce: var(--cp-color-candy_cane, #ffdfe3);
+}
+
+/* ------------------------------------------------------------
+   2. CÉU E NEVE CAINDO (fundo)
+   Camada fixa atrás do shell (.app-shell usa z-index: 1).
+   Variáveis por floco:
+     --cp-floco-x         posição horizontal (ex.: 42%)
+     --cp-floco-tam       diâmetro
+     --cp-floco-dur       duração da queda
+     --cp-floco-delay     atraso (negativo começa no meio da queda)
+     --cp-floco-deriva    deslocamento horizontal durante a queda
+     --cp-floco-opacidade opacidade máxima
+     --cp-floco-giro      giro final (flocos de cristal)
+   ------------------------------------------------------------ */
+.cp-natal-neve {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+/* Céu estrelado: camada fixa (estrelas) + camada que cintila devagar. */
+.cp-natal-neve::before,
+.cp-natal-neve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cp-natal-neve::before {
+  background-image:
+    radial-gradient(1.6px 1.6px at 6% 12%, rgba(255, 255, 255, 0.75), transparent 100%),
+    radial-gradient(1.2px 1.2px at 15% 28%, rgba(216, 243, 255, 0.6), transparent 100%),
+    radial-gradient(2px 2px at 23% 7%, rgba(255, 255, 255, 0.5), transparent 100%),
+    radial-gradient(1.4px 1.4px at 34% 19%, rgba(255, 255, 255, 0.65), transparent 100%),
+    radial-gradient(1.1px 1.1px at 45% 9%, rgba(255, 223, 227, 0.55), transparent 100%),
+    radial-gradient(1.8px 1.8px at 57% 24%, rgba(255, 255, 255, 0.55), transparent 100%),
+    radial-gradient(1.3px 1.3px at 66% 11%, rgba(216, 243, 255, 0.6), transparent 100%),
+    radial-gradient(1.7px 1.7px at 78% 21%, rgba(255, 255, 255, 0.7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 88% 6%, rgba(255, 255, 255, 0.5), transparent 100%),
+    radial-gradient(1.5px 1.5px at 95% 27%, rgba(255, 207, 77, 0.45), transparent 100%);
+  opacity: 0.85;
+}
+
+.cp-natal-neve::after {
+  background-image:
+    radial-gradient(1.6px 1.6px at 10% 6%, rgba(255, 255, 255, 0.9), transparent 100%),
+    radial-gradient(1.3px 1.3px at 21% 17%, rgba(255, 207, 77, 0.7), transparent 100%),
+    radial-gradient(1.8px 1.8px at 39% 8%, rgba(216, 243, 255, 0.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 52% 15%, rgba(255, 255, 255, 0.7), transparent 100%),
+    radial-gradient(1.5px 1.5px at 64% 5%, rgba(255, 223, 227, 0.75), transparent 100%),
+    radial-gradient(1.3px 1.3px at 73% 18%, rgba(255, 255, 255, 0.8), transparent 100%),
+    radial-gradient(1.7px 1.7px at 84% 10%, rgba(255, 207, 77, 0.6), transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 16%, rgba(216, 243, 255, 0.75), transparent 100%);
+  animation: cp-natal-cintilar 7s ease-in-out infinite;
+}
+
+@keyframes cp-natal-cintilar {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.cp-natal-floco {
+  position: absolute;
+  top: -6vh;
+  left: var(--cp-floco-x, 50%);
+  width: var(--cp-floco-tam, 6px);
+  height: var(--cp-floco-tam, 6px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(244, 247, 251, 0.7) 46%,
+    rgba(244, 247, 251, 0) 72%
+  );
+  opacity: 0;
+  animation: cp-natal-queda var(--cp-floco-dur, 11s) linear var(--cp-floco-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Queda em zigue-zague suave: só transform/opacity (contrato de desempenho). */
+@keyframes cp-natal-queda {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--cp-floco-opacidade, 0.85);
+  }
+  30% {
+    transform: translate3d(calc(var(--cp-floco-deriva, 24px) * 0.35), 33vh, 0) rotate(calc(var(--cp-floco-giro, 0deg) * 0.3));
+  }
+  55% {
+    transform: translate3d(calc(var(--cp-floco-deriva, 24px) * -0.2), 60vh, 0) rotate(calc(var(--cp-floco-giro, 0deg) * 0.55));
+  }
+  80% {
+    transform: translate3d(calc(var(--cp-floco-deriva, 24px) * 0.55), 88vh, 0) rotate(calc(var(--cp-floco-giro, 0deg) * 0.8));
+    opacity: var(--cp-floco-opacidade, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--cp-floco-deriva, 24px), 112vh, 0) rotate(var(--cp-floco-giro, 0deg));
+    opacity: 0;
+  }
+}
+
+/* Variação de reserva: se o JS criar flocos sem estilo inline, o
+   nth-child já espalha posição, tamanho, atraso, duração e deriva. */
+.cp-natal-floco:nth-child(8n+1) {
+  --cp-floco-x: 4%;
+  --cp-floco-tam: 4px;
+  --cp-floco-dur: 12s;
+  --cp-floco-delay: -2s;
+  --cp-floco-deriva: 20px;
+  --cp-floco-opacidade: 0.7;
+}
+
+.cp-natal-floco:nth-child(8n+2) {
+  --cp-floco-x: 17%;
+  --cp-floco-tam: 7px;
+  --cp-floco-dur: 9.5s;
+  --cp-floco-delay: -5s;
+  --cp-floco-deriva: -26px;
+  --cp-floco-opacidade: 0.8;
+}
+
+.cp-natal-floco:nth-child(8n+3) {
+  --cp-floco-x: 29%;
+  --cp-floco-tam: 3px;
+  --cp-floco-dur: 15s;
+  --cp-floco-delay: -8s;
+  --cp-floco-deriva: 14px;
+  --cp-floco-opacidade: 0.55;
+}
+
+.cp-natal-floco:nth-child(8n+4) {
+  --cp-floco-x: 42%;
+  --cp-floco-tam: 9px;
+  --cp-floco-dur: 8.5s;
+  --cp-floco-delay: -1s;
+  --cp-floco-deriva: -18px;
+  --cp-floco-opacidade: 0.9;
+}
+
+.cp-natal-floco:nth-child(8n+5) {
+  --cp-floco-x: 56%;
+  --cp-floco-tam: 5px;
+  --cp-floco-dur: 13.5s;
+  --cp-floco-delay: -6s;
+  --cp-floco-deriva: 30px;
+  --cp-floco-opacidade: 0.75;
+}
+
+.cp-natal-floco:nth-child(8n+6) {
+  --cp-floco-x: 68%;
+  --cp-floco-tam: 8px;
+  --cp-floco-dur: 10s;
+  --cp-floco-delay: -3s;
+  --cp-floco-deriva: -22px;
+  --cp-floco-opacidade: 0.85;
+}
+
+.cp-natal-floco:nth-child(8n+7) {
+  --cp-floco-x: 81%;
+  --cp-floco-tam: 4px;
+  --cp-floco-dur: 14.5s;
+  --cp-floco-delay: -9s;
+  --cp-floco-deriva: 16px;
+  --cp-floco-opacidade: 0.6;
+}
+
+.cp-natal-floco:nth-child(8n) {
+  --cp-floco-x: 93%;
+  --cp-floco-tam: 11px;
+  --cp-floco-dur: 7.5s;
+  --cp-floco-delay: -4s;
+  --cp-floco-deriva: -12px;
+  --cp-floco-opacidade: 0.95;
+}
+
+/* Tamanhos nomeados (dois seletores para vencerem o nth-child). */
+.cp-natal-floco.cp-natal-floco--p {
+  --cp-floco-tam: 3px;
+  --cp-floco-dur: 14s;
+  --cp-floco-opacidade: 0.55;
+}
+
+.cp-natal-floco.cp-natal-floco--m {
+  --cp-floco-tam: 6px;
+  --cp-floco-dur: 11s;
+  --cp-floco-opacidade: 0.75;
+}
+
+.cp-natal-floco.cp-natal-floco--g {
+  --cp-floco-tam: 9px;
+  --cp-floco-dur: 9s;
+  --cp-floco-opacidade: 0.88;
+}
+
+.cp-natal-floco.cp-natal-floco--gg {
+  --cp-floco-tam: 13px;
+  --cp-floco-dur: 8s;
+  --cp-floco-opacidade: 0.95;
+}
+
+/* Formas: pó fino (fundo) e cristal (estrelinha de gelo). */
+.cp-natal-floco.cp-natal-floco--po {
+  --cp-floco-opacidade: 0.5;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(244, 247, 251, 0) 70%);
+}
+
+.cp-natal-floco.cp-natal-floco--cristal {
+  --cp-floco-giro: 240deg;
+  --cp-floco-opacidade: 0.85;
+  border-radius: 0;
+  background: radial-gradient(circle, #ffffff 0%, rgba(216, 243, 255, 0.9) 55%, rgba(216, 243, 255, 0) 100%);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+}
+
+/* ------------------------------------------------------------
+   3. PISCA-PISCA
+   Contrato: <div class="cp-natal-pisca"><i class="cp-natal-luz"></i>…</div>
+   Dentro de .sidebar/.topbar gruda na borda superior (ambos são
+   position: sticky, então servem de âncora para o absoluto).
+   ------------------------------------------------------------ */
+.cp-natal-pisca {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: 4px;
+  height: 14px;
+  padding: 3px 4px 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Fio do pisca-pisca. */
+.cp-natal-pisca::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(15, 122, 61, 0.65) 12%,
+    rgba(212, 175, 55, 0.5) 50%,
+    rgba(15, 122, 61, 0.65) 88%,
+    transparent
+  );
+}
+
+/* Brilho que corre pelo fio, bem devagar. */
+.cp-natal-pisca::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -30%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 207, 77, 0.18), transparent);
+  opacity: 0;
+  animation: cp-natal-fio 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cp-natal-fio {
+  0%,
+  55% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  62% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(430%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Na borda superior da barra lateral / topo. */
+.sidebar > .cp-natal-pisca,
+.topbar > .cp-natal-pisca {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+}
+
+/* Luzinha individual. */
+.cp-natal-luz {
+  position: relative;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 9px;
+  margin-top: 2px;
+  border-radius: 50% 50% 45% 45%;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.85), transparent 42%),
+    var(--cp-natal-luz-cor, var(--cp-natal-mel, #ffcf4d));
+  box-shadow:
+    0 0 4px var(--cp-natal-luz-cor, var(--cp-natal-mel, #ffcf4d)),
+    0 0 10px var(--cp-natal-luz-cor, var(--cp-natal-mel, #ffcf4d));
+  opacity: 0.9;
+  transform-origin: 50% 0;
+  animation: cp-natal-pisca-pisca var(--cp-natal-pisca-dur, 2.6s) ease-in-out var(--cp-natal-luz-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+/* Halo macio em volta da luz. */
+.cp-natal-luz::before {
+  content: "";
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cp-natal-luz-cor, var(--cp-natal-mel, #ffcf4d)) 0%, transparent 62%);
+  opacity: 0.3;
+  animation: cp-natal-halo var(--cp-natal-pisca-dur, 2.6s) ease-in-out var(--cp-natal-luz-delay, 0s) infinite;
+  pointer-events: none;
+}
+
+/* Cores e atrasos alternados por posição. */
+.cp-natal-pisca .cp-natal-luz:nth-child(5n+1) {
+  --cp-natal-luz-cor: var(--cp-natal-vermelho, #d61f2c);
+  --cp-natal-luz-delay: 0s;
+}
+
+.cp-natal-pisca .cp-natal-luz:nth-child(5n+2) {
+  --cp-natal-luz-cor: var(--cp-natal-verde, #0f7a3d);
+  --cp-natal-luz-delay: 0.3s;
+}
+
+.cp-natal-pisca .cp-natal-luz:nth-child(5n+3) {
+  --cp-natal-luz-cor: var(--cp-natal-dourado, #d4af37);
+  --cp-natal-luz-delay: 0.6s;
+}
+
+.cp-natal-pisca .cp-natal-luz:nth-child(5n+4) {
+  --cp-natal-luz-cor: var(--cp-natal-gelo, #d8f3ff);
+  --cp-natal-luz-delay: 0.9s;
+}
+
+.cp-natal-pisca .cp-natal-luz:nth-child(5n) {
+  --cp-natal-luz-cor: var(--cp-natal-doce, #ffdfe3);
+  --cp-natal-luz-delay: 1.2s;
+}
+
+/* Durações diferentes para o pisca não ficar todo no mesmo compasso. */
+.cp-natal-pisca .cp-natal-luz:nth-child(3n) {
+  --cp-natal-pisca-dur: 3.1s;
+}
+
+.cp-natal-pisca .cp-natal-luz:nth-child(3n+1) {
+  --cp-natal-pisca-dur: 2.4s;
+}
+
+.cp-natal-pisca .cp-natal-luz:nth-child(3n+2) {
+  --cp-natal-pisca-dur: 2.8s;
+}
+
+/* Pisca: alterna opacidade e um leve respiro de escala. */
+@keyframes cp-natal-pisca-pisca {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(0.93);
+  }
+}
+
+@keyframes cp-natal-halo {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scale(0.7);
+  }
+}
+
+/* Reserva sem JS: com o container vazio, desenha a fita de luzes em
+   gradientes (metade acesa fixa + metade piscando no ::after). */
+.cp-natal-pisca:empty {
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--cp-natal-dourado, #d4af37) 1.8px, transparent 2.2px),
+    radial-gradient(circle at 50% 50%, var(--cp-natal-vermelho, #d61f2c) 1.8px, transparent 2.2px);
+  background-repeat: repeat-x;
+  background-size: 32px 12px, 32px 12px;
+  background-position: 8px 0, 0 0;
+}
+
+.cp-natal-pisca:empty::after {
+  inset: 0;
+  width: auto;
+  opacity: 1;
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--cp-natal-gelo, #d8f3ff) 1.8px, transparent 2.2px),
+    radial-gradient(circle at 50% 50%, var(--cp-natal-verde, #0f7a3d) 1.8px, transparent 2.2px);
+  background-repeat: repeat-x;
+  background-size: 32px 12px, 32px 12px;
+  background-position: 24px 0, 16px 0;
+  animation: cp-natal-pisca-pisca 1.8s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------
+   4. JANELINHA COM NEVE ACUMULADA
+   Contrato: <div class="cp-natal-janela">
+               <span class="cp-natal-neve-tampa"></span>
+             </div>
+   Borda escura, brilho quente interno e tampa de neve no topo.
+   ------------------------------------------------------------ */
+.cp-natal-janela {
+  position: relative;
+  min-height: 96px;
+  border: 6px solid var(--cp-natal-verde-escuro, #14532d);
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 90% at 50% 82%, rgba(255, 207, 77, 0.5), rgba(255, 176, 32, 0.1) 58%, transparent 78%),
+    radial-gradient(70% 40% at 28% 26%, rgba(255, 255, 255, 0.14), transparent 72%),
+    linear-gradient(0deg, rgba(216, 243, 255, 0.16), transparent 32%),
+    linear-gradient(180deg, #241407, #0d0703);
+  box-shadow:
+    inset 0 0 34px rgba(255, 176, 32, 0.42),
+    inset 0 0 8px rgba(255, 214, 130, 0.35),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+  overflow: visible;
+}
+
+/* Caixilho vertical. */
+.cp-natal-janela::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  background: var(--cp-natal-verde-escuro, #14532d);
+}
+
+/* Caixilho horizontal. */
+.cp-natal-janela::after {
+  content: "";
+  position: absolute;
+  top: 42%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--cp-natal-verde-escuro, #14532d);
+}
+
+/* Neve acumulada transbordando na borda superior. */
+.cp-natal-neve-tampa {
+  position: absolute;
+  top: -13px;
+  left: -11px;
+  right: -11px;
+  height: 17px;
+  border-radius: 999px;
+  pointer-events: none;
+  background:
+    radial-gradient(13px 10px at 4% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+    radial-gradient(18px 13px at 18% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+    radial-gradient(14px 10px at 34% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+    radial-gradient(21px 14px at 50% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+    radial-gradient(15px 11px at 66% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+    radial-gradient(23px 15px at 82% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+    radial-gradient(14px 11px at 96% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+    linear-gradient(180deg, var(--cp-natal-branco, #f4f7fb), rgba(216, 243, 255, 0.88));
+  filter: drop-shadow(0 2px 3px rgba(216, 243, 255, 0.25));
+}
+
+/* Pingentes de gelo de tamanhos variados derretendo da tampa. */
+.cp-natal-neve-tampa::after {
+  content: "";
+  position: absolute;
+  top: 62%;
+  left: 4%;
+  right: 4%;
+  height: 10px;
+  background:
+    radial-gradient(3px 10px at 6% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%),
+    radial-gradient(2px 6px at 16% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%),
+    radial-gradient(2.5px 8px at 29% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%),
+    radial-gradient(2px 5px at 41% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%),
+    radial-gradient(3px 11px at 55% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%),
+    radial-gradient(2px 6px at 67% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%),
+    radial-gradient(2.5px 9px at 79% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%),
+    radial-gradient(2px 5px at 91% 0, var(--cp-natal-branco, #f4f7fb) 55%, transparent 58%);
+  background-repeat: no-repeat;
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------
+   5. DETALHES DO TEMA CHRISTMAS
+   Ajustes finos sobre o shell de base.css quando o tema está ativo.
+   ------------------------------------------------------------ */
+
+/* Item ativo da navegação: dourado + verde. */
+[data-theme="christmas"] .nav-item[aria-current="page"] {
+  border-color: rgba(212, 175, 55, 0.45);
+  background: linear-gradient(90deg, rgba(15, 122, 61, 0.22), rgba(214, 31, 44, 0.14) 55%, transparent);
+  box-shadow: inset 3px 0 0 var(--cp-natal-dourado), 0 0 14px rgba(212, 175, 55, 0.18);
+}
+
+[data-theme="christmas"] .nav-item[aria-current="page"] .nav-icon {
+  color: var(--cp-natal-dourado);
+}
+
+[data-theme="christmas"] .nav-item[aria-current="page"]:hover {
+  border-color: var(--cp-natal-dourado);
+}
+
+/* Barra superior: gradiente sutil verde-escuro. */
+[data-theme="christmas"] .topbar {
+  background: linear-gradient(180deg, rgba(9, 40, 23, 0.94), rgba(6, 26, 15, 0.6) 72%, transparent);
+}
+
+/* Identidade permanente: tom natalino. */
+[data-theme="christmas"] .identity {
+  color: var(--cp-natal-doce);
+  background: linear-gradient(90deg, rgba(6, 26, 15, 0.96) 0%, rgba(6, 26, 15, 0.78) 55%, rgba(6, 26, 15, 0) 100%);
+}
+
+[data-theme="christmas"] .identity-dot {
+  background: var(--cp-natal-dourado);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+}
+
+/* ------------------------------------------------------------
+   6. MOVIMENTO E DESEMPENHO
+   - body.motion-off: nenhuma animação natalina.
+   - body.motion-reduced: animações mais lentas.
+   - body.super-low-end: sem partículas, sem brilho, sem animação.
+   - body.is-hidden / body.cp-natal-pausado: pausa (aba em segundo plano).
+   ------------------------------------------------------------ */
+
+/* Aba em segundo plano: pausa sem perder o quadro atual. */
+body.is-hidden .cp-natal-floco,
+body.is-hidden .cp-natal-luz,
+body.is-hidden .cp-natal-luz::before,
+body.is-hidden .cp-natal-pisca::after,
+body.is-hidden .cp-natal-pisca:empty::after,
+body.is-hidden .cp-natal-neve::after,
+body.cp-natal-pausado .cp-natal-floco,
+body.cp-natal-pausado .cp-natal-luz,
+body.cp-natal-pausado .cp-natal-luz::before,
+body.cp-natal-pausado .cp-natal-pisca::after,
+body.cp-natal-pausado .cp-natal-pisca:empty::after,
+body.cp-natal-pausado .cp-natal-neve::after {
+  animation-play-state: paused;
+}
+
+/* Movimento desligado pelo usuário. */
+body.motion-off .cp-natal-floco,
+body.motion-off .cp-natal-luz,
+body.motion-off .cp-natal-luz::before,
+body.motion-off .cp-natal-pisca::after,
+body.motion-off .cp-natal-pisca:empty::after,
+body.motion-off .cp-natal-neve::after {
+  animation: none;
+}
+
+body.motion-off .cp-natal-floco,
+body.motion-off .cp-natal-luz {
+  will-change: auto;
+}
+
+/* Sem queda animada os flocos ficariam parados na borda: esconde. */
+body.motion-off .cp-natal-neve {
+  display: none;
+}
+
+/* Luzes continuam acesas, só param de piscar. */
+body.motion-off .cp-natal-luz {
+  opacity: 0.85;
+}
+
+body.motion-off .cp-natal-luz::before {
+  opacity: 0.16;
+}
+
+body.motion-off .cp-natal-pisca:not(:empty)::after {
+  opacity: 0;
+}
+
+/* Movimento reduzido: queda e pisca bem mais lentos. */
+body.motion-reduced .cp-natal-floco {
+  animation-duration: calc(var(--cp-floco-dur, 11s) * 1.8);
+}
+
+body.motion-reduced .cp-natal-neve::after {
+  animation-duration: 14s;
+}
+
+body.motion-reduced .cp-natal-luz,
+body.motion-reduced .cp-natal-luz::before {
+  animation-duration: 4.4s;
+}
+
+body.motion-reduced .cp-natal-pisca:not(:empty)::after {
+  animation-duration: 16s;
+}
+
+body.motion-reduced .cp-natal-pisca:empty::after {
+  animation-duration: 3.4s;
+}
+
+/* Super Low-End: nada de partículas, blur ou brilho. */
+body.super-low-end .cp-natal-neve {
+  display: none;
+}
+
+body.super-low-end .cp-natal-luz {
+  animation: none;
+  opacity: 0.9;
+  box-shadow: none;
+  will-change: auto;
+}
+
+body.super-low-end .cp-natal-luz::before {
+  display: none;
+}
+
+body.super-low-end .cp-natal-pisca::before {
+  background: rgba(15, 122, 61, 0.6);
+}
+
+body.super-low-end .cp-natal-pisca:not(:empty)::after {
+  display: none;
+}
+
+body.super-low-end .cp-natal-pisca:empty::after {
+  animation: none;
+}
+
+body.super-low-end .cp-natal-janela {
+  background: #1a1208;
+  box-shadow: none;
+}
+
+body.super-low-end .cp-natal-neve-tampa {
+  background: var(--cp-natal-branco, #f4f7fb);
+  filter: none;
+}
+
+body.super-low-end .cp-natal-neve-tampa::after {
+  display: none;
+}
+
+/* Preferência do sistema por menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  .cp-natal-neve {
+    display: none;
+  }
+
+  .cp-natal-floco,
+  .cp-natal-luz,
+  .cp-natal-luz::before,
+  .cp-natal-pisca::after,
+  .cp-natal-pisca:empty::after {
+    animation: none;
+    will-change: auto;
+  }
+
+  .cp-natal-luz {
+    opacity: 0.9;
+  }
+
+  .cp-natal-luz::before {
+    opacity: 0.15;
+  }
+}

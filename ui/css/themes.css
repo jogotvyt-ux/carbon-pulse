@@ -1,0 +1,968 @@
+/* ============================================================
+   CARBON PULSE v0.2 • @estais_bem_morto
+   Temas, cores e identidade visual (A13)
+
+   - Tema padrão: Blood Carbon (preto/AMOLED + vermelho-sangue)
+   - 13 temas + 65 cores nomeadas
+   - Tudo aplicado por CSS vars em <html data-theme="...">
+   - A LOGO NUNCA É DEFORMADA: só recebe filtro de tinta.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CORES NOMEADAS (fonte única visual, espelhada em themes.js)
+   ------------------------------------------------------------ */
+/* BEGIN COLORS */
+:root {
+  --cp-color-carbon_black: #050505;
+  --cp-color-amoled_black: #000000;
+  --cp-color-obsidian: #0a0a0c;
+  --cp-color-graphite: #141416;
+  --cp-color-gunmetal: #1c1d21;
+  --cp-color-steel_grey: #2a2c31;
+  --cp-color-ash_grey: #3a3d44;
+  --cp-color-slate_grey: #4b4f58;
+  --cp-color-metallic_grey: #6b7078;
+  --cp-color-silver: #9aa0a8;
+  --cp-color-platinum: #c9ced6;
+  --cp-color-ghost_white: #e8eaee;
+  --cp-color-pure_white: #ffffff;
+  --cp-color-blood_red: #b3121b;
+  --cp-color-blood_dark: #6e0c12;
+  --cp-color-crimson: #d7263d;
+  --cp-color-neon_red: #ff2d3f;
+  --cp-color-scarlet: #ff4433;
+  --cp-color-rose_red: #ff6b7a;
+  --cp-color-ember: #ff7a45;
+  --cp-color-amber: #ffb020;
+  --cp-color-gold: #d4af37;
+  --cp-color-honey: #ffcf4d;
+  --cp-color-copper: #c46a3a;
+  --cp-color-tangerine: #ff8c1a;
+  --cp-color-matrix_green: #22ff66;
+  --cp-color-emerald: #10b981;
+  --cp-color-jade: #2fd6a0;
+  --cp-color-lime: #a3ff3c;
+  --cp-color-forest: #14532d;
+  --cp-color-mint: #8fffd2;
+  --cp-color-toxic_green: #b6ff2e;
+  --cp-color-cyan: #22d3ee;
+  --cp-color-ice_blue: #9fe8ff;
+  --cp-color-neon_blue: #2f8dff;
+  --cp-color-electric_blue: #4d7cff;
+  --cp-color-azure: #1e90ff;
+  --cp-color-cobalt: #1e40af;
+  --cp-color-navy: #0b1e3a;
+  --cp-color-midnight_blue: #0a1226;
+  --cp-color-deep_space: #050b18;
+  --cp-color-glacier: #d8f3ff;
+  --cp-color-arctic_blue: #7fdbff;
+  --cp-color-violet: #8b5cf6;
+  --cp-color-purple: #a855f7;
+  --cp-color-neon_purple: #c026d3;
+  --cp-color-galaxy_purple: #6d28d9;
+  --cp-color-lavender: #c4b5fd;
+  --cp-color-magenta: #ff2da6;
+  --cp-color-pink: #ff5c8a;
+  --cp-color-cyber_yellow: #f5ff2e;
+  --cp-color-titanium: #8e949c;
+  --cp-color-bronze: #a97142;
+  --cp-color-snow: #f4f7fb;
+  --cp-color-frost: #e6f4fa;
+  --cp-color-christmas_green: #0f7a3d;
+  --cp-color-christmas_red: #d61f2c;
+  --cp-color-candy_cane: #ffdfe3;
+  --cp-color-winter_blue: #123c69;
+  --cp-color-warning_orange: #ff9f1c;
+  --cp-color-danger_red: #ff3b30;
+  --cp-color-success_green: #34d399;
+  --cp-color-info_blue: #38bdf8;
+  --cp-color-muted_text: #8a9099;
+  --cp-color-shadow_black: #010103;
+}
+/* END COLORS */
+
+/* ------------------------------------------------------------
+   2. TOKENS ESTRUTURAIS
+   ------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  --cp-font: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --cp-font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+
+  --cp-radius-sm: 6px;
+  --cp-radius: 10px;
+  --cp-radius-lg: 16px;
+  --cp-radius-pill: 999px;
+
+  --cp-transition: 180ms ease;
+  --cp-transition-slow: 320ms ease;
+
+  --cp-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --cp-shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  --cp-logo-height: 44px;
+  --cp-logo-max-height: 120px;
+
+  --cp-focus-ring: 0 0 0 3px var(--cp-accent-soft);
+
+  --cp-danger: var(--cp-color-danger_red);
+  --cp-success: var(--cp-color-success_green);
+  --cp-warning: var(--cp-color-warning_orange);
+  --cp-info: var(--cp-color-info_blue);
+}
+
+/* ------------------------------------------------------------
+   3. TEMAS (13)
+   ------------------------------------------------------------ */
+/* BEGIN THEMES */
+
+/* 1. Blood Carbon (padrão) */
+:root,
+[data-theme="blood-carbon"] {
+  --cp-bg: var(--cp-color-carbon_black);
+  --cp-bg-elev: var(--cp-color-obsidian);
+  --cp-surface: var(--cp-color-graphite);
+  --cp-card: var(--cp-color-gunmetal);
+  /* borda metálica um tom acima do card e trilho rebaixado: hierarquia mais clara */
+  --cp-border: var(--cp-color-ash_grey);
+  --cp-track: var(--cp-color-steel_grey);
+  --cp-text: var(--cp-color-ghost_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-blood_red);
+  --cp-accent-2: var(--cp-color-neon_red);
+  --cp-accent-contrast: var(--cp-color-pure_white);
+  --cp-accent-soft: rgba(255, 45, 63, 0.15);
+  --cp-glow: rgba(255, 45, 63, 0.5);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(13%) sepia(96%) saturate(4346%) hue-rotate(348deg) brightness(92%) contrast(108%);
+}
+
+/* 2. Pure AMOLED */
+[data-theme="pure-amoled"] {
+  --cp-bg: var(--cp-color-amoled_black);
+  --cp-bg-elev: var(--cp-color-carbon_black);
+  --cp-surface: var(--cp-color-obsidian);
+  --cp-card: var(--cp-color-graphite);
+  --cp-border: var(--cp-color-gunmetal);
+  --cp-track: var(--cp-color-steel_grey);
+  --cp-text: var(--cp-color-pure_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-ghost_white);
+  --cp-accent-2: var(--cp-color-silver);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(232, 234, 238, 0.12);
+  --cp-glow: rgba(232, 234, 238, 0.3);
+  --cp-logo-filter: brightness(0) invert(1);
+}
+
+/* 3. Midnight */
+[data-theme="midnight"] {
+  --cp-bg: var(--cp-color-midnight_blue);
+  --cp-bg-elev: var(--cp-color-navy);
+  --cp-surface: var(--cp-color-navy);
+  --cp-card: var(--cp-color-winter_blue);
+  --cp-border: var(--cp-color-cobalt);
+  --cp-track: var(--cp-color-slate_grey);
+  --cp-text: var(--cp-color-frost);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-azure);
+  --cp-accent-2: var(--cp-color-cyan);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(30, 144, 255, 0.16);
+  --cp-glow: rgba(34, 211, 238, 0.4);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(48%) sepia(86%) saturate(2878%) hue-rotate(190deg) brightness(101%) contrast(101%);
+}
+
+/* 4. Cyber Red */
+[data-theme="cyber-red"] {
+  --cp-bg: var(--cp-color-obsidian);
+  --cp-bg-elev: var(--cp-color-graphite);
+  --cp-surface: var(--cp-color-gunmetal);
+  --cp-card: var(--cp-color-steel_grey);
+  --cp-border: var(--cp-color-slate_grey);
+  --cp-track: var(--cp-color-ash_grey);
+  --cp-text: var(--cp-color-ghost_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-neon_red);
+  --cp-accent-2: var(--cp-color-scarlet);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(255, 45, 63, 0.18);
+  --cp-glow: rgba(255, 45, 63, 0.55);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(31%) sepia(89%) saturate(4091%) hue-rotate(347deg) brightness(103%) contrast(104%);
+}
+
+/* 5. Neon Blue */
+[data-theme="neon-blue"] {
+  --cp-bg: var(--cp-color-deep_space);
+  --cp-bg-elev: var(--cp-color-midnight_blue);
+  --cp-surface: var(--cp-color-navy);
+  --cp-card: var(--cp-color-winter_blue);
+  --cp-border: var(--cp-color-cobalt);
+  --cp-track: var(--cp-color-slate_grey);
+  --cp-text: var(--cp-color-ghost_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-neon_blue);
+  --cp-accent-2: var(--cp-color-cyan);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(47, 141, 255, 0.18);
+  --cp-glow: rgba(34, 211, 238, 0.5);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(45%) sepia(99%) saturate(3000%) hue-rotate(203deg) brightness(103%) contrast(101%);
+}
+
+/* 6. Purple Galaxy */
+[data-theme="purple-galaxy"] {
+  --cp-bg: var(--cp-color-deep_space);
+  --cp-bg-elev: var(--cp-color-obsidian);
+  --cp-surface: var(--cp-color-graphite);
+  --cp-card: var(--cp-color-gunmetal);
+  --cp-border: var(--cp-color-slate_grey);
+  --cp-track: var(--cp-color-ash_grey);
+  --cp-text: var(--cp-color-ghost_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-galaxy_purple);
+  --cp-accent-2: var(--cp-color-magenta);
+  --cp-accent-contrast: var(--cp-color-pure_white);
+  --cp-accent-soft: rgba(109, 40, 217, 0.22);
+  --cp-glow: rgba(255, 45, 166, 0.4);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(24%) sepia(89%) saturate(3000%) hue-rotate(255deg) brightness(90%) contrast(105%);
+}
+
+/* 7. Matrix */
+[data-theme="matrix"] {
+  --cp-bg: var(--cp-color-amoled_black);
+  --cp-bg-elev: var(--cp-color-carbon_black);
+  --cp-surface: var(--cp-color-graphite);
+  --cp-card: var(--cp-color-gunmetal);
+  --cp-border: var(--cp-color-forest);
+  --cp-track: var(--cp-color-forest);
+  --cp-text: var(--cp-color-mint);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-matrix_green);
+  --cp-accent-2: var(--cp-color-toxic_green);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(34, 255, 102, 0.14);
+  --cp-glow: rgba(34, 255, 102, 0.45);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(85%) sepia(60%) saturate(1000%) hue-rotate(65deg) brightness(105%) contrast(105%);
+}
+
+/* 8. Emerald */
+[data-theme="emerald"] {
+  --cp-bg: var(--cp-color-obsidian);
+  --cp-bg-elev: var(--cp-color-graphite);
+  --cp-surface: var(--cp-color-gunmetal);
+  --cp-card: var(--cp-color-steel_grey);
+  --cp-border: var(--cp-color-forest);
+  --cp-track: var(--cp-color-forest);
+  --cp-text: var(--cp-color-mint);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-emerald);
+  --cp-accent-2: var(--cp-color-jade);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(16, 185, 129, 0.18);
+  --cp-glow: rgba(47, 214, 160, 0.45);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(60%) sepia(65%) saturate(2000%) hue-rotate(120deg) brightness(95%) contrast(101%);
+}
+
+/* 9. Arctic (tema claro) */
+[data-theme="arctic"] {
+  color-scheme: light;
+  --cp-bg: var(--cp-color-snow);
+  --cp-bg-elev: var(--cp-color-frost);
+  --cp-surface: var(--cp-color-glacier);
+  --cp-card: var(--cp-color-pure_white);
+  --cp-border: var(--cp-color-ice_blue);
+  --cp-track: var(--cp-color-glacier);
+  --cp-text: var(--cp-color-carbon_black);
+  --cp-text-muted: var(--cp-color-slate_grey);
+  --cp-accent: var(--cp-color-arctic_blue);
+  --cp-accent-2: var(--cp-color-azure);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(127, 219, 255, 0.25);
+  --cp-glow: rgba(30, 144, 255, 0.3);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(16%) sepia(30%) saturate(1500%) hue-rotate(180deg) brightness(95%) contrast(105%);
+}
+
+/* 10. Titanium */
+[data-theme="titanium"] {
+  --cp-bg: var(--cp-color-gunmetal);
+  --cp-bg-elev: var(--cp-color-steel_grey);
+  --cp-surface: var(--cp-color-ash_grey);
+  --cp-card: var(--cp-color-slate_grey);
+  --cp-border: var(--cp-color-metallic_grey);
+  --cp-track: var(--cp-color-metallic_grey);
+  --cp-text: var(--cp-color-ghost_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-titanium);
+  --cp-accent-2: var(--cp-color-silver);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(142, 148, 156, 0.22);
+  --cp-glow: rgba(201, 206, 214, 0.35);
+  --cp-logo-filter: grayscale(1) brightness(1.75) contrast(0.95);
+}
+
+/* 11. Cyberpunk */
+[data-theme="cyberpunk"] {
+  --cp-bg: var(--cp-color-obsidian);
+  --cp-bg-elev: var(--cp-color-graphite);
+  --cp-surface: var(--cp-color-gunmetal);
+  --cp-card: var(--cp-color-steel_grey);
+  --cp-border: var(--cp-color-slate_grey);
+  --cp-track: var(--cp-color-ash_grey);
+  --cp-text: var(--cp-color-ghost_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-cyber_yellow);
+  --cp-accent-2: var(--cp-color-magenta);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(245, 255, 46, 0.16);
+  --cp-glow: rgba(255, 45, 166, 0.45);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(93%) sepia(97%) saturate(1200%) hue-rotate(8deg) brightness(108%) contrast(106%);
+}
+
+/* 12. Gold */
+[data-theme="gold"] {
+  --cp-bg: var(--cp-color-obsidian);
+  --cp-bg-elev: var(--cp-color-graphite);
+  --cp-surface: var(--cp-color-gunmetal);
+  --cp-card: var(--cp-color-steel_grey);
+  --cp-border: var(--cp-color-bronze);
+  --cp-track: var(--cp-color-ash_grey);
+  --cp-text: var(--cp-color-ghost_white);
+  --cp-text-muted: var(--cp-color-silver);
+  --cp-accent: var(--cp-color-gold);
+  --cp-accent-2: var(--cp-color-honey);
+  --cp-accent-contrast: var(--cp-color-carbon_black);
+  --cp-accent-soft: rgba(212, 175, 55, 0.2);
+  --cp-glow: rgba(255, 207, 77, 0.4);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(78%) sepia(45%) saturate(800%) hue-rotate(2deg) brightness(95%) contrast(95%);
+}
+
+/* 13. Christmas */
+[data-theme="christmas"] {
+  --cp-bg: var(--cp-color-carbon_black);
+  --cp-bg-elev: var(--cp-color-obsidian);
+  --cp-surface: var(--cp-color-forest);
+  --cp-card: var(--cp-color-gunmetal);
+  /* trio natalino: borda dourada, trilho verde-pinheiro, destaque vermelho */
+  --cp-border: var(--cp-color-gold);
+  --cp-track: var(--cp-color-christmas_green);
+  --cp-text: var(--cp-color-candy_cane);
+  --cp-text-muted: var(--cp-color-platinum);
+  --cp-accent: var(--cp-color-christmas_red);
+  --cp-accent-2: var(--cp-color-christmas_green);
+  --cp-accent-contrast: var(--cp-color-pure_white);
+  --cp-accent-soft: rgba(214, 31, 44, 0.18);
+  --cp-glow: rgba(212, 175, 55, 0.42);
+  --cp-logo-filter: brightness(0) saturate(100%) invert(21%) sepia(90%) saturate(3500%) hue-rotate(345deg) brightness(94%) contrast(106%);
+}
+/* END THEMES */
+
+/* ------------------------------------------------------------
+   4. BASE GLOBAL
+   ------------------------------------------------------------ */
+html {
+  background: var(--cp-bg);
+}
+
+body {
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  font-family: var(--cp-font);
+  transition: background var(--cp-transition-slow), color var(--cp-transition-slow);
+}
+
+::selection {
+  background: var(--cp-accent);
+  color: var(--cp-accent-contrast);
+}
+
+* {
+  scrollbar-color: var(--cp-accent) var(--cp-bg-elev);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--cp-bg-elev);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--cp-accent), var(--cp-accent-2));
+  border-radius: var(--cp-radius-pill);
+  border: 2px solid var(--cp-bg-elev);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--cp-focus-ring);
+}
+
+/* ------------------------------------------------------------
+   5. LOGO (nunca deformada, só tinta)
+   ------------------------------------------------------------ */
+.cp-logo {
+  display: block;
+  width: auto;
+  height: var(--cp-logo-height);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  filter: var(--cp-logo-filter, none);
+  transition: filter var(--cp-transition-slow);
+}
+
+.cp-logo--full {
+  width: 100%;
+  height: auto;
+  max-height: var(--cp-logo-max-height);
+}
+
+.cp-logo-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------
+   6. CARDS, BOTÕES E ÍCONES
+   ------------------------------------------------------------ */
+.cp-card {
+  background: var(--cp-card);
+  color: var(--cp-text);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  box-shadow: var(--cp-shadow-soft);
+  transition: border-color var(--cp-transition), box-shadow var(--cp-transition);
+}
+
+.cp-card--glow {
+  box-shadow: var(--cp-shadow), 0 0 22px var(--cp-glow);
+}
+
+.cp-card--accent {
+  border-color: var(--cp-accent);
+}
+
+.cp-panel {
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+}
+
+.cp-divider {
+  border: 0;
+  border-top: 1px solid var(--cp-border);
+}
+
+.cp-title {
+  color: var(--cp-text);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.cp-subtitle,
+.cp-muted {
+  color: var(--cp-text-muted);
+}
+
+.cp-accent-text {
+  color: var(--cp-accent);
+}
+
+.cp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--cp-transition), border-color var(--cp-transition),
+    color var(--cp-transition), box-shadow var(--cp-transition);
+}
+
+.cp-btn:hover {
+  border-color: var(--cp-accent);
+  color: var(--cp-accent);
+}
+
+.cp-btn:active {
+  transform: translateY(1px);
+}
+
+.cp-btn--primary {
+  background: var(--cp-accent);
+  border-color: var(--cp-accent);
+  color: var(--cp-accent-contrast);
+}
+
+.cp-btn--primary:hover {
+  background: var(--cp-accent-2);
+  border-color: var(--cp-accent-2);
+  color: var(--cp-accent-contrast);
+  box-shadow: 0 0 18px var(--cp-glow);
+}
+
+.cp-btn--ghost {
+  background: transparent;
+}
+
+.cp-btn--danger {
+  border-color: var(--cp-danger);
+  color: var(--cp-danger);
+}
+
+.cp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cp-icon {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--cp-accent);
+  fill: none;
+  stroke: currentColor;
+  flex: 0 0 auto;
+}
+
+.cp-icon--muted {
+  color: var(--cp-text-muted);
+}
+
+.cp-icon--danger {
+  color: var(--cp-danger);
+}
+
+.cp-icon--ok {
+  color: var(--cp-success);
+}
+
+/* ------------------------------------------------------------
+   7. GRÁFICOS E BARRAS
+   ------------------------------------------------------------ */
+.cp-chart {
+  width: 100%;
+  color: var(--cp-accent);
+}
+
+.cp-chart__grid {
+  stroke: var(--cp-border);
+  stroke-width: 1;
+}
+
+.cp-chart__axis {
+  fill: var(--cp-text-muted);
+  font-size: 11px;
+}
+
+.cp-chart__line {
+  fill: none;
+  stroke: var(--cp-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cp-chart__line--2 {
+  stroke: var(--cp-accent-2);
+  stroke-dasharray: 5 4;
+}
+
+.cp-chart__area {
+  fill: var(--cp-accent-soft);
+}
+
+.cp-chart__dot {
+  fill: var(--cp-accent);
+  stroke: var(--cp-bg);
+  stroke-width: 2;
+}
+
+.cp-chart__legend {
+  display: flex;
+  gap: 14px;
+  color: var(--cp-text-muted);
+  font-size: 12px;
+}
+
+.cp-bar {
+  position: relative;
+  height: 8px;
+  border-radius: var(--cp-radius-pill);
+  background: var(--cp-track);
+  overflow: hidden;
+}
+
+.cp-bar__fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cp-accent), var(--cp-accent-2));
+  box-shadow: 0 0 10px var(--cp-glow);
+  transition: width var(--cp-transition-slow);
+}
+
+.cp-bar--thin {
+  height: 4px;
+}
+
+.cp-bar--ok .cp-bar__fill {
+  background: linear-gradient(90deg, var(--cp-success), var(--cp-accent-2));
+}
+
+.cp-bar--danger .cp-bar__fill {
+  background: linear-gradient(90deg, var(--cp-danger), var(--cp-warning));
+}
+
+/* ------------------------------------------------------------
+   8. INDICADORES E BADGES
+   ------------------------------------------------------------ */
+.cp-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cp-text-muted);
+  font-size: 12px;
+}
+
+.cp-indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cp-text-muted);
+  flex: 0 0 auto;
+}
+
+.cp-indicator--ok::before {
+  background: var(--cp-success);
+  box-shadow: 0 0 8px var(--cp-success);
+}
+
+.cp-indicator--warn::before {
+  background: var(--cp-warning);
+  box-shadow: 0 0 8px var(--cp-warning);
+}
+
+.cp-indicator--danger::before {
+  background: var(--cp-danger);
+  box-shadow: 0 0 8px var(--cp-danger);
+}
+
+.cp-indicator--accent::before {
+  background: var(--cp-accent);
+  box-shadow: 0 0 8px var(--cp-glow);
+}
+
+.cp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--cp-radius-pill);
+  border: 1px solid var(--cp-border);
+  background: var(--cp-surface);
+  color: var(--cp-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cp-badge--accent {
+  border-color: var(--cp-accent);
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+}
+
+.cp-badge--ok {
+  border-color: var(--cp-success);
+  color: var(--cp-success);
+}
+
+.cp-badge--warn {
+  border-color: var(--cp-warning);
+  color: var(--cp-warning);
+}
+
+.cp-badge--danger {
+  border-color: var(--cp-danger);
+  color: var(--cp-danger);
+}
+
+/* ------------------------------------------------------------
+   9. EFEITOS
+   ------------------------------------------------------------ */
+.cp-glow {
+  box-shadow: 0 0 24px var(--cp-glow);
+}
+
+.cp-glow-text {
+  text-shadow: 0 0 14px var(--cp-glow);
+}
+
+.cp-effect-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.18) 2px 3px
+  );
+}
+
+.cp-effect-vignette {
+  background-image: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    var(--cp-accent-soft) 100%
+  );
+}
+
+.cp-effect-grid {
+  background-image: linear-gradient(var(--cp-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-border) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ------------------------------------------------------------
+   10. SELETOR DE TEMAS
+   ------------------------------------------------------------ */
+.cp-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+
+.cp-theme-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--cp-transition), box-shadow var(--cp-transition),
+    transform var(--cp-transition);
+}
+
+.cp-theme-option:hover {
+  border-color: var(--cp-accent);
+  transform: translateY(-1px);
+}
+
+.cp-theme-option[aria-pressed="true"] {
+  border-color: var(--cp-accent);
+  box-shadow: 0 0 0 1px var(--cp-accent), 0 0 16px var(--cp-glow);
+}
+
+.cp-theme-option__swatch {
+  position: relative;
+  display: block;
+  height: 42px;
+  border-radius: calc(var(--cp-radius) - 4px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--cp-theme-preview-bg);
+  overflow: hidden;
+}
+
+.cp-theme-option__swatch::before {
+  content: "";
+  position: absolute;
+  inset: 8px 10px auto;
+  height: 6px;
+  border-radius: var(--cp-radius-pill);
+  background: var(--cp-theme-preview-accent);
+  box-shadow: 0 0 10px var(--cp-theme-preview-accent);
+}
+
+.cp-theme-option__swatch::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 30%;
+  bottom: 8px;
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--cp-theme-preview-accent2), transparent);
+  opacity: 0.65;
+}
+
+.cp-theme-option__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------
+   11. SELETOR DE COR PERSONALIZADA
+   ------------------------------------------------------------ */
+.cp-color-picker {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  background: var(--cp-card);
+  color: var(--cp-text);
+}
+
+.cp-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  background: var(--cp-preview-color, var(--cp-accent));
+  color: var(--cp-preview-contrast, var(--cp-accent-contrast));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transition: background var(--cp-transition), color var(--cp-transition);
+}
+
+.cp-picker-row {
+  display: flex;
+  gap: 10px;
+}
+
+.cp-picker-row .cp-input {
+  flex: 1 1 auto;
+}
+
+.cp-picker-row .cp-input--color {
+  flex: 0 0 54px;
+  width: 54px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cp-field {
+  display: grid;
+  gap: 6px;
+  color: var(--cp-text-muted);
+  font-size: 12px;
+}
+
+.cp-field__label {
+  color: var(--cp-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cp-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-bg-elev);
+  color: var(--cp-text);
+  font: inherit;
+  transition: border-color var(--cp-transition), box-shadow var(--cp-transition);
+}
+
+.cp-input:focus {
+  outline: none;
+  border-color: var(--cp-accent);
+  box-shadow: var(--cp-focus-ring);
+}
+
+.cp-rgb {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.cp-rgb .cp-input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cp-message {
+  min-height: 1.2em;
+  color: var(--cp-text-muted);
+  font-size: 12px;
+  font-family: var(--cp-font-mono);
+}
+
+.cp-favorites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.cp-favorites__empty {
+  color: var(--cp-text-muted);
+  font-size: 12px;
+}
+
+.cp-fav {
+  position: relative;
+  display: inline-flex;
+}
+
+.cp-fav__swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--cp-border);
+  background: var(--cp-fav-color);
+  cursor: pointer;
+  transition: transform var(--cp-transition), border-color var(--cp-transition),
+    box-shadow var(--cp-transition);
+}
+
+.cp-fav__swatch:hover {
+  transform: scale(1.08);
+  border-color: var(--cp-text);
+  box-shadow: 0 0 10px var(--cp-fav-color);
+}
+
+.cp-fav__remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cp-danger);
+  color: var(--cp-color-pure_white);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   12. ACESSIBILIDADE / MOVIMENTO
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

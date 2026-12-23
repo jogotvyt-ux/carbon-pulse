@@ -1,0 +1,74 @@
+CARBON PULSE v0.2
+Centro de otimizacao, manutencao, diagnostico e recuperacao para Windows.
+Desenvolvido por @estais_bem_morto.
+
+
+============================================================
+O QUE E
+============================================================
+Aplicativo desktop para Windows que reune:
+
+- Otimizacao: ajustes explicados, com risco, admin quando necessario
+  e possibilidade de desfazer.
+- Manutencao: limpeza de RAM e disco, inicializacao e processos.
+- Diagnostico: hardware, uso em tempo real, bateria, temperatura,
+  drivers.
+- Recuperacao: ferramentas de resgate do PC.
+
+Principios:
+- Nada de funcao falsa ou botao decorativo.
+- Nada de numero inventado: sem dado real aparece "Nao disponivel".
+- Toda alteracao passa por snapshot, historico (SQLite) e Desfazer
+  quando possivel.
+- Nunca desativa Defender, Firewall ou Windows Update.
+- Nunca apaga arquivos pessoais.
+
+
+============================================================
+REQUISITOS
+============================================================
+- Windows 10/11
+- WebView2 Runtime (presente no Windows 11)
+- Nenhum Python necessario para o usuario final
+
+
+============================================================
+INSTALAR
+============================================================
+Veja Installer\INSTALAR.txt.
+
+Resumo:
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Installer\Instalar.ps1
+
+Instala em %LOCALAPPDATA%\Programs\Carbon Pulse e cria atalhos.
+
+
+============================================================
+RODAR EM DESENVOLVIMENTO (na raiz do projeto)
+============================================================
+   uv run --no-project --python 3.13 python src\server_http.py
+
+Testes de um modulo:
+   uv run --no-project --python 3.13 python Tests\test_<modulo>.py
+
+Suite geral (gera Tests\RELATORIO-GERAL.md):
+   uv run --no-project --python 3.13 python Tests\test_geral.py
+
+
+============================================================
+DOCUMENTACAO
+============================================================
+- Documentation\MANUAL-PT-BR.md  Manual do usuario
+- Documentation\ARQUITETURA.md   Modulos, fluxo e justificativa da stack
+- Documentation\SEGURANCA.md     Principios de seguranca
+- Installer\INSTALAR.txt         Instalacao e desinstalacao
+- CONTRACT.md                   Contrato de desenvolvimento
+
+
+============================================================
+IDENTIDADE
+============================================================
+CARBON PULSE v0.2 • @estais_bem_morto
+Tema padrao: Blood Carbon (preto/AMOLED, vermelho-sangue, neon,
+cinza metalico).
+Interface em PT-BR, com 6 idiomas disponiveis.

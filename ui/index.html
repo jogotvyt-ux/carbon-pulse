@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="blood-carbon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#030304">
+  <meta name="description" content="Carbon Pulse — centro de otimização, manutenção, diagnóstico e recuperação do PC.">
+  <meta name="author" content="@estais_bem_morto">
+  <meta name="application-name" content="Carbon Pulse">
+  <title>Carbon Pulse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030304'/%3E%3Cpath d='M16 4.8 25.7 10.4v11.2L16 27.2 6.3 21.6V10.4L16 4.8Z' fill='none' stroke='%23ff2740' stroke-opacity='.45' stroke-width='1.4'/%3E%3Cpath d='M7.5 16.4h4.1l1.9-4.3 3.4 8.6 1.9-4.3h5.7' fill='none' stroke='%23ff2740' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/natal.css">
+  <style>
+    /* ---------- Polimento local do shell (A4) ----------
+       Só aparência: nenhum id ou classe existente muda. Os espaços
+       natalinos ficam vazios no HTML; natal.css decora e anima, e
+       natal.js cuida do tema Christmas. */
+
+    /* Marca da barra lateral */
+    .brand {
+      gap: 12px;
+      padding: 2px 6px 4px;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border-color: color-mix(in srgb, var(--neon) 30%, transparent);
+      background:
+        radial-gradient(circle at 32% 18%, var(--neon-soft), transparent 62%),
+        linear-gradient(155deg, var(--panel-strong, #151519), var(--bg-soft, #08080a));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 10px 24px -14px color-mix(in srgb, var(--neon) 35%, transparent);
+    }
+
+    .brand-mark svg {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 0 5px var(--neon-soft));
+    }
+
+    .brand-name {
+      letter-spacing: 0.15em;
+    }
+
+    .brand-name span {
+      text-shadow: 0 0 14px var(--neon-soft);
+    }
+
+    .brand-sub {
+      letter-spacing: 0.015em;
+    }
+
+    /* Barra superior */
+    .topbar {
+      gap: 14px;
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      right: clamp(16px, 3vw, 32px);
+      bottom: 0;
+      left: clamp(16px, 3vw, 32px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--neon), transparent 78%);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .topbar-title {
+      position: relative;
+      padding-left: 14px;
+      font-size: 17px;
+      letter-spacing: 0.012em;
+    }
+
+    .topbar-title::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 3px;
+      height: 18px;
+      margin-top: -9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--neon), var(--blood));
+      box-shadow: 0 0 10px color-mix(in srgb, var(--neon) 45%, transparent);
+    }
+
+    .topbar-meta {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      padding-left: 12px;
+      white-space: nowrap;
+    }
+
+    .topbar-version {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+    }
+
+    .topbar-beta {
+      padding: 3px 8px;
+      border: 1px solid color-mix(in srgb, var(--neon) 32%, transparent);
+      border-radius: 999px;
+      background: var(--neon-soft);
+      color: var(--neon);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+    }
+
+    /* Botão do menu */
+    .menu-btn {
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    }
+
+    #menu-icon {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    /* Ícones das ferramentas rápidas */
+    .tool-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+    }
+
+    .tool-ico svg {
+      display: block;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Espaço natalino: fica oculto fora do tema Christmas */
+    .sidebar-festive {
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      padding-top: 8px;
+    }
+
+    [data-theme="christmas"] .sidebar-festive {
+      display: flex;
+    }
+
+    .sidebar-festive .cp-natal-pisca {
+      height: 12px;
+    }
+
+    .sidebar-festive .cp-natal-janela {
+      width: 46px;
+      min-height: 42px;
+      margin: 6px auto 0;
+      border-width: 3px;
+      border-radius: 7px;
+    }
+
+    .sidebar-festive .cp-natal-janela::before {
+      width: 3px;
+      margin-left: -1.5px;
+    }
+
+    .sidebar-festive .cp-natal-janela::after {
+      height: 3px;
+    }
+
+    .sidebar-festive .cp-natal-neve-tampa {
+      top: -7px;
+      right: -5px;
+      left: -5px;
+      height: 9px;
+      background:
+        radial-gradient(9px 7px at 10% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+        radial-gradient(13px 9px at 36% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+        radial-gradient(10px 8px at 60% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+        radial-gradient(14px 9px at 86% 100%, var(--cp-natal-branco, #f4f7fb) 58%, transparent 60%),
+        linear-gradient(180deg, var(--cp-natal-branco, #f4f7fb), rgba(216, 243, 255, 0.85));
+    }
+
+    /* Sem espaço para enfeites extras em janelas baixas ou barra recolhida */
+    @media (max-height: 620px) {
+      .sidebar-festive {
+        display: none !important;
+      }
+    }
+
+    body.sidebar-collapsed .sidebar-festive {
+      display: none !important;
+    }
+
+    /* Acabamento da barra lateral e do item ativo */
+    .sidebar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -1px;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--neon), transparent 72%);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .nav-item[aria-current="page"] {
+      position: relative;
+    }
+
+    .nav-item[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      bottom: 9px;
+      left: 0;
+      width: 2px;
+      border-radius: 999px;
+      background: var(--neon);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--neon) 45%, transparent);
+    }
+
+    /* Super Low-End: sem brilhos, sombras ou gradientes pesados */
+    body.super-low-end .brand-mark,
+    body.super-low-end .topbar-beta,
+    body.super-low-end .menu-btn {
+      background: var(--panel-solid);
+      box-shadow: none;
+    }
+
+    body.super-low-end .brand-mark svg,
+    body.super-low-end .brand-name span {
+      filter: none;
+      text-shadow: none;
+    }
+
+    body.super-low-end .topbar-title::before,
+    body.super-low-end .nav-item[aria-current="page"]::before {
+      box-shadow: none;
+    }
+
+    body.super-low-end .sidebar::after,
+    body.super-low-end .topbar::after {
+      display: none;
+    }
+
+    @media (max-width: 620px) {
+      .topbar-meta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="motion-full">
+  <a class="skip-link" href="#page-content" data-i18n="a11y.skip">Pular para o conteúdo</a>
+
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <!-- Camada reservada para a neve do tema Christmas (os flocos vêm de natal.js). -->
+  <div class="cp-natal-neve" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Barra lateral" data-i18n-aria-label="shell.sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" focusable="false" aria-hidden="true">
+            <defs>
+              <linearGradient id="cp-brand-hex" x1="7" y1="5" x2="33" y2="35" gradientUnits="userSpaceOnUse">
+                <stop stop-color="currentColor" stop-opacity=".85"/>
+                <stop offset=".55" stop-color="currentColor" stop-opacity=".38"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity=".12"/>
+              </linearGradient>
+              <linearGradient id="cp-brand-pulse" x1="9" y1="20" x2="31" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="currentColor" stop-opacity=".35"/>
+                <stop offset=".5" stop-color="currentColor"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity=".45"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 4.6 32.8 12v15.6L20 35 7.2 27.6V12L20 4.6Z" stroke="url(#cp-brand-hex)" stroke-width="1.5"/>
+            <path d="M20 10.4 28 15v9.2l-8 4.6-8-4.6V15l8-4.6Z" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+            <path d="M9 20.6h5.2l2.3-5 4.3 9.8 2.2-4.8H31" stroke="url(#cp-brand-pulse)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CARBON<span> PULSE</span></span>
+          <span class="brand-sub" data-i18n="app.tagline">Centro de otimização e cuidado do PC</span>
+        </span>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal" data-i18n-aria-label="nav.primary"></nav>
+
+      <div class="sidebar-tools" role="group" aria-label="Preferências rápidas" data-i18n-aria-label="shell.tools">
+        <button class="tool-btn" id="motion-toggle" type="button" title="Animações: completas" aria-label="Animações: completas" data-i18n-title="shell.motion.full" data-i18n-aria-label="shell.motion.full">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" focusable="false" aria-hidden="true">
+              <path d="M2.8 10.5h3.1l1.9-4.6 3.1 8.2 1.9-4.6h4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="tool-label" id="motion-label" data-i18n="shell.motion.full">Animações: completas</span>
+        </button>
+        <button class="tool-btn" id="lowend-toggle" type="button" aria-pressed="false" title="Super Low-End: desativado" aria-label="Super Low-End: desativado" data-i18n-title="shell.lowEnd.off" data-i18n-aria-label="shell.lowEnd.off">
+          <span class="tool-ico" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" focusable="false" aria-hidden="true">
+              <path d="M11.4 2.6 4.9 11h4l-1.1 6.4L14.9 9h-4l.5-6.4Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="tool-label" id="lowend-label" data-i18n="shell.lowEnd.off">Super Low-End: desativado</span>
+        </button>
+      </div>
+
+      <!-- Enfeites vazios: natal.css desenha as luzes e a janelinha no tema Christmas. -->
+      <div class="sidebar-festive" id="sidebar-festive" aria-hidden="true">
+        <div class="cp-natal-pisca"></div>
+        <div class="cp-natal-janela"><span class="cp-natal-neve-tampa"></span></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false" data-i18n-aria-label="shell.sidebar.open">
+          <span id="menu-icon" aria-hidden="true">☰</span>
+        </button>
+        <h1 class="topbar-title" id="page-title" tabindex="-1">Carbon Pulse</h1>
+        <div class="topbar-meta" aria-hidden="true">
+          <span class="topbar-version">v0.2 DEMO</span>
+          <span class="topbar-beta">BETA</span>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-content" tabindex="-1" aria-labelledby="page-title">
+        <div class="page-loading" id="page-loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span data-i18n="page.loading">Carregando página…</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="identity" id="cp-identity" aria-label="Identidade do aplicativo">
+    <span class="identity-dot" aria-hidden="true"></span>
+    <span class="identity-text">CARBON PULSE v0.2 • @estais_bem_morto</span>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Ative o JavaScript para usar o Carbon Pulse.</p>
+  </noscript>
+
+  <script src="js/themes.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/natal.js" defer></script>
+</body>
+</html>

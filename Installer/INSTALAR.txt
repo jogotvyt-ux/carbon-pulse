@@ -1,0 +1,75 @@
+CARBON PULSE v0.2 - INSTALACAO
+Desenvolvido por @estais_bem_morto
+
+============================================================
+REQUISITOS
+============================================================
+- Windows 10 ou 11 (64 bits recomendado)
+- WebView2 Runtime (ja vem no Windows 11; no Windows 10 instale o
+  runtime oficial da Microsoft se a janela abrir em branco)
+- Nenhum administrador necessario para instalar
+- Nenhum Python necessario para o usuario final
+
+
+============================================================
+INSTALAR
+============================================================
+1. O arquivo CarbonPulse.exe deve estar na raiz do projeto (ou informe
+   o caminho com -SourceExe).
+
+2. Abra o PowerShell na pasta Installer e execute:
+
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Instalar.ps1
+
+   (Tambem funciona: botao direito em Instalar.ps1 >
+    "Executar com PowerShell".)
+
+3. O instalador faz:
+   - copia CarbonPulse.exe para:
+     %LOCALAPPDATA%\Programs\Carbon Pulse
+   - cria atalhos na Area de Trabalho e no Menu Iniciar
+   - registra "Carbon Pulse" em Configuracoes > Aplicativos
+     (chave HKCU, apenas para o usuario atual)
+
+4. Abra pelo atalho "Carbon Pulse".
+
+Opcionais:
+
+   .\Instalar.ps1 -SourceExe "D:\build\CarbonPulse.exe"
+   .\Instalar.ps1 -Force        (reinstala; fecha o app se estiver aberto)
+   .\Instalar.ps1 -NoShortcuts  (nao cria atalhos)
+
+Se o SmartScreen avisar sobre arquivo desconhecido:
+   "Mais informacoes" > "Executar assim mesmo".
+
+
+============================================================
+DESINSTALAR
+============================================================
+Pelo Windows:
+   Configuracoes > Aplicativos > Aplicativos instalados >
+   Carbon Pulse > Desinstalar
+
+Ou pelo PowerShell (na pasta Installer):
+
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Desinstalar.ps1
+
+Opcoes:
+   -Force      nao pergunta nada e fecha o app se estiver aberto
+   -KeepData   preserva o historico em
+               %LOCALAPPDATA%\Carbon Pulse-Data
+
+O desinstalador so remove a pasta:
+   %LOCALAPPDATA%\Programs\Carbon Pulse
+os atalhos do Carbon Pulse e a chave HKCU do aplicativo.
+Nada mais e tocado.
+
+
+============================================================
+OBSERVACOES
+============================================================
+- A instalacao e por usuario (HKCU + LOCALAPPDATA), nunca em
+  Program Files.
+- Nao crie servico, tarefa agendada ou item de inicializacao.
+- Documentacao completa: Documentation\MANUAL-PT-BR.md
+- Seguranca: Documentation\SEGURANCA.md
