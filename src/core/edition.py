@@ -33,8 +33,8 @@ DEV_KEY = "DEV"
 
 #: Onde ficam as chaves validas (arquivo keys.json publicado com o site).
 KEY_URL_SETTING = "key_server_url"
-DEFAULT_KEY_URL = "https://bright-starship-5eda9a.netlify.app/assets/keys.json"
-#: Endereco alternativo (usado quando o oficial ainda nao foi publicado).
+DEFAULT_KEY_URL = "https://jogotvyt-ux.github.io/carbon-pulse/assets/keys.json"
+#: Endereco alternativo (usado quando o oficial nao responde).
 FALLBACK_KEY_URL = "https://files.catbox.moe/inb71k.json"
 KEY_TIMEOUT = 10
 
