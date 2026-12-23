@@ -132,9 +132,9 @@ EDITIONS = {
 #: a edição grátis não inclui o otimizador, por isso o limite é 0.
 LIMITS = {
     "gratis": {"max_optimizations": 0},
-    "basico": {"max_optimizations": 50},
-    "super": {"max_optimizations": 85},
-    "extreme": {"max_optimizations": 140},
+    "basico": {"max_optimizations": 200},
+    "super": {"max_optimizations": 200},
+    "extreme": {"max_optimizations": 200},
     "supreme": {"max_optimizations": 200},
 }
 
