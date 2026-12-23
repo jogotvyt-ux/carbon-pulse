@@ -35,6 +35,17 @@ O Carbon Pulse reúne em uma única janela tudo o que você precisa para cuidar 
 Versão **Grátis** com o essencial, e os painéis **Básico** (50), **Super** (85),
 **Extreme Premium** (140) e **Supreme Carbon** (200 otimizações). Ativação por chave
 no próprio app (Planos e Edições).
+## 🆓 Versão grátis (limitada)
+
+A versão gratuita é **bem limitada**: ela **não** inclui as 200 otimizações. Mas tem
+coisas importantes: hardware e diagnóstico, memória RAM, armazenamento,
+inicialização e configurações.
+
+📥 **Baixe no site:** https://jogotvyt-ux.github.io/carbon-pulse/ (botão "Baixar versão grátis")
+ou direto em https://github.com/jogotvyt-ux/carbon-pulse/releases/tag/v0.2
+
+Os painéis pagos (Básico, Super, Extreme Premium e Supreme Carbon) liberam as
+**200 otimizações completas** e as ferramentas extras.
 
 ## Requisitos
 
