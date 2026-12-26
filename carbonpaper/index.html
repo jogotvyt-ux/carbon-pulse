@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbonPaper | Wallpapers animados no seu Windows</title>
+<meta name="description" content="CarbonPaper: wallpapers animados e em imagem, widgets de relógio, calendário e CPU/RAM, ajuste por monitor e dock — leve, em português, grátis pra começar.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+@property --acc{syntax:"<color>";inherits:true;initial-value:#ff2740}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#050505}
+@property --card{syntax:"<color>";inherits:true;initial-value:#101013}
+@property --line{syntax:"<color>";inherits:true;initial-value:rgba(255,255,255,.09)}
+:root{color-scheme:dark;--txt:#f4f4f6;--mut:#9d9da7;--on:#fff;--ease:cubic-bezier(.2,.8,.2,1);transition:--acc .7s,--bg .7s,--card .7s}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
+body{color:var(--txt);font:500 16.5px/1.6 Manrope,system-ui,"Segoe UI",sans-serif;overflow-x:clip;background:radial-gradient(1100px 620px at 82% -12%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 62%),var(--bg)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* topo */
+header{position:fixed;inset:14px 0 auto;z-index:20}
+.bar{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;font-weight:800;font-size:16px;letter-spacing:.06em;margin-right:auto}
+.brand .mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:radial-gradient(circle at 30% 18%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 62%),#48060e;border:1px solid var(--acc);color:#fff;font-weight:900;box-shadow:0 0 16px -4px var(--acc)}
+.brand span{color:var(--acc)}
+.bar nav{display:flex}
+.bar nav a{padding:10px 14px;border-radius:99px;font-size:15px;color:var(--mut);transition:.2s}
+.bar nav a:hover{color:var(--txt);background:rgba(255,255,255,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:99px;font-weight:800;transition:transform .25s var(--ease),filter .2s,background .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn:active{transform:scale(.97)}
+.main-btn{background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 45%,#000));color:var(--on);box-shadow:0 12px 30px -10px var(--acc)}
+.ghost-btn{background:rgba(255,255,255,.09);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.bar .btn{white-space:nowrap;flex:none;min-height:44px;padding:8px 20px;font-size:15px}
+#menu{display:none;flex:none;width:44px;height:44px;border-radius:50%;place-items:center}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:flex-end;padding:130px 0 44px;isolation:isolate}
+.walls{position:absolute;inset:0;z-index:-1;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent);overflow:hidden}
+.walls img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;transition:opacity .6s}
+.walls img.on{visibility:visible}
+.walls::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 38%,color-mix(in srgb,var(--bg) 22%,transparent) 58%,transparent 82%),linear-gradient(transparent 45%,color-mix(in srgb,var(--bg) 78%,transparent))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(28px,3.4vw,60px);align-items:center;width:100%}
+h1{font-size:clamp(40px,4.7vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+h1 .hl{color:var(--acc)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:33em;margin:20px 0 28px;color:#d7dce8}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.small{font-size:14.5px;color:var(--mut)}
+#ver{margin-top:14px;color:#c6cddc}
+.pick{grid-column:1;margin-top:clamp(28px,5vh,56px)}
+.pick p{margin-bottom:12px;font-weight:700}
+.dock{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:5px;margin:-5px}
+.dock button{flex:1 1 0;max-width:112px;min-height:46px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.22);transition:transform .3s var(--ease),box-shadow .3s;padding:0}
+.dock button:hover{transform:translateY(-5px)}
+.dock button[aria-pressed=true]{box-shadow:0 0 0 4px var(--acc)}
+.dock img{width:100%;height:100%;object-fit:cover}
+.mock{grid-column:2;grid-row:1/span 2;perspective:1500px;animation:flutua 8s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+.frame{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px -20px rgba(0,0,0,.85),0 0 110px -18px var(--acc);transform:rotateX(7deg) rotateY(-14deg) rotateZ(1deg);animation:chega 1.1s var(--ease)}
+@keyframes chega{from{transform:rotateX(20deg) rotateY(-40deg) translateY(70px);opacity:0}}
+.frame .top{display:flex;align-items:center;gap:8px;background:#0b0d13;padding:11px 14px;font-size:12.5px;color:var(--mut);border-bottom:1px solid rgba(255,255,255,.08)}
+.frame .top i{width:10px;height:10px;border-radius:50%;display:block}
+.frame .body{display:grid;grid-template-columns:120px 1fr;min-height:300px}
+.frame .side{background:#08080a;border-right:1px solid rgba(255,255,255,.08);padding:14px 10px;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--mut)}
+.frame .side b{color:#fff;font-size:12px;letter-spacing:.08em;margin-bottom:4px}
+.frame .side b span{color:var(--acc)}
+.frame .side .it{padding:7px 10px;border-radius:9px}
+.frame .side .it.on{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 24%,transparent),transparent);color:#fff;border:1px solid var(--acc)}
+.frame .shot{position:relative}
+.frame .shot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.frame .shot .wid{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;background:rgba(8,10,16,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 18px;text-align:center}
+.frame .shot .wid b{font-size:26px;display:block;line-height:1}
+.frame .shot .wid small{color:#cfd6e4;font-size:11.5px;text-transform:capitalize}
+
+section{padding-block:clamp(56px,8vw,112px)}
+h2{font-size:clamp(31px,4.2vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:40em;margin-top:14px;font-size:17.5px}
+
+/* demo */
+.steps{display:flex;gap:8px;margin-top:22px;overflow-x:auto;scrollbar-width:none;padding:4px;margin-inline:-4px}
+.steps button{flex:1 0 auto;min-height:48px;padding:10px 18px;border-radius:99px;font-weight:700;color:var(--mut);background:var(--card);border:1px solid var(--line);transition:.2s}
+.steps button.on{color:#fff;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,var(--card))}
+.demo-box{margin-top:18px;display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.demo-box .pic{aspect-ratio:16/10;overflow:hidden}
+.demo-box .pic img{width:100%;height:100%;object-fit:cover}
+.demo-box .txt{padding:28px 30px 28px 4px}
+.demo-box .txt p{color:var(--mut);margin-top:10px}
+
+/* galeria */
+#galeria{padding-block:clamp(40px,5vw,72px);overflow:hidden}
+.muro{margin-top:8px;padding-block:36px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.fila{display:flex;width:max-content;animation:anda 70s linear infinite}
+.fila.rev{animation-direction:reverse;animation-duration:88s;margin-top:16px}
+.muro:hover .fila{animation-play-state:paused}
+@keyframes anda{to{transform:translateX(-50%)}}
+.fila img{width:clamp(190px,21vw,310px);aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-right:16px;border:1px solid var(--line);transition:transform .3s var(--ease)}
+.fila img:hover{transform:scale(1.05)}
+
+/* widgets vivos */
+.wlive{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.wcard{background:rgba(10,12,20,.82);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(10px)}
+.wcard h3{margin-bottom:14px;font-size:16px}
+.wclock{font-size:44px;font-weight:800;line-height:1;text-align:center}
+.wdate{text-align:center;color:var(--mut);text-transform:capitalize;margin-top:5px;font-size:14px}
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13.5px}
+.mcal .dow{color:var(--mut);font-size:11px;font-weight:700;padding:3px 0}
+.mcal .d{padding:5px 0;border-radius:8px}
+.mcal .d.today{background:var(--acc);color:#fff;font-weight:800}
+.stat-row{display:grid;grid-template-columns:52px 1fr 70px;align-items:center;gap:11px;margin:10px 0;font-size:14px;font-weight:700}
+.bar2{height:9px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.bar2>i{display:block;height:100%;border-radius:inherit;width:20%;background:linear-gradient(90deg,#8c0f1d,var(--acc));transition:width .9s ease}
+.stat-row output{text-align:right;font-variant-numeric:tabular-nums}
+.stat-sub{color:var(--mut);font-size:12px;text-align:right}
+
+/* recursos */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.feats>div{padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.feats>div::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 26%,transparent),transparent 70%);pointer-events:none}
+.feats>div:hover::before{opacity:1}
+.feats svg{width:30px;height:30px;color:var(--acc);margin-bottom:14px}
+.feats p{color:var(--mut);margin-top:6px}
+.how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);margin-top:40px;counter-reset:n}
+.how li{counter-increment:n}
+.how li::before{content:counter(n);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,var(--acc),#8c0f1d);color:#fff;font-weight:800;font-size:20px;margin-bottom:16px;box-shadow:0 0 18px -4px var(--acc)}
+.how p{color:var(--mut);margin-top:6px}
+
+/* preço */
+.tint{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.plans{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;margin-top:40px}
+.plan{border-radius:28px;padding:clamp(26px,3.4vw,44px);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.plan.pro{background:linear-gradient(180deg,var(--acc),#8c0f1d);color:#fff;border-color:transparent;box-shadow:0 24px 60px -20px var(--acc)}
+.price{font-size:clamp(44px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+.plan ul{list-style:none;margin:24px 0 32px;display:grid;gap:11px}
+.plan li{display:flex;gap:12px;align-items:flex-start}
+.plan .no{color:var(--mut)}
+.plan .btn{margin-top:auto}
+.plan.pro .btn{background:#0a0a0c;color:#fff}
+.plan.pro .small{color:rgba(255,255,255,.8)}
+.plan:not(.pro) .small{color:var(--mut)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(28px,5vw,80px);align-items:start}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;font-weight:700;font-size:18px;padding:19px 0}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--mut);padding:0 40px 22px 0}
+.final{text-align:center;padding-block:clamp(80px,11vw,150px)}
+.final .sub{margin-inline:auto}
+.final .ctas{justify-content:center;margin-top:28px}
+footer{background:#000000aa;padding:28px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.faisca{position:fixed;width:3px;height:14px;margin:-7px -1.5px;border-radius:9px;background:var(--acc);pointer-events:none;z-index:30}
+
+@media(max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr}
+  .mock{grid-column:1;grid-row:auto;margin-top:36px}
+  .dock button{flex:0 0 112px}
+  .wlive{grid-template-columns:1fr}
+}
+@media(max-width:940px){
+  #menu{display:grid}
+  .bar nav{position:absolute;top:calc(100% + 8px);left:max(20px,4vw);right:max(20px,4vw);flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transition:.25s var(--ease)}
+  .open nav{opacity:1;visibility:visible;transform:none}
+  .bar nav a{padding:13px 16px;font-size:17px}
+  .faq,.plans,.demo-box{grid-template-columns:1fr}
+  .demo-box .txt{padding:0 24px 26px}
+  .feats{grid-template-columns:1fr 1fr}
+  .hero{padding-top:110px}
+}
+@media(max-width:640px){
+  .feats,.how,.plans{grid-template-columns:1fr}
+  .hero .btn{flex:1 1 100%}
+  .bar{padding-left:12px}
+  .frame .body{grid-template-columns:96px 1fr}
+  .frame .shot .wid b{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,:root{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="M3 15h7M3 19h5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500 6.72-6.72a.75.75 0 0 1 .75.75h-.5A.75.75 0 0 1 6 5.25Zm.75 2.25h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 8 9.75Zm-1 2.5v2.25h1v-2.25a.25.25 0 0 0-.25.25Z"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><path d="m5 3 14 8-6 2-3 6z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+<symbol id="mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+</defs></svg>
+
+<header id="top"><div class="wrap"><div class="bar">
+  <a class="brand" href="#"><img class="mark" src="img/logo.png" alt="" style="object-fit:cover">CARBON<span>PAPER</span></a>
+  <nav id="nav">
+    <a href="#app">O app</a><a href="#galeria">Galeria</a><a href="#discord">Discord</a><a href="#widgets">Widgets</a><a href="#recursos">Recursos</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn main-btn dl-free" href="#" download>Baixar grátis</a>
+  <button id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></div></header>
+
+<main>
+<div class="hero">
+  <div class="walls" id="walls"></div>
+  <div class="wrap">
+    <div>
+      <h1>Seu PC com a <span class="hl">cara que você</span> sempre quis.</h1>
+      <p class="lead">Wallpapers animados e em imagem, widgets de relógio, calendário e uso do PC, ajuste por monitor — tudo num app só, leve e em português.</p>
+      <div class="ctas">
+        <a class="btn main-btn dl-free" href="#"><svg class="i"><use href="#down"/></svg>Baixar grátis</a>
+        <a class="btn ghost-btn" href="#preco">Ver o Pro por R$ 19,99</a>
+      </div>
+      <p class="small" id="ver">CarbonPaper 1.0 · para Windows 10 e 11</p>
+    </div>
+
+    <div class="mock">
+      <div class="frame">
+        <div class="top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">CarbonPaper</span></div>
+        <div class="body">
+          <div class="side"><b>CARBON <span>PAPER</span></b>
+            <span class="it on">Início</span><span class="it">Explorar</span><span class="it">Downloads</span><span class="it">Melhorar</span><span class="it">Personalizar</span><span class="it">Monitores</span><span class="it">Ajustes</span>
+          </div>
+          <div class="shot">
+            <img id="mockImg" src="img/w1.jpg" alt="Wallpaper aplicado no CarbonPaper">
+            <div class="wid"><b id="mockClock">--:--</b><small id="mockDate">…</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pick">
+      <p>Toque num wallpaper e o site muda de cor</p>
+      <div class="dock" id="dock"></div>
+    </div>
+  </div>
+</div>
+
+<section id="app"><div class="wrap">
+  <h2>Do wallpaper à tela pronta</h2>
+  <p class="sub">Feito pra quem não entende nada de computador: explicou, escolheu e aplicou em um clique — com ajuste de tela que mostra o wallpaper todo certinho, sem esticar errado.</p>
+  <div class="steps" id="demoSteps"></div>
+  <div class="demo-box">
+    <div class="pic"><img id="demoImg" src="img/w2.jpg" alt="Prévia do CarbonPaper"></div>
+    <div class="txt"><h3 id="demoTitle">Explore a galeria</h3><p id="demoText">Filtre por categoria (anime, jogos, carros, natureza…), por cor e por tela deitada ou vertical. Vários já vêm grátis; os com selo PRO liberam tudo de uma vez.</p></div>
+  </div>
+</div></section>
+
+<section id="galeria"><div class="wrap">
+  <h2>Enjoou do seu fundo? Toda semana chega mais.</h2>
+  <p class="sub">Anime, jogos, carros, paisagens e abstrato: novidades entram direto no app, sem reinstalar nada.</p>
+</div><div class="muro" id="muro" aria-hidden="true"></div></section>
+
+<section id="discord" style="padding-block:40px"><div class="wrap">
+  <div class="plan pro" style="text-align:center;align-items:center">
+    <h2 style="font-size:clamp(24px,3vw,36px)">Comunidade no Discord</h2>
+    <p style="color:rgba(255,255,255,.85);max-width:38em;margin:12px auto 24px">Novidades, wallpapers novos, suporte e a galeria online. Entra lá e bora deixar esse PC bonito junto.</p>
+    <a class="btn" style="background:#0a0a0c;color:#fff" href="https://discord.gg/RzDtCHqy3W" target="_blank" rel="noopener">💬 Entrar no Discord</a>
+  </div>
+</div></section>
+
+<section id="widgets" class="tint"><div class="wrap">
+  <h2>Widgets que funcionam de verdade</h2>
+  <p class="sub">Relógio, calendário do mês e uso de CPU/RAM ao vivo na sua área de trabalho — com posição, tamanho e transparência ajustáveis. Veja funcionando:</p>
+  <div class="wlive">
+    <div class="wcard"><h3>🕐 Relógio</h3><div class="wclock" id="wClock">--:--</div><div class="wdate" id="wDate">…</div></div>
+    <div class="wcard"><h3>📅 Calendário</h3><div class="mcal" id="wCal"></div></div>
+    <div class="wcard"><h3>⚡ Uso do PC</h3>
+      <div class="stat-row"><span>CPU</span><div class="bar2"><i id="demoCpuBar"></i></div><output id="demoCpu">--%</output></div>
+      <div class="stat-row"><span>RAM</span><div class="bar2"><i id="demoRamBar"></i></div><output id="demoRam">--%</output></div>
+      <div class="stat-sub">prévia ilustrativa — no app é o uso real do seu PC</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="recursos"><div class="wrap">
+  <h2>Não é só wallpaper</h2>
+  <p class="sub">É a sua área de trabalho inteira, do jeito que você gosta.</p>
+  <div class="feats">
+    <div><svg class="i"><use href="#film"/></svg><h3>Wallpapers animados</h3><p>Vídeos, GIFs e imagens em alta qualidade, com novidades toda semana. Um por monitor, com posição e zoom ajustáveis.</p></div>
+    <div><svg class="i"><use href="#grid"/></svg><h3>Widgets funcionais</h3><p>Relógio grande, calendário do mês e medidores de CPU/RAM ao vivo. Mova pra centro ou cantos, mude o tamanho e a transparência.</p></div>
+    <div><svg class="i"><use href="#spark"/></svg><h3>Melhorar qualidade</h3><p>Estilo Upscayl: aumenta a imagem em 2x ou 4x com nitidez e limpeza, salva na biblioteca e aplica na hora.</p></div>
+    <div><svg class="i"><use href="#mon"/></svg><h3>Em pé ou deitado</h3><p>Monitor vertical ou horizontal: o tour pergunta no começo e os ajustes Cobrir, Ajustar e Esticar mostram o wallpaper todo certinho.</p></div>
+    <div><svg class="i"><use href="#mouse"/></svg><h3>Seus próprios arquivos</h3><p>Jogue suas imagens, GIFs e vídeos na pasta MeusWallpapers — aparecem sozinhos na biblioteca.</p></div>
+    <div><svg class="i"><use href="#bolt"/></svg><h3>Leve de verdade</h3><p>Pausa sozinho em jogo e tela cheia. Você escolhe se o PC é fraco, médio ou forte. Fechar no X esconde na bandeja e continua cuidando do fundo.</p></div>
+  </div>
+</div></section>
+
+<section id="como" style="padding-top:0"><div class="wrap">
+  <h2>Baixou, abriu, personalizou</h2>
+  <ol class="how">
+    <li><h3>Baixe o instalador</h3><p>Clique em “Baixar grátis” (ou no ZIP da sua versão) e abra o arquivo.</p></li>
+    <li><h3>Siga o tour</h3><p>Na primeira vez o app pergunta seu monitor (em pé ou deitado) e a força do seu PC, e mostra cada parte passo a passo.</p></li>
+    <li><h3>Escolha e aplique</h3><p>Escolha um wallpaper, ajuste a tela e clique em Aplicar. Pronto — e ele reabre sozinho com o Windows, se você quiser.</p></li>
+  </ol>
+</div></section>
+
+<section id="preco" style="padding-top:0"><div class="wrap">
+  <h2>Comece grátis. Libere tudo quando quiser.</h2>
+  <div class="plans">
+    <div class="plan"><h3>Grátis</h3><div class="price">R$ 0</div><span class="small">pra começar bem</span>
+      <ul>
+        <li><svg class="i"><use href="#ok"/></svg>Wallpapers livres em imagem</li>
+        <li><svg class="i"><use href="#ok"/></svg>Wallpapers animados livres</li>
+        <li><svg class="i"><use href="#ok"/></svg>Widgets de relógio, calendário e CPU/RAM</li>
+        <li><svg class="i"><use href="#ok"/></svg>Melhorar qualidade 2x/4x</li>
+        <li><svg class="i"><use href="#ok"/></svg>Seus próprios arquivos na biblioteca</li>
+        <li class="no"><svg class="i"><use href="#x"/></svg><span>Wallpapers com selo PRO (bloqueados)</span></li>
+      </ul>
+      <a class="btn ghost-btn dl-free" href="#">Baixar grátis</a></div>
+    <div class="plan pro"><h3>Pro</h3><div class="price">R$ 19,99</div><span class="small">pagamento único, vitalício no seu PC</span>
+      <ul>
+        <li><svg class="i"><use href="#ok"/></svg>Galeria completa, tudo liberado</li>
+        <li><svg class="i"><use href="#ok"/></svg>Novidades toda semana sem travar</li>
+        <li><svg class="i"><use href="#ok"/></svg>Todos os animados e categorias</li>
+        <li><svg class="i"><use href="#ok"/></svg>Atualizações inclusas</li>
+      </ul>
+      <a class="btn dl-pro" href="#">Quero o Pro</a></div>
+  </div>
+  <p class="small" style="margin-top:16px">Prefere ZIP? Cada versão também vem num .zip com o instalador dentro: <b>CarbonPaper-Free-1.0.zip</b> e <b>CarbonPaper-Pro-1.0.zip</b>.</p>
+</div></section>
+
+<section id="duvidas" style="padding-top:0"><div class="wrap faq">
+  <h2>Perguntas frequentes</h2>
+  <div>
+    <details><summary>Deixa o PC lento?<svg class="i"><use href="#spark"/></svg></summary><p>Não. Você escolhe se o PC é fraco, médio ou forte e o app ajusta a qualidade. O animado pausa sozinho em jogos, tela cheia e quando você quer economizar.</p></details>
+    <details><summary>Funciona em qual Windows?<svg class="i"><use href="#spark"/></svg></summary><p>Windows 10 e Windows 11, em PC ou notebook, com um ou vários monitores.</p></details>
+    <details><summary>Meu monitor é vertical (em pé), funciona?<svg class="i"><use href="#spark"/></svg></summary><p>Sim. O tour de boas-vindas pergunta se a tela é em pé ou deitada e a galeria filtra na proporção certa. No ajuste do wallpaper dá pra Cobrir, Ajustar (mostra tudo), Esticar, Centralizar ou repetir em Ladrilho.</p></details>
+    <details><summary>Qual a diferença do Grátis pro Pro?<svg class="i"><use href="#spark"/></svg></summary><p>O Grátis já é bem completo, mas alguns wallpapers ficam com o selo PRO. O Pro libera a galeria inteira com pagamento único — sem mensalidade.</p></details>
+    <details><summary>Posso usar meus próprios wallpapers?<svg class="i"><use href="#spark"/></svg></summary><p>Pode. Coloque imagens, GIFs ou vídeos na pasta MeusWallpapers (em %LOCALAPPDATA%\CarbonPaper) que eles aparecem sozinhos na aba Downloads.</p></details>
+    <details><summary>Como desinstalo?<svg class="i"><use href="#spark"/></svg></summary><p>Pelo Windows: Configurações › Aplicativos › CarbonPaper › Desinstalar. Ou pelo atalho Desinstalar CarbonPaper no Menu Iniciar.</p></details>
+  </div>
+</div></section>
+
+<section class="final tint"><div class="wrap">
+  <h2>Bora deixar seu PC bonito?</h2>
+  <p class="sub">Grátis pra começar. Funciona no Windows 10 e no 11, leve e sem bug.</p>
+  <div class="ctas">
+    <a class="btn main-btn dl-free" href="#"><svg class="i"><use href="#down"/></svg>Baixar grátis</a>
+    <a class="btn ghost-btn" href="#preco">Pro por R$ 19,99</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> CarbonPaper · por @estais_bem_morto</span>
+  <span>Feito para Windows 10 e 11 · <a href="https://discord.gg/RzDtCHqy3W" target="_blank" rel="noopener">Servidor no Discord</a></span>
+</div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+$("#yr").textContent = new Date().getFullYear();
+
+/* links de download (atualizar quando publicar a release) */
+const DL_FREE = "https://github.com/jogotvyt-ux/carbon-pulse/releases";
+const DL_PRO  = "https://github.com/jogotvyt-ux/carbon-pulse/releases";
+$$(".dl-free").forEach(a=>a.href=DL_FREE);
+$$(".dl-pro").forEach(a=>a.href=DL_PRO);
+
+/* menu mobile */
+const bar=$(".bar"), menu=$("#menu");
+const setMenu=o=>{bar.classList.toggle("open",o);menu.setAttribute("aria-expanded",o);};
+menu.onclick=()=>setMenu(!bar.classList.contains("open"));
+$("#nav").onclick=()=>setMenu(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false);});
+document.addEventListener("click",e=>{if(!bar.contains(e.target))setMenu(false);});
+
+/* hero: wallpaper troca a cor do site */
+const W=[
+ ["img/w1.jpg","#ff2740"],["img/w2.jpg","#3b6fe0"],["img/w3.jpg","#ff5f9e"],
+ ["img/w4.jpg","#1fb6c9"],["img/w6.jpg","#7a5cff"],["img/w7.jpg","#f5b301"]
+];
+const walls=$("#walls"), dock=$("#dock"), mockImg=$("#mockImg");
+W.forEach((w,i)=>{
+  const im=document.createElement("img"); im.src=w[0]; im.alt=""; if(i===0)im.className="on";
+  walls.appendChild(im);
+});
+dock.innerHTML = W.map((w,i)=>`<button data-i="${i}" aria-pressed="${i===0}" aria-label="Wallpaper ${i+1}"><img src="${w[0]}" alt=""></button>`).join("");
+dock.onclick=e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const i=+b.dataset.i;
+  $$("#walls img").forEach((im,n)=>im.classList.toggle("on", n===i));
+  $$("#dock button").forEach((x,n)=>x.setAttribute("aria-pressed", n===i));
+  document.documentElement.style.setProperty("--acc", W[i][1]);
+  mockImg.src = W[i][0];
+};
+
+/* relógio do mock + widgets vivos */
+function tickClock(){
+  const n=new Date(), s=n.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  $("#mockClock").textContent=s; $("#wClock").textContent=s;
+  const d=n.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  $("#mockDate").textContent=d; $("#wDate").textContent=d;
+}
+tickClock(); setInterval(tickClock, 1000);
+
+/* calendário real do mês */
+(function(){
+  const now=new Date(), y=now.getFullYear(), mo=now.getMonth();
+  const first=new Date(y,mo,1).getDay(), days=new Date(y,mo+1,0).getDate();
+  let html=["D","S","T","Q","Q","S","S"].map(d=>`<div class="dow">${d}</div>`).join("");
+  for(let i=0;i<first;i++) html+=`<div class="d" style="color:transparent">.</div>`;
+  for(let d=1;d<=days;d++) html+=`<div class="d${d===now.getDate()?" today":""}">${d}</div>`;
+  $("#wCal").innerHTML=html;
+})();
+
+/* barras CPU/RAM da prévia (animação ilustrativa) */
+let t0=Date.now();
+setInterval(()=>{
+  const t=(Date.now()-t0)/1000;
+  const cpu=Math.round(28+18*Math.sin(t/2.3)+8*Math.sin(t/0.7));
+  const ram=Math.round(52+9*Math.sin(t/5.1));
+  $("#demoCpuBar").style.width=cpu+"%"; $("#demoCpu").textContent=cpu+"%";
+  $("#demoRamBar").style.width=ram+"%"; $("#demoRam").textContent=ram+"%";
+}, 1200);
+
+/* demo: passos */
+const DEMOS=[
+ ["Explore a galeria","img/w2.jpg","Filtre por categoria (anime, jogos, carros, natureza…), por cor e por tela deitada ou vertical. Vários já vêm grátis; os com selo PRO liberam tudo de uma vez."],
+ ["Ajuste e aplique","img/w4.jpg","Cobrir, Ajustar (mostra o wallpaper inteiro certinho), Esticar, Centralizar ou Ladrilho — com posição e zoom. Um clique e pronto, com cor automática combinando com o fundo."],
+ ["Widgets na tela","img/w1.jpg","Relógio grande, calendário do mês e uso de CPU/RAM ao vivo, sobre o wallpaper. Mova para os cantos, mude tamanho e transparência."],
+ ["Melhore qualquer imagem","img/w6.jpg","O Melhorar aumenta 2x ou 4x com nitidez estilo Upscayl, salva na biblioteca e já aplica. Perfeito pra wallpaper que veio pequeno."],
+];
+$("#demoSteps").innerHTML = DEMOS.map((d,i)=>`<button data-i="${i}" class="${i===0?"on":""}">${d[0]}</button>`).join("");
+$("#demoSteps").onclick=e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const i=+b.dataset.i;
+  $$("#demoSteps button").forEach((x,n)=>x.classList.toggle("on", n===i));
+  $("#demoImg").src=DEMOS[i][1]; $("#demoTitle").textContent=DEMOS[i][0]; $("#demoText").textContent=DEMOS[i][2];
+};
+
+/* galeria em movimento */
+(function(){
+  const G=["g1","g2","g3","g4","g5","g6","g7","g8"];
+  const fila=r=>`<div class="fila${r?" rev":""}">${[...G,...G].map(n=>`<img loading="lazy" src="img/${n}.jpg" alt="">`).join("")}</div>`;
+  $("#muro").innerHTML = fila(false)+fila(true);
+})();
+
+/* brilho nos cards + faísca no clique */
+$$(".feats>div").forEach(c=>c.addEventListener("pointermove",e=>{
+  const b=c.getBoundingClientRect();
+  c.style.setProperty("--mx",(e.clientX-b.left)+"px"); c.style.setProperty("--my",(e.clientY-b.top)+"px");
+}));
+addEventListener("click",e=>{
+  if(!e.clientX || !e.target.closest("a,button,summary")) return;
+  for(let i=0;i<8;i++){
+    const s=document.createElement("i"); s.className="faisca";
+    s.style.left=e.clientX+"px"; s.style.top=e.clientY+"px"; s.style.background="var(--acc)";
+    document.body.append(s);
+    s.animate([{transform:`rotate(${i*45}deg) translateY(-12px)`,opacity:1},{transform:`rotate(${i*45}deg) translateY(-34px) scaleY(.2)`,opacity:0}],{duration:420,easing:"ease-out"}).onfinish=()=>s.remove();
+  }
+});
+</script>
+</body>
+</html>

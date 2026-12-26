@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "wallpapers": [
+    {"name": "Por do sol neon", "category": "Anime", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/anime/por-do-sol-neon.jpg"},
+    {"name": "Noite estrelada", "category": "Anime", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/anime/noite-estrelada.jpg"},
+    {"name": "Sakura", "category": "Anime", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/anime/sakura.jpg"},
+    {"name": "Madara olho vermelho", "category": "Anime", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/anime/madara-olho-vermelho.mp4"},
+    {"name": "Corrida neon", "category": "Jogos", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/jogos/corrida-neon.jpg"},
+    {"name": "Montanhas azuis", "category": "Natureza", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/natureza/montanhas-azuis.jpg"},
+    {"name": "Ondas do mar", "category": "Natureza", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/natureza/ondas-do-mar.jpg"},
+    {"name": "Bolhas neon", "category": "Abstrato", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/abstrato/bolhas-neon.jpg"},
+    {"name": "Lua vertical", "category": "Anime", "orientation": "vertical", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/anime/lua-vertical.jpg"},
+    {"name": "Petalas vertical", "category": "Abstrato", "orientation": "vertical", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/abstrato/petalas-vertical.jpg"},
+    {"name": "Ondas coloridas", "category": "Animados", "orientation": "deitado", "pro": false, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/free/animados/ondas-coloridas.gif"},
+    {"name": "Galaxia rosa", "category": "Anime", "orientation": "deitado", "pro": true, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/pro/anime/galaxia-rosa.jpg"},
+    {"name": "Via lactea", "category": "Espaço", "orientation": "deitado", "pro": true, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/pro/espaco/via-lactea.jpg"},
+    {"name": "Muscle vermelho", "category": "Carros", "orientation": "deitado", "pro": true, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/pro/carros/muscle-vermelho.jpg"},
+    {"name": "Vale verde", "category": "Paisagem", "orientation": "deitado", "pro": true, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/pro/paisagem/vale-verde.jpg"},
+    {"name": "Grade futurista", "category": "Jogos", "orientation": "deitado", "pro": true, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/pro/jogos/grade-futurista.jpg"},
+    {"name": "Triangulos vermelhos", "category": "Abstrato", "orientation": "deitado", "pro": true, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/pro/abstrato/triangulos-vermelhos.jpg"},
+    {"name": "Pulso neon", "category": "Animados", "orientation": "deitado", "pro": true, "file_url": "https://raw.githubusercontent.com/jogotvyt-ux/carbon-pulse/main/carbonpaper-online/wallpapers/pro/animados/pulso-neon.gif"}
+  ]
+}
