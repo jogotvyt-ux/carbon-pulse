@@ -363,8 +363,8 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 $("#yr").textContent = new Date().getFullYear();
 
 /* links de download (atualizar quando publicar a release) */
-const DL_FREE = "https://github.com/jogotvyt-ux/carbon-pulse/releases";
-const DL_PRO  = "https://github.com/jogotvyt-ux/carbon-pulse/releases";
+const DL_FREE = "https://github.com/jogotvyt-ux/carbon-pulse/releases/download/carbonpaper-v1.0.0/Setup-CarbonPaper-Free.exe";
+const DL_PRO  = "https://github.com/jogotvyt-ux/carbon-pulse/releases/download/carbonpaper-v1.0.0/Setup-CarbonPaper-Pro.exe";
 $$(".dl-free").forEach(a=>a.href=DL_FREE);
 $$(".dl-pro").forEach(a=>a.href=DL_PRO);
 
