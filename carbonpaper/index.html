@@ -183,6 +183,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   .frame .body{grid-template-columns:96px 1fr}
   .frame .shot .wid b{font-size:20px}
 }
+.promodal{position:fixed;inset:0;background:rgba(3,5,10,.8);backdrop-filter:blur(8px);z-index:90;display:none;place-items:center;padding:20px}
+.promodal.on{display:grid}
+.promocard{width:min(470px,94vw);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%),var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 30px;text-align:center;box-shadow:0 40px 100px -24px rgba(0,0,0,.9),0 0 40px -12px var(--acc);animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}
+.promocard .pm-mark{font-size:34px;color:var(--acc)}
+.promocard p{color:var(--mut);margin-top:12px;line-height:1.6}
+.promocard .pm-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,:root{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -221,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div class="ctas">
         <a class="btn main-btn dl-free" href="#"><svg class="i"><use href="#down"/></svg>Baixar grátis</a>
         <a class="btn ghost-btn" href="https://discord.gg/RzDtCHqy3W" target="_blank" rel="noopener">💬 Entrar no Discord</a>
-        <a class="btn ghost-btn" href="#preco">Ver o Pro por R$ 1,50</a>
+        <a class="btn ghost-btn pro-open" href="#preco">Ver o Pro por R$ 1,50</a>
       </div>
       <p class="small" id="ver">CarbonPaper 1.0 · para Windows 10 e 11</p>
     </div>
@@ -350,7 +357,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <p class="sub">Grátis pra começar. Funciona no Windows 10 e no 11, leve e sem bug.</p>
   <div class="ctas">
     <a class="btn main-btn dl-free" href="#"><svg class="i"><use href="#down"/></svg>Baixar grátis</a>
-    <a class="btn ghost-btn" href="#preco">Pro por R$ 1,50</a>
+    <a class="btn ghost-btn pro-open" href="#preco">Pro por R$ 1,50</a>
   </div>
 </div></section>
 </main>
@@ -359,6 +366,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <span>© <span id="yr"></span> CarbonPaper · por @estais_bem_morto</span>
   <span>Feito para Windows 10 e 11 · <a href="https://discord.gg/RzDtCHqy3W" target="_blank" rel="noopener">Servidor no Discord</a></span>
 </div></footer>
+
+<div id="proOverlay" class="promodal">
+  <div class="promocard">
+    <div class="pm-mark">★</div>
+    <h3>CarbonPaper Pro — R$ 1,50</h3>
+    <p>Pagamento único, vitalício. As vendas e a entrega são pelo nosso Discord: entre no servidor, fale com <b>@estais_bem_morto</b> e receba a versão Pro com tudo liberado.</p>
+    <div class="pm-btns">
+      <a class="btn main-btn" href="https://discord.gg/RzDtCHqy3W" target="_blank" rel="noopener">💬 Ir para o Discord</a>
+      <button class="btn ghost-btn" id="proClose">Continuar grátis</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -369,6 +388,13 @@ const DL_FREE = "https://github.com/jogotvyt-ux/carbon-pulse/releases/download/c
 const DL_PRO  = "https://discord.gg/RzDtCHqy3W";
 $$(".dl-free").forEach(a=>a.href=DL_FREE);
 $$(".dl-pro").forEach(a=>a.href=DL_PRO);
+/* todo botão de Pro abre a janelinha pedindo pra ir comprar no Discord */
+function openPro(){ $("#proOverlay").classList.add("on"); }
+function closePro(){ $("#proOverlay").classList.remove("on"); }
+$$(".dl-pro,.pro-open").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); openPro(); }));
+$("#proClose").onclick = closePro;
+$("#proOverlay").addEventListener("click", e=>{ if(e.target.id==="proOverlay") closePro(); });
+addEventListener("keydown", e=>{ if(e.key==="Escape") closePro(); });
 
 /* menu mobile */
 const bar=$(".bar"), menu=$("#menu");
