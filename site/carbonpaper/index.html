@@ -220,6 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <p class="lead">Wallpapers animados e em imagem, widgets de relógio, calendário e uso do PC, ajuste por monitor — tudo num app só, leve e em português.</p>
       <div class="ctas">
         <a class="btn main-btn dl-free" href="#"><svg class="i"><use href="#down"/></svg>Baixar grátis</a>
+        <a class="btn ghost-btn" href="https://discord.gg/RzDtCHqy3W" target="_blank" rel="noopener">💬 Entrar no Discord</a>
         <a class="btn ghost-btn" href="#preco">Ver o Pro por R$ 1,50</a>
       </div>
       <p class="small" id="ver">CarbonPaper 1.0 · para Windows 10 e 11</p>
@@ -290,7 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="feats">
     <div><svg class="i"><use href="#film"/></svg><h3>Wallpapers animados</h3><p>Vídeos, GIFs e imagens em alta qualidade, com novidades toda semana. Um por monitor, com posição e zoom ajustáveis.</p></div>
     <div><svg class="i"><use href="#grid"/></svg><h3>Widgets funcionais</h3><p>Relógio grande, calendário do mês e medidores de CPU/RAM ao vivo. Mova pra centro ou cantos, mude o tamanho e a transparência.</p></div>
-    <div><svg class="i"><use href="#spark"/></svg><h3>Melhorar qualidade</h3><p>Estilo Upscayl: aumenta a imagem em 2x ou 4x com nitidez e limpeza, salva na biblioteca e aplica na hora.</p></div>
+    <div><svg class="i"><use href="#spark"/></svg><h3>Melhorar qualidade</h3><p>Estilo Upscayl: aumenta a imagem em 2x ou 4x com nitidez e limpeza, salva na biblioteca e aplica na hora. Disponível no Pro.</p></div>
     <div><svg class="i"><use href="#mon"/></svg><h3>Em pé ou deitado</h3><p>Monitor vertical ou horizontal: o tour pergunta no começo e os ajustes Cobrir, Ajustar e Esticar mostram o wallpaper todo certinho.</p></div>
     <div><svg class="i"><use href="#mouse"/></svg><h3>Seus próprios arquivos</h3><p>Jogue suas imagens, GIFs e vídeos na pasta MeusWallpapers — aparecem sozinhos na biblioteca.</p></div>
     <div><svg class="i"><use href="#bolt"/></svg><h3>Leve de verdade</h3><p>Pausa sozinho em jogo e tela cheia. Você escolhe se o PC é fraco, médio ou forte. Fechar no X esconde na bandeja e continua cuidando do fundo.</p></div>
@@ -314,7 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <li><svg class="i"><use href="#ok"/></svg>Wallpapers livres em imagem</li>
         <li><svg class="i"><use href="#ok"/></svg>Wallpapers animados livres</li>
         <li><svg class="i"><use href="#ok"/></svg>Widgets de relógio, calendário e CPU/RAM</li>
-        <li><svg class="i"><use href="#ok"/></svg>Melhorar qualidade 2x/4x</li>
+        <li class="no"><svg class="i"><use href="#x"/></svg><span>Melhorar qualidade (só no Pro)</span></li>
         <li><svg class="i"><use href="#ok"/></svg>Seus próprios arquivos na biblioteca</li>
         <li class="no"><svg class="i"><use href="#x"/></svg><span>Wallpapers com selo PRO (bloqueados)</span></li>
       </ul>
@@ -324,9 +325,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <li><svg class="i"><use href="#ok"/></svg>Galeria completa, tudo liberado</li>
         <li><svg class="i"><use href="#ok"/></svg>Novidades toda semana sem travar</li>
         <li><svg class="i"><use href="#ok"/></svg>Todos os animados e categorias</li>
+        <li><svg class="i"><use href="#ok"/></svg>Melhorar qualidade 2x/4x estilo Upscayl</li>
         <li><svg class="i"><use href="#ok"/></svg>Atualizações inclusas</li>
       </ul>
-      <a class="btn dl-pro" href="#">Quero o Pro</a></div>
+      <a class="btn dl-pro" href="https://discord.gg/RzDtCHqy3W" target="_blank" rel="noopener">Quero o Pro — R$ 1,50 no Discord</a></div>
   </div>
   <p class="small" style="margin-top:16px">Prefere ZIP? Cada versão também vem num .zip com o instalador dentro: <b>CarbonPaper-Free-1.0.zip</b> e <b>CarbonPaper-Pro-1.0.zip</b>.</p>
 </div></section>
@@ -364,7 +366,7 @@ $("#yr").textContent = new Date().getFullYear();
 
 /* links de download (atualizar quando publicar a release) */
 const DL_FREE = "https://github.com/jogotvyt-ux/carbon-pulse/releases/download/carbonpaper-v1.0.0/Setup-CarbonPaper-Free.exe";
-const DL_PRO  = "https://github.com/jogotvyt-ux/carbon-pulse/releases/download/carbonpaper-v1.0.0/Setup-CarbonPaper-Pro.exe";
+const DL_PRO  = "https://discord.gg/RzDtCHqy3W";
 $$(".dl-free").forEach(a=>a.href=DL_FREE);
 $$(".dl-pro").forEach(a=>a.href=DL_PRO);
 
