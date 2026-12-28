@@ -1,8 +1,8 @@
-# CARBON PULSE
+﻿# CARBON PULSE
 
 **Seu centro de otimização, manutenção, diagnóstico e recuperação para Windows.**
 
-Desenvolvido por **[@estais_bem_morto](https://discord.gg/HdbGYX4Nkb)** (antigo @gamerbreno) 🔴
+Desenvolvido por **[@estais_bem_morto](https://discord.gg/xZh8sSgpWv)** (antigo @gamerbreno) 🔴
 
 ---
 
@@ -77,7 +77,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ## Links
 
 - 🌐 Site: <https://bright-starship-5eda9a.netlify.app>
-- 🛒 Loja / suporte: <https://discord.gg/HdbGYX4Nkb>
+- 🛒 Loja / suporte: <https://discord.gg/xZh8sSgpWv>
 
 ---
 
