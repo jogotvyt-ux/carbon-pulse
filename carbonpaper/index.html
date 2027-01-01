@@ -50,7 +50,8 @@ header{position:fixed;inset:14px 0 auto;z-index:20}
 .walls::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 38%,color-mix(in srgb,var(--bg) 22%,transparent) 58%,transparent 82%),linear-gradient(transparent 45%,color-mix(in srgb,var(--bg) 78%,transparent))}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(28px,3.4vw,60px);align-items:center;width:100%}
 h1{font-size:clamp(40px,4.7vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-h1 .hl{color:var(--acc)}
+h1 .hl{background:linear-gradient(90deg,var(--acc),#ff8a9a,var(--acc));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 7s linear infinite}
+@keyframes brilho{to{background-position:220% 0}}
 .lead{font-size:clamp(17px,1.5vw,20px);max-width:33em;margin:20px 0 28px;color:#d7dce8}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .small{font-size:14.5px;color:var(--mut)}
@@ -160,6 +161,20 @@ footer{background:#000000aa;padding:28px 0;color:var(--mut);font-size:15px;borde
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .faisca{position:fixed;width:3px;height:14px;margin:-7px -1.5px;border-radius:9px;background:var(--acc);pointer-events:none;z-index:30}
 
+/* fundo aurora + brilho nos botoes + revelacao ao rolar (so transform/opacity: leve) */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:55vw;height:55vw;border-radius:50%;will-change:transform}
+.aurora i:first-child{left:-18vw;top:-24vw;opacity:.16;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 80%,transparent),transparent 65%);animation:aurora1 22s ease-in-out infinite alternate}
+.aurora i:last-child{right:-20vw;bottom:-28vw;opacity:.10;background:radial-gradient(circle,#7a5cff,transparent 65%);animation:aurora2 28s ease-in-out infinite alternate}
+@keyframes aurora1{to{transform:translate(9vw,7vw) scale(1.15)}}
+@keyframes aurora2{to{transform:translate(-8vw,-6vw) scale(1.1)}}
+::selection{background:var(--acc);color:#fff}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.32) 50%,transparent 68%);transform:translateX(-130%);transition:transform .7s var(--ease)}
+.btn:hover::after{transform:translateX(130%)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+
 @media(max-width:1080px){
   .hero .wrap{grid-template-columns:1fr}
   .mock{grid-column:1;grid-row:auto;margin-top:36px}
@@ -194,6 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
@@ -238,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <div class="top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">CarbonPaper</span></div>
         <div class="body">
           <div class="side"><b>CARBON <span>PAPER</span></b>
-            <span class="it on">Início</span><span class="it">Explorar</span><span class="it">Downloads</span><span class="it">Melhorar</span><span class="it">Personalizar</span><span class="it">Monitores</span><span class="it">Ajustes</span>
+            <span class="it on">Início</span><span class="it">Explorar</span><span class="it">Downloads</span><span class="it">Melhorar</span><span class="it">Personalizar</span><span class="it">Cursores</span><span class="it">Monitores</span><span class="it">Ajustes</span>
           </div>
           <div class="shot">
             <img id="mockImg" src="img/w1.jpg" alt="Wallpaper aplicado no CarbonPaper">
@@ -280,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 <section id="widgets" class="tint"><div class="wrap">
   <h2>Widgets que funcionam de verdade</h2>
-  <p class="sub">Relógio, calendário do mês e uso de CPU/RAM ao vivo na sua área de trabalho — com posição, tamanho e transparência ajustáveis. Veja funcionando:</p>
+  <p class="sub">Relógio, calendário do mês e uso de CPU/RAM ao vivo na sua área de trabalho — com posição, tamanho, transparência e <b>10 estilos</b> pra escolher (vidro, pixelado, neon, chapado…), além de nota, frase do dia, bateria e clima. Veja funcionando:</p>
   <div class="wlive">
     <div class="wcard"><h3>🕐 Relógio</h3><div class="wclock" id="wClock">--:--</div><div class="wdate" id="wDate">…</div></div>
     <div class="wcard"><h3>📅 Calendário</h3><div class="mcal" id="wCal"></div></div>
@@ -297,11 +313,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <p class="sub">É a sua área de trabalho inteira, do jeito que você gosta.</p>
   <div class="feats">
     <div><svg class="i"><use href="#film"/></svg><h3>Wallpapers animados</h3><p>Vídeos, GIFs e imagens em alta qualidade, com novidades toda semana. Um por monitor, com posição e zoom ajustáveis.</p></div>
-    <div><svg class="i"><use href="#grid"/></svg><h3>Widgets funcionais</h3><p>Relógio grande, calendário do mês e medidores de CPU/RAM ao vivo. Mova pra centro ou cantos, mude o tamanho e a transparência.</p></div>
+    <div><svg class="i"><use href="#grid"/></svg><h3>Widgets funcionais</h3><p>Relógio grande, calendário, CPU/RAM, nota (clica e abre a janelinha pra escrever, com Salvar/Sair), frase do dia, bateria e clima. Dez estilos de cartão pra escolher: vidro, pixelado, neon e mais.</p></div>
     <div><svg class="i"><use href="#spark"/></svg><h3>Melhorar qualidade</h3><p>Estilo Upscayl: aumenta a imagem em 2x ou 4x com nitidez e limpeza, salva na biblioteca e aplica na hora. Disponível no Pro.</p></div>
     <div><svg class="i"><use href="#mon"/></svg><h3>Em pé ou deitado</h3><p>Monitor vertical ou horizontal: o tour pergunta no começo e os ajustes Cobrir, Ajustar e Esticar mostram o wallpaper todo certinho.</p></div>
     <div><svg class="i"><use href="#mouse"/></svg><h3>Seus próprios arquivos</h3><p>Jogue suas imagens, GIFs e vídeos na pasta MeusWallpapers — aparecem sozinhos na biblioteca.</p></div>
-    <div><svg class="i"><use href="#bolt"/></svg><h3>Leve de verdade</h3><p>Pausa sozinho em jogo e tela cheia. Você escolhe se o PC é fraco, médio ou forte. Fechar no X esconde na bandeja e continua cuidando do fundo.</p></div>
+    <div><svg class="i"><use href="#bolt"/></svg><h3>Leve de verdade</h3><p>Otimizado pra gastar pouca RAM e CPU sem perder a qualidade do wallpaper, e pausa sozinho em jogo e tela cheia. Fechar no X esconde na bandeja e continua cuidando do fundo.</p></div>
   </div>
 </div></section>
 
@@ -323,6 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <li><svg class="i"><use href="#ok"/></svg>Wallpapers animados livres</li>
         <li><svg class="i"><use href="#ok"/></svg>Widgets de relógio, calendário e CPU/RAM</li>
         <li class="no"><svg class="i"><use href="#x"/></svg><span>Melhorar qualidade (só no Pro)</span></li>
+        <li class="no"><svg class="i"><use href="#x"/></svg><span>Pacotes de cursor (só no Pro)</span></li>
         <li><svg class="i"><use href="#ok"/></svg>Seus próprios arquivos na biblioteca</li>
         <li class="no"><svg class="i"><use href="#x"/></svg><span>Wallpapers com selo PRO (bloqueados)</span></li>
       </ul>
@@ -333,6 +350,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <li><svg class="i"><use href="#ok"/></svg>Novidades toda semana sem travar</li>
         <li><svg class="i"><use href="#ok"/></svg>Todos os animados e categorias</li>
         <li><svg class="i"><use href="#ok"/></svg>Melhorar qualidade 2x/4x estilo Upscayl</li>
+        <li><svg class="i"><use href="#ok"/></svg>Pacotes de cursor animados e estáticos</li>
         <li><svg class="i"><use href="#ok"/></svg>Atualizações inclusas</li>
       </ul>
       <a class="btn dl-pro" href="https://discord.gg/uEuDXpypC9" target="_blank" rel="noopener">Quero o Pro — R$ 1,50 no Discord</a></div>
@@ -346,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <details><summary>Deixa o PC lento?<svg class="i"><use href="#spark"/></svg></summary><p>Não. Você escolhe se o PC é fraco, médio ou forte e o app ajusta a qualidade. O animado pausa sozinho em jogos, tela cheia e quando você quer economizar.</p></details>
     <details><summary>Funciona em qual Windows?<svg class="i"><use href="#spark"/></svg></summary><p>Windows 10 e Windows 11, em PC ou notebook, com um ou vários monitores.</p></details>
     <details><summary>Meu monitor é vertical (em pé), funciona?<svg class="i"><use href="#spark"/></svg></summary><p>Sim. O tour de boas-vindas pergunta se a tela é em pé ou deitada e a galeria filtra na proporção certa. No ajuste do wallpaper dá pra Cobrir, Ajustar (mostra tudo), Esticar, Centralizar ou repetir em Ladrilho.</p></details>
-    <details><summary>Qual a diferença do Grátis pro Pro?<svg class="i"><use href="#spark"/></svg></summary><p>O Grátis já é bem completo, mas alguns wallpapers ficam com o selo PRO. O Pro libera a galeria inteira com pagamento único — sem mensalidade.</p></details>
+    <details><summary>Qual a diferença do Grátis pro Pro?<svg class="i"><use href="#spark"/></svg></summary><p>O Grátis já é bem completo, mas alguns wallpapers ficam com o selo PRO, e Melhorar qualidade e os pacotes de cursor são só do Pro. O Pro libera tudo com pagamento único — sem mensalidade.</p></details>
     <details><summary>Posso usar meus próprios wallpapers?<svg class="i"><use href="#spark"/></svg></summary><p>Pode. Coloque imagens, GIFs ou vídeos na pasta MeusWallpapers (em %LOCALAPPDATA%\CarbonPaper) que eles aparecem sozinhos na aba Downloads.</p></details>
     <details><summary>Como desinstalo?<svg class="i"><use href="#spark"/></svg></summary><p>Pelo Windows: Configurações › Aplicativos › CarbonPaper › Desinstalar. Ou pelo atalho Desinstalar CarbonPaper no Menu Iniciar.</p></details>
   </div>
@@ -457,7 +475,7 @@ setInterval(()=>{
 const DEMOS=[
  ["Explore a galeria","img/w2.jpg","Filtre por categoria (anime, jogos, carros, natureza…), por cor e por tela deitada ou vertical. Vários já vêm grátis; os com selo PRO liberam tudo de uma vez."],
  ["Ajuste e aplique","img/w4.jpg","Cobrir, Ajustar (mostra o wallpaper inteiro certinho), Esticar, Centralizar ou Ladrilho — com posição e zoom. Um clique e pronto, com cor automática combinando com o fundo."],
- ["Widgets na tela","img/w1.jpg","Relógio grande, calendário do mês e uso de CPU/RAM ao vivo, sobre o wallpaper. Mova para os cantos, mude tamanho e transparência."],
+ ["Widgets na tela","img/w1.jpg","Relógio grande, calendário do mês e uso de CPU/RAM ao vivo, sobre o wallpaper — com 10 estilos de cartão (vidro, pixelado, neon…) e nota que abre janelinha pra escrever."],
  ["Melhore qualquer imagem","img/w6.jpg","O Melhorar aumenta 2x ou 4x com nitidez estilo Upscayl, salva na biblioteca e já aplica. Perfeito pra wallpaper que veio pequeno."],
 ];
 $("#demoSteps").innerHTML = DEMOS.map((d,i)=>`<button data-i="${i}" class="${i===0?"on":""}">${d[0]}</button>`).join("");
@@ -473,6 +491,17 @@ $("#demoSteps").onclick=e=>{
   const G=["g1","g2","g3","g4","g5","g6","g7","g8"];
   const fila=r=>`<div class="fila${r?" rev":""}">${[...G,...G].map(n=>`<img loading="lazy" src="img/${n}.jpg" alt="">`).join("")}</div>`;
   $("#muro").innerHTML = fila(false)+fila(true);
+})();
+
+/* revelacao suave ao rolar (so transform/opacity: leve) */
+(function(){
+  const els = $$("section h2, section .sub, .feats > div, .plan, .wlive .wcard, .how li, details");
+  if(!("IntersectionObserver" in window) || !els.length) return;
+  els.forEach((el,i)=>{ el.classList.add("rv"); el.style.transitionDelay = ((i%3)*70)+"ms"; });
+  const io = new IntersectionObserver(ents=>ents.forEach(en=>{
+    if(en.isIntersecting){ en.target.classList.add("on"); io.unobserve(en.target); }
+  }), {threshold:.12});
+  els.forEach(el=>io.observe(el));
 })();
 
 /* brilho nos cards + faísca no clique */
